@@ -7,6 +7,7 @@ const TABS = [
   { value: 'mobx', label: 'MobX' },
   { value: 'react-query', label: 'React Query' },
   { value: 'react-query-fsd', label: 'React Query (FSD)' },
+  { value: 'react-query-atomic-design', label: 'React Query (Atomic Design)' },
   { value: 'rxjs', label: 'RxJS' },
   { value: 'reatom', label: 'Reatom' },
   { value: 'xstate', label: 'XState' },
