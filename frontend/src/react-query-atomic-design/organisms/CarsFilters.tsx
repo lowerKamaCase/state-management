@@ -1,11 +1,11 @@
-import { useEffect, useId, useState } from 'react';
-import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue';
+import { useId } from 'react';
 import { Button } from '../atoms/Button';
 import { Input } from '../atoms/Input';
 import { Select } from '../atoms/Select';
 import { BODY_TYPES } from '../model/car/constants/body-types';
 import type { BodyType } from '../model/car/types/body-type';
 import type { CarsFilters as CarsFiltersType } from '../model/car/types/cars-filters';
+import { useDebouncedFilter } from '../model/useDebouncedFilter';
 import { Field } from '../molecules/Field';
 
 interface CarsFiltersProps {
@@ -20,34 +20,15 @@ export function CarsFilters({ filters, onChange, onReset }: CarsFiltersProps) {
     return `${uid}-${name}`;
   };
 
-  const [brand, setBrand] = useState(filters.brand ?? '');
-  const [color, setColor] = useState(filters.color ?? '');
-  const [search, setSearch] = useState(filters.search ?? '');
-
-  const [debouncedBrand] = useDebouncedValue(brand, 300);
-  const [debouncedColor] = useDebouncedValue(color, 300);
-  const [debouncedSearch] = useDebouncedValue(search, 300);
-
-  useEffect(() => {
-    if (debouncedBrand !== (filters.brand ?? '')) {
-      onChange({ brand: debouncedBrand || undefined });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedBrand]);
-
-  useEffect(() => {
-    if (debouncedColor !== (filters.color ?? '')) {
-      onChange({ color: debouncedColor || undefined });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedColor]);
-
-  useEffect(() => {
-    if (debouncedSearch !== (filters.search ?? '')) {
-      onChange({ search: debouncedSearch || undefined });
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debouncedSearch]);
+  const brand = useDebouncedFilter(filters.brand ?? '', 300, (value) => {
+    onChange({ brand: value || undefined });
+  });
+  const color = useDebouncedFilter(filters.color ?? '', 300, (value) => {
+    onChange({ color: value || undefined });
+  });
+  const search = useDebouncedFilter(filters.search ?? '', 300, (value) => {
+    onChange({ search: value || undefined });
+  });
 
   const changeNumber = (
     field: 'minYear' | 'maxYear' | 'minPrice' | 'maxPrice',
@@ -57,9 +38,9 @@ export function CarsFilters({ filters, onChange, onReset }: CarsFiltersProps) {
   };
 
   const handleReset = () => {
-    setBrand('');
-    setColor('');
-    setSearch('');
+    brand.reset();
+    color.reset();
+    search.reset();
     onReset();
   };
 
@@ -68,28 +49,28 @@ export function CarsFilters({ filters, onChange, onReset }: CarsFiltersProps) {
       <Field label="Brand" htmlFor={fieldId('brand')} className="ad-field-md">
         <Input
           id={fieldId('brand')}
-          value={brand}
+          value={brand.value}
           onChange={(event) => {
-            setBrand(event.currentTarget.value);
+            brand.change(event.currentTarget.value);
           }}
         />
       </Field>
       <Field label="Color" htmlFor={fieldId('color')} className="ad-field-md">
         <Input
           id={fieldId('color')}
-          value={color}
+          value={color.value}
           onChange={(event) => {
-            setColor(event.currentTarget.value);
+            color.change(event.currentTarget.value);
           }}
         />
       </Field>
       <Field label="Search" htmlFor={fieldId('search')} className="ad-field-md">
         <Input
           id={fieldId('search')}
-          value={search}
+          value={search.value}
           placeholder="brand or model"
           onChange={(event) => {
-            setSearch(event.currentTarget.value);
+            search.change(event.currentTarget.value);
           }}
         />
       </Field>

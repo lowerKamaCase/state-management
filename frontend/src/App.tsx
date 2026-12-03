@@ -11,6 +11,7 @@ import { CarsPage as MobxDynamicCarsPage } from './mobx-dynamic-models/ui/CarsPa
 import { CarsPage as MobxPageModelCarsPage } from './mobx-page-model/ui/CarsPage';
 import { CarsPage as MobxCarsPage } from './mobx/ui/CarsPage';
 import { CarsPage as ReactQueryAtomicDesignCarsPage } from './react-query-atomic-design/pages/CarsPage';
+import { CarsPage as ReactQueryCleanArchitectureCarsPage } from './react-query-clean-architecture';
 import { CarsPage as ReactQueryFsdCarsPage } from './react-query-fsd/pages/cars';
 import { CarsPage as ReactQueryCarsPage } from './react-query/ui/CarsPage';
 import { CarsPage as ReatomDynamicCarsPage } from './reatom-dynamic-models/ui/CarsPage';
@@ -52,6 +53,10 @@ export default function App() {
               <Route
                 path="/react-query-atomic-design"
                 element={<ReactQueryAtomicDesignCarsPage />}
+              />
+              <Route
+                path="/react-query-clean-architecture"
+                element={<ReactQueryCleanArchitectureCarsPage />}
               />
               <Route path="/rxjs" element={<RxjsCarsPage />} />
               <Route path="/reatom" element={<ReatomCarsPage />} />
