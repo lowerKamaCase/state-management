@@ -13,6 +13,10 @@ const TABS = [
     label: 'React Query (Clean Architecture)',
   },
   { value: 'react-query-ddd', label: 'React Query (DDD)' },
+  {
+    value: 'react-query-vertical-slice-architecture',
+    label: 'React Query (Vertical Slice Architecture)',
+  },
   { value: 'rxjs', label: 'RxJS' },
   { value: 'reatom', label: 'Reatom' },
   { value: 'xstate', label: 'XState' },

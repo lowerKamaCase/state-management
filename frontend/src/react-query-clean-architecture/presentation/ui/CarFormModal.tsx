@@ -46,13 +46,17 @@ function validate(values: FormValues): FormErrors {
     errors.color = 'Max 30 characters';
   }
   const maxYear = new Date().getFullYear() + 1;
-  if (values.year < 1900 || values.year > maxYear) {
+  if (
+    !Number.isInteger(values.year) ||
+    values.year < 1900 ||
+    values.year > maxYear
+  ) {
     errors.year = `Must be between 1900 and ${maxYear}`;
   }
-  if (values.price < 0) {
+  if (!Number.isFinite(values.price) || values.price < 0) {
     errors.price = 'Must be non-negative';
   }
-  if (values.mileage < 0) {
+  if (!Number.isInteger(values.mileage) || values.mileage < 0) {
     errors.mileage = 'Must be non-negative';
   }
   if (values.bodyType === '') {

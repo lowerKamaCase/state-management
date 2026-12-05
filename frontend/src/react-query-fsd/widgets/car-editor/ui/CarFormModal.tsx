@@ -1,10 +1,9 @@
-import { useEffect, useId, useState } from 'react';
+import { useId, useState } from 'react';
 import {
   BODY_TYPES,
   type BodyType,
   type Car,
   type CreateCarInput,
-  type UpdateCarInput,
 } from '../../../entities/car';
 
 interface FormValues {
@@ -47,13 +46,17 @@ function validate(values: FormValues): FormErrors {
     errors.color = 'Max 30 characters';
   }
   const maxYear = new Date().getFullYear() + 1;
-  if (values.year < 1900 || values.year > maxYear) {
+  if (
+    !Number.isInteger(values.year) ||
+    values.year < 1900 ||
+    values.year > maxYear
+  ) {
     errors.year = `Must be between 1900 and ${maxYear}`;
   }
-  if (values.price < 0) {
+  if (!Number.isFinite(values.price) || values.price < 0) {
     errors.price = 'Must be non-negative';
   }
-  if (values.mileage < 0) {
+  if (!Number.isInteger(values.mileage) || values.mileage < 0) {
     errors.mileage = 'Must be non-negative';
   }
   if (values.bodyType === '') {
@@ -63,16 +66,14 @@ function validate(values: FormValues): FormErrors {
 }
 
 interface CarFormModalProps {
-  opened: boolean;
   mode: 'create' | 'edit';
   initialValues?: Car;
   onClose: () => void;
-  onSubmit: (values: CreateCarInput | UpdateCarInput) => Promise<void>;
+  onSubmit: (values: CreateCarInput) => Promise<void>;
   isSubmitting: boolean;
 }
 
 export function CarFormModal({
-  opened,
   mode,
   initialValues,
   onClose,
@@ -83,34 +84,21 @@ export function CarFormModal({
   const fieldId = (name: string) => {
     return `${uid}-${name}`;
   };
-  const [values, setValues] = useState<FormValues>(EMPTY_VALUES);
+  const [values, setValues] = useState<FormValues>(() => {
+    return mode === 'edit' && initialValues
+      ? {
+          brand: initialValues.brand,
+          model: initialValues.model,
+          year: initialValues.year,
+          price: initialValues.price,
+          mileage: initialValues.mileage,
+          color: initialValues.color,
+          bodyType: initialValues.bodyType,
+        }
+      : EMPTY_VALUES;
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (opened) {
-      setSubmitError(null);
-      setErrors({});
-      setValues(
-        mode === 'edit' && initialValues
-          ? {
-              brand: initialValues.brand,
-              model: initialValues.model,
-              year: initialValues.year,
-              price: initialValues.price,
-              mileage: initialValues.mileage,
-              color: initialValues.color,
-              bodyType: initialValues.bodyType,
-            }
-          : EMPTY_VALUES,
-      );
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [opened, mode, initialValues]);
-
-  if (!opened) {
-    return null;
-  }
 
   const setField = <K extends keyof FormValues>(
     key: K,
@@ -128,12 +116,15 @@ export function CarFormModal({
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
+    if (values.bodyType === '') {
+      return;
+    }
     setSubmitError(null);
     try {
-      await onSubmit({ ...values, bodyType: values.bodyType as BodyType });
+      await onSubmit({ ...values, bodyType: values.bodyType });
       onClose();
     } catch (e) {
-      setSubmitError((e as Error).message);
+      setSubmitError(e instanceof Error ? e.message : 'Failed to save car');
     }
   };
 
@@ -242,7 +233,12 @@ export function CarFormModal({
                 id={fieldId('bodyType')}
                 value={values.bodyType}
                 onChange={(e) => {
-                  setField('bodyType', e.currentTarget.value as BodyType | '');
+                  setField(
+                    'bodyType',
+                    BODY_TYPES.find((type) => {
+                      return type === e.currentTarget.value;
+                    }) ?? '',
+                  );
                 }}
               >
                 <option value="">Select…</option>
