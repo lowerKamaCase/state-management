@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
 import type { PreparationTaskStatus } from '../../../entities/preparation-task';
-import { setPreparationTaskStatus } from '../api/setPreparationTaskStatus';
+import { useTaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 
 export function useSetPreparationTaskStatus({
   onSuccess,
 }: {
   onSuccess: () => void;
 }) {
+  const source = useTaskDataSource();
   const mutation = useMutation({
     mutationFn: ({
       carId,
@@ -17,7 +18,7 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return setPreparationTaskStatus(carId, taskId, status);
+      return source.setTaskStatus(carId, taskId, status);
     },
     onSuccess,
   });

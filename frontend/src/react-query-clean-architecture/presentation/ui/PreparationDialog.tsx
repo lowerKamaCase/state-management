@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import type { DataSourceMode } from '../../../data-source-mode/DataSourceMode';
 import type { PreparationTaskRepository } from '../../application/ports/PreparationTaskRepository';
 import type { PreparationTask } from '../../domain';
 import {
@@ -13,6 +14,7 @@ interface PreparationDialogProps {
   onClose: () => void;
   onChanged: () => void;
   repository: PreparationTaskRepository;
+  source: DataSourceMode;
 }
 
 export function PreparationDialog({
@@ -21,10 +23,11 @@ export function PreparationDialog({
   onClose,
   onChanged,
   repository,
+  source,
 }: PreparationDialogProps) {
   const titleId = useId();
   const inputId = useId();
-  const list = usePreparationTasks(repository, carId);
+  const list = usePreparationTasks(repository, source, carId);
   const [title, setTitle] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
 

@@ -7,8 +7,17 @@ import { useCarsList } from '../catalog/model/useCarsList';
 import { useCarsListParams } from '../catalog/model/useCarsListParams';
 import { CarsCatalog } from '../catalog/ui/CarsCatalog';
 import { PreparationDialog } from '../preparation-task/ui';
+import { DddSourceProvider } from '../source-context';
 
 export function CarsPage() {
+  return (
+    <DddSourceProvider>
+      <CarsPageContent />
+    </DddSourceProvider>
+  );
+}
+
+function CarsPageContent() {
   const listParams = useCarsListParams();
   const [isCreating, setIsCreating] = useState(false);
   const [editingCar, setEditingCar] = useState<CarListItem | null>(null);

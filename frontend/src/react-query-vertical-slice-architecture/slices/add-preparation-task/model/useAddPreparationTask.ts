@@ -1,14 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import { addPreparationTask } from '../api/addPreparationTask';
+import { useVerticalSliceDataSource } from '../../../common/data-source';
 
 export function useAddPreparationTask({
   onSuccess,
 }: {
   onSuccess: () => void;
 }) {
+  const { addTask } = useVerticalSliceDataSource();
   const mutation = useMutation({
     mutationFn: ({ carId, title }: { carId: string; title: string }) => {
-      return addPreparationTask(carId, title);
+      return addTask(carId, title);
     },
     onSuccess,
   });

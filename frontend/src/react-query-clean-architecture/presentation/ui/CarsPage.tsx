@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { DataSourceMode } from '../../../data-source-mode/DataSourceMode';
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { PreparationTaskRepository } from '../../application/ports/PreparationTaskRepository';
 import type { CarListItem } from '../../domain';
@@ -14,11 +15,13 @@ import './dialog.css';
 import './delete-car-dialog.css';
 
 interface CarsPageProps {
+  source: DataSourceMode;
   carRepository: CarRepository;
   preparationTaskRepository: PreparationTaskRepository;
 }
 
 export function CarsPage({
+  source,
   carRepository,
   preparationTaskRepository,
 }: CarsPageProps) {
@@ -28,7 +31,7 @@ export function CarsPage({
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
-  const list = useCarsList(carRepository, listParams.queryParams);
+  const list = useCarsList(carRepository, source, listParams.queryParams);
 
   const handleCarDeleted = () => {
     setCarToDelete(null);
@@ -94,6 +97,7 @@ export function CarsPage({
 
       {isCreating && (
         <CarCreator
+          source={source}
           repository={carRepository}
           onClose={() => {
             setIsCreating(false);
@@ -123,6 +127,7 @@ export function CarsPage({
           }}
           onChanged={list.refetch}
           repository={preparationTaskRepository}
+          source={source}
         />
       )}
     </div>

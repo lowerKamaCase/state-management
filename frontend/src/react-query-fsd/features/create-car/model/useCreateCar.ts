@@ -1,8 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { createCar } from '../api/createCar';
+import { useCarDataSource } from '../../../entities/car/model/dataSource';
 
 export function useCreateCar({ onSuccess }: { onSuccess: () => void }) {
-  const mutation = useMutation({ mutationFn: createCar, onSuccess });
+  const source = useCarDataSource();
+  const mutation = useMutation({ mutationFn: source.createCar, onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };
 }

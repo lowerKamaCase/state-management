@@ -1,12 +1,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { getCars } from '../api/cars';
+import { useDddSource } from '../../source-context';
 import type { CarsQueryParams } from './types/cars-query-params';
 
 export function useCarsList(params: CarsQueryParams) {
+  const source = useDddSource();
   const query = useQuery({
-    queryKey: ['ddd', 'cars', params],
+    queryKey: ['ddd', source.mode, 'cars', params],
     queryFn: () => {
-      return getCars(params);
+      return source.listCars(params);
     },
     placeholderData: keepPreviousData,
   });

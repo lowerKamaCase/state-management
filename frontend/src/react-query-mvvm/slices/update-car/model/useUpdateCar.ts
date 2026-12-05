@@ -1,11 +1,12 @@
 import { useMutation } from '@tanstack/react-query';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { updateCar } from '../api/updateCar';
+import { useMvvmSource } from '../../../source-context';
 
 export function useUpdateCar({ onSuccess }: { onSuccess: () => void }) {
+  const source = useMvvmSource();
   const mutation = useMutation({
     mutationFn: ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return updateCar(id, input);
+      return source.updateCar(id, input);
     },
     onSuccess,
   });

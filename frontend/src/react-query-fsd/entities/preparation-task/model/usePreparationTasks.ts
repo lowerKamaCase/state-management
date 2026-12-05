@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { getPreparationTasks } from '../api/tasks';
+import { useTaskDataSource } from './dataSource';
 
 export function usePreparationTasks(carId: string) {
+  const source = useTaskDataSource();
   const query = useQuery({
-    queryKey: ['fsd', 'preparation-tasks', carId],
+    queryKey: ['fsd', 'preparation-tasks', source.mode, carId],
     queryFn: () => {
-      return getPreparationTasks(carId);
+      return source.listTasks(carId);
     },
   });
 

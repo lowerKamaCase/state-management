@@ -1,14 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import { addPreparationTask } from '../api/addPreparationTask';
+import { useTaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 
 export function useAddPreparationTask({
   onSuccess,
 }: {
   onSuccess: () => void;
 }) {
+  const source = useTaskDataSource();
   const mutation = useMutation({
     mutationFn: ({ carId, title }: { carId: string; title: string }) => {
-      return addPreparationTask(carId, title);
+      return source.addTask(carId, title);
     },
     onSuccess,
   });

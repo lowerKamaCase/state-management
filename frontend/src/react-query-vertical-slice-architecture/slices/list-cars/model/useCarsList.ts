@@ -1,12 +1,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { getCars } from '../api/cars';
+import { useVerticalSliceDataSource } from '../../../common/data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
 export function useCarsList(params: CarsQueryParams) {
+  const { mode, listCars } = useVerticalSliceDataSource();
   const query = useQuery({
-    queryKey: ['vertical-slice', 'cars', params],
+    queryKey: ['vertical-slice', 'cars', mode, params],
     queryFn: () => {
-      return getCars(params);
+      return listCars(params);
     },
     placeholderData: keepPreviousData,
   });

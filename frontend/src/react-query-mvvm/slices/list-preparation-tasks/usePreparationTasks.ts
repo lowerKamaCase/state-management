@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { getPreparationTasks } from './api/tasks';
+import { useMvvmSource } from '../../source-context';
 
 export function usePreparationTasks(carId: string) {
+  const source = useMvvmSource();
   const query = useQuery({
-    queryKey: ['mvvm', 'preparation-tasks', carId],
+    queryKey: ['mvvm', source.mode, 'preparation-tasks', carId],
     queryFn: () => {
-      return getPreparationTasks(carId);
+      return source.listTasks(carId);
     },
   });
 

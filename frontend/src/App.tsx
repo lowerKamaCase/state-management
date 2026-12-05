@@ -1,6 +1,12 @@
 import { reatomContext, useCreateCtx } from '@reatom/npm-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import type { ComponentType } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import {
+  DataSourceModeProvider,
+  useDataSourceMode,
+} from './data-source-mode/DataSourceMode';
+import { DataSourceSwitch } from './data-source-mode/DataSourceSwitch';
 import { CarsPage as EffectorDynamicCarsPage } from './effector-dynamic-models/ui/CarsPage';
 import { CarsPage as EffectorPageModelCarsPage } from './effector-page-model/ui/CarsPage';
 import { CarsPage as EffectorCarsPage } from './effector/ui/CarsPage';
@@ -29,6 +35,11 @@ import { CarsPage as ZustandCarsPage } from './zustand/ui/CarsPage';
 
 const queryClient = new QueryClient();
 
+function DataSourcePage({ component: Page }: { component: ComponentType }) {
+  const { mode } = useDataSourceMode();
+  return <Page key={mode} />;
+}
+
 export default function App() {
   // reatom needs some ctx to read/write atoms — one ctx here, shared by both
   // the static and dynamic reatom tabs, is enough: it's just the runtime,
@@ -41,82 +52,99 @@ export default function App() {
     <reatomContext.Provider value={reatomCtx}>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
-          <div className="container">
-            <TabNav />
-            <Routes>
-              <Route path="/" element={<Navigate to="/effector" replace />} />
-              <Route path="/effector" element={<EffectorCarsPage />} />
-              <Route path="/zustand" element={<ZustandCarsPage />} />
-              <Route path="/mobx" element={<MobxCarsPage />} />
-              <Route path="/react-query" element={<ReactQueryCarsPage />} />
-              <Route
-                path="/react-query-fsd"
-                element={<ReactQueryFsdCarsPage />}
-              />
-              <Route
-                path="/react-query-atomic-design"
-                element={<ReactQueryAtomicDesignCarsPage />}
-              />
-              <Route
-                path="/react-query-clean-architecture"
-                element={<ReactQueryCleanArchitectureCarsPage />}
-              />
-              <Route
-                path="/react-query-ddd"
-                element={<ReactQueryDddCarsPage />}
-              />
-              <Route
-                path="/react-query-vertical-slice-architecture"
-                element={<ReactQueryVerticalSliceCarsPage />}
-              />
-              <Route
-                path="/react-query-mvvm"
-                element={<ReactQueryMvvmCarsPage />}
-              />
-              <Route path="/rxjs" element={<RxjsCarsPage />} />
-              <Route path="/reatom" element={<ReatomCarsPage />} />
-              <Route path="/xstate" element={<XstateCarsPage />} />
-              <Route path="/jotai" element={<JotaiCarsPage />} />
-              <Route path="/empty" element={<EmptyPage />} />
-              <Route
-                path="/effector-dynamic-models"
-                element={<EffectorDynamicCarsPage />}
-              />
-              <Route
-                path="/zustand-dynamic-models"
-                element={<ZustandDynamicCarsPage />}
-              />
-              <Route
-                path="/mobx-dynamic-models"
-                element={<MobxDynamicCarsPage />}
-              />
-              <Route
-                path="/rxjs-dynamic-models"
-                element={<RxjsDynamicCarsPage />}
-              />
-              <Route
-                path="/reatom-dynamic-models"
-                element={<ReatomDynamicCarsPage />}
-              />
-              <Route
-                path="/xstate-dynamic-models"
-                element={<XstateDynamicCarsPage />}
-              />
-              <Route
-                path="/jotai-dynamic-models"
-                element={<JotaiDynamicCarsPage />}
-              />
-              <Route
-                path="/effector-page-model"
-                element={<EffectorPageModelCarsPage />}
-              />
-              <Route
-                path="/mobx-page-model"
-                element={<MobxPageModelCarsPage />}
-              />
-              <Route path="*" element={<Navigate to="/effector" replace />} />
-            </Routes>
-          </div>
+          <DataSourceModeProvider>
+            <div className="container">
+              <TabNav />
+              <DataSourceSwitch />
+              <Routes>
+                <Route path="/" element={<Navigate to="/effector" replace />} />
+                <Route path="/effector" element={<EffectorCarsPage />} />
+                <Route path="/zustand" element={<ZustandCarsPage />} />
+                <Route path="/mobx" element={<MobxCarsPage />} />
+                <Route path="/react-query" element={<ReactQueryCarsPage />} />
+                <Route
+                  path="/react-query-fsd"
+                  element={<DataSourcePage component={ReactQueryFsdCarsPage} />}
+                />
+                <Route
+                  path="/react-query-atomic-design"
+                  element={
+                    <DataSourcePage
+                      component={ReactQueryAtomicDesignCarsPage}
+                    />
+                  }
+                />
+                <Route
+                  path="/react-query-clean-architecture"
+                  element={
+                    <DataSourcePage
+                      component={ReactQueryCleanArchitectureCarsPage}
+                    />
+                  }
+                />
+                <Route
+                  path="/react-query-ddd"
+                  element={<DataSourcePage component={ReactQueryDddCarsPage} />}
+                />
+                <Route
+                  path="/react-query-vertical-slice-architecture"
+                  element={
+                    <DataSourcePage
+                      component={ReactQueryVerticalSliceCarsPage}
+                    />
+                  }
+                />
+                <Route
+                  path="/react-query-mvvm"
+                  element={
+                    <DataSourcePage component={ReactQueryMvvmCarsPage} />
+                  }
+                />
+                <Route path="/rxjs" element={<RxjsCarsPage />} />
+                <Route path="/reatom" element={<ReatomCarsPage />} />
+                <Route path="/xstate" element={<XstateCarsPage />} />
+                <Route path="/jotai" element={<JotaiCarsPage />} />
+                <Route path="/empty" element={<EmptyPage />} />
+                <Route
+                  path="/effector-dynamic-models"
+                  element={<EffectorDynamicCarsPage />}
+                />
+                <Route
+                  path="/zustand-dynamic-models"
+                  element={<ZustandDynamicCarsPage />}
+                />
+                <Route
+                  path="/mobx-dynamic-models"
+                  element={<MobxDynamicCarsPage />}
+                />
+                <Route
+                  path="/rxjs-dynamic-models"
+                  element={<RxjsDynamicCarsPage />}
+                />
+                <Route
+                  path="/reatom-dynamic-models"
+                  element={<ReatomDynamicCarsPage />}
+                />
+                <Route
+                  path="/xstate-dynamic-models"
+                  element={<XstateDynamicCarsPage />}
+                />
+                <Route
+                  path="/jotai-dynamic-models"
+                  element={<JotaiDynamicCarsPage />}
+                />
+                <Route
+                  path="/effector-page-model"
+                  element={<EffectorPageModelCarsPage />}
+                />
+                <Route
+                  path="/mobx-page-model"
+                  element={<MobxPageModelCarsPage />}
+                />
+                <Route path="*" element={<Navigate to="/effector" replace />} />
+              </Routes>
+            </div>
+          </DataSourceModeProvider>
         </BrowserRouter>
       </QueryClientProvider>
     </reatomContext.Provider>

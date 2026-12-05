@@ -1,0 +1,46 @@
+import { useLocation } from 'react-router-dom';
+import { useDataSourceMode, type DataSourceMode } from './DataSourceMode';
+import './data-source-switch.css';
+
+const routes = new Set([
+  '/react-query-fsd',
+  '/react-query-atomic-design',
+  '/react-query-clean-architecture',
+  '/react-query-ddd',
+  '/react-query-mvvm',
+  '/react-query-vertical-slice-architecture',
+]);
+
+export function DataSourceSwitch() {
+  const { pathname } = useLocation();
+  const { mode, setMode } = useDataSourceMode();
+
+  if (!routes.has(pathname)) {
+    return null;
+  }
+
+  return (
+    <div className="data-source-switch" role="group" aria-label="Data source">
+      <span>Data source:</span>
+      {(['http', 'indexeddb'] as const).map((source: DataSourceMode) => {
+        return (
+          <button
+            key={source}
+            type="button"
+            className={
+              source === mode
+                ? 'data-source-option active'
+                : 'data-source-option'
+            }
+            aria-pressed={source === mode}
+            onClick={() => {
+              setMode(source);
+            }}
+          >
+            {source === 'http' ? 'HTTP' : 'IndexedDB'}
+          </button>
+        );
+      })}
+    </div>
+  );
+}

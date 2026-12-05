@@ -1,7 +1,8 @@
 import { useMutation } from '@tanstack/react-query';
-import { deleteCar } from '../api/deleteCar';
+import { useVerticalSliceDataSource } from '../../../common/data-source';
 
 export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
+  const { deleteCar } = useVerticalSliceDataSource();
   const mutation = useMutation({ mutationFn: deleteCar, onSuccess });
 
   return {

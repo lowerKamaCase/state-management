@@ -1,15 +1,16 @@
 import { useMutation } from '@tanstack/react-query';
 import type { UpdateCarInput } from '../../../car/domain';
-import { updateCar } from '../api/updateCar';
+import { useDddSource } from '../../../source-context';
 
 export function useUpdateCar({
   onSuccess,
 }: {
   onSuccess: () => void | Promise<unknown>;
 }) {
+  const source = useDddSource();
   const mutation = useMutation({
     mutationFn: ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return updateCar(id, input);
+      return source.updateCar(id, input);
     },
     onSuccess,
   });

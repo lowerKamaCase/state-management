@@ -1,12 +1,13 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { getCars } from '../../api/cars';
+import { useCarsDataSource } from '../../dataSource';
 import type { CarsQueryParams } from './types/cars-query-params';
 
 export function useCarsList(params: CarsQueryParams) {
+  const { source, mode } = useCarsDataSource();
   const query = useQuery({
-    queryKey: ['atomic-design', 'cars', params],
+    queryKey: ['atomic-design', 'cars', mode, params],
     queryFn: () => {
-      return getCars(params);
+      return source.listCars(params);
     },
     placeholderData: keepPreviousData,
   });

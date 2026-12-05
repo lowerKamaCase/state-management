@@ -1,11 +1,20 @@
 import { DeleteCarDialog } from '../slices/delete-car';
 import { CarsCatalog } from '../slices/list-cars/ui/CarsCatalog';
+import { MvvmSourceProvider } from '../source-context';
 import { useCarsPageViewModel } from '../view-model/useCarsPageViewModel';
 import { CarCreator } from './CarCreator';
 import { CarEditor } from './CarEditor';
 import { PreparationDialog } from './PreparationDialog';
 
 export function CarsPage() {
+  return (
+    <MvvmSourceProvider>
+      <CarsPageContent />
+    </MvvmSourceProvider>
+  );
+}
+
+function CarsPageContent() {
   const viewModel = useCarsPageViewModel();
   const { listParams, list, isCreating, editingCar, tasksCar, carToDelete } =
     viewModel;

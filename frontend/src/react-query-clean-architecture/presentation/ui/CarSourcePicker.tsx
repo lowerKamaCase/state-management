@@ -1,9 +1,11 @@
 import { useState } from 'react';
+import type { DataSourceMode } from '../../../data-source-mode/DataSourceMode';
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CarListItem, CarsQueryParams } from '../../domain';
 import { useCarsList } from '../model/useCarsList';
 
 interface CarSourcePickerProps {
+  source: DataSourceMode;
   repository: CarRepository;
   selectedCar: CarListItem | null;
   onSelect: (car: CarListItem | null) => void;
@@ -11,6 +13,7 @@ interface CarSourcePickerProps {
 }
 
 export function CarSourcePicker({
+  source,
   repository,
   selectedCar,
   onSelect,
@@ -25,7 +28,7 @@ export function CarSourcePicker({
     page,
     pageSize: 20,
   };
-  const list = useCarsList(repository, params);
+  const list = useCarsList(repository, source, params);
   const selectedIsOnPage = selectedCar
     ? list.cars.some((car) => {
         return car.id === selectedCar.id;

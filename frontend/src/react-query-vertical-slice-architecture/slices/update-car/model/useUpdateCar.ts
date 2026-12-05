@@ -1,12 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { updateCar } from '../api/updateCar';
+import { useVerticalSliceDataSource } from '../../../common/data-source';
 
 export function useUpdateCar({
   onSuccess,
 }: {
   onSuccess: () => void | Promise<unknown>;
 }) {
+  const { updateCar } = useVerticalSliceDataSource();
   const mutation = useMutation({
     mutationFn: ({ id, input }: { id: string; input: UpdateCarInput }) => {
       return updateCar(id, input);

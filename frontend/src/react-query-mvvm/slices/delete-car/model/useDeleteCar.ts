@@ -1,8 +1,9 @@
 import { useMutation } from '@tanstack/react-query';
-import { deleteCar } from '../api/deleteCar';
+import { useMvvmSource } from '../../../source-context';
 
 export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const mutation = useMutation({ mutationFn: deleteCar, onSuccess });
+  const source = useMvvmSource();
+  const mutation = useMutation({ mutationFn: source.deleteCar, onSuccess });
 
   return {
     deleteCar: mutation.mutate,

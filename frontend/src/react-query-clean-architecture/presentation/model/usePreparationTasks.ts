@@ -1,13 +1,15 @@
 import { useMutation, useQuery } from '@tanstack/react-query';
+import type { DataSourceMode } from '../../../data-source-mode/DataSourceMode';
 import type { PreparationTaskRepository } from '../../application/ports/PreparationTaskRepository';
 import type { PreparationTaskStatus } from '../../domain';
 
 export function usePreparationTasks(
   repository: PreparationTaskRepository,
+  source: DataSourceMode,
   carId: string,
 ) {
   const query = useQuery({
-    queryKey: ['clean-architecture', 'preparation-tasks', carId],
+    queryKey: ['clean-architecture', 'preparation-tasks', source, carId],
     queryFn: () => {
       return repository.list(carId);
     },

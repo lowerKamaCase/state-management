@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import type { DataSourceMode } from '../../../data-source-mode/DataSourceMode';
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CarListItem, CreateCarInput } from '../../domain';
 import { useCreateCar } from '../model/useCreateCar';
@@ -6,6 +7,7 @@ import { CarFormModal } from './CarFormModal';
 import { CarSourcePicker } from './CarSourcePicker';
 
 interface CarCreatorProps {
+  source: DataSourceMode;
   repository: CarRepository;
   onClose: () => void;
   onSaved: () => void;
@@ -26,7 +28,12 @@ function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
   };
 }
 
-export function CarCreator({ repository, onClose, onSaved }: CarCreatorProps) {
+export function CarCreator({
+  source,
+  repository,
+  onClose,
+  onSaved,
+}: CarCreatorProps) {
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
   const creation = useCreateCar(repository, { onSuccess: onSaved });
   const initialValues = useMemo(() => {
@@ -46,6 +53,7 @@ export function CarCreator({ repository, onClose, onSaved }: CarCreatorProps) {
       isSubmitting={creation.isPending}
     >
       <CarSourcePicker
+        source={source}
         repository={repository}
         selectedCar={selectedCar}
         onSelect={setSelectedCar}

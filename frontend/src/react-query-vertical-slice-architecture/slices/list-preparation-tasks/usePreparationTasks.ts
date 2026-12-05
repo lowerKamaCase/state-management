@@ -1,11 +1,12 @@
 import { useQuery } from '@tanstack/react-query';
-import { getPreparationTasks } from './api/tasks';
+import { useVerticalSliceDataSource } from '../../common/data-source';
 
 export function usePreparationTasks(carId: string) {
+  const { mode, listTasks } = useVerticalSliceDataSource();
   const query = useQuery({
-    queryKey: ['vertical-slice', 'preparation-tasks', carId],
+    queryKey: ['vertical-slice', 'preparation-tasks', mode, carId],
     queryFn: () => {
-      return getPreparationTasks(carId);
+      return listTasks(carId);
     },
   });
 
