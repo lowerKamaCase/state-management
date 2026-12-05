@@ -67,6 +67,14 @@ CORS origins are read from `CORS_ORIGINS` (comma-separated). Validation is stric
 
 Requires Node.js and a local Postgres instance (or a Neon/any Postgres connection string).
 
+After the one-time setup below, start the local PostgreSQL container, backend, and frontend together from the repository root:
+
+```powershell
+.\dev.cmd
+```
+
+In Bash, use `npm run dev`. The launcher starts Docker Desktop when needed, starts the existing `tables-backend-pg` container for the local `localhost:55432` database, and then runs both development servers. Press Ctrl+C to stop the servers. The frontend is at `http://localhost:5173`; Swagger is at `http://localhost:3000/api/docs`.
+
 ```bash
 # backend
 cd backend
