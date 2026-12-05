@@ -18,6 +18,10 @@ events, behavioral entity classes, or repository/use-case abstractions. The
 modules therefore stay domain-oriented and pragmatic: car and task API/query
 functions are local to this tab, and the UI composes them explicitly.
 
+`CarCreator` searches existing cars and copies only editable attributes as
+starting values for a new car. `CarEditor` changes an existing car. Their
+separate components share a form without a create/edit mode switch.
+
 React Query owns server state with isolated `['ddd', ...]` keys. The page wires
 car edits, deletion, and task changes to catalog refresh callbacks. The task
 dialog owns its task query and reports changes to the page; no model imports

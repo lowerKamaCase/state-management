@@ -1,16 +1,18 @@
-import type { FormEventHandler } from 'react';
+import type { FormEventHandler, ReactNode } from 'react';
 import { Button } from '../atoms/Button';
 import { Input } from '../atoms/Input';
 import { Select } from '../atoms/Select';
 import { BODY_TYPES } from '../model/car/constants/body-types';
-import type { Car } from '../model/car/types/car';
 import type { CarFormErrors } from '../model/car/types/car-form-errors';
+import type { CreateCarInput } from '../model/car/types/create-car-input';
 import { DialogFrame } from '../molecules/DialogFrame';
 import { Field } from '../molecules/Field';
 
 interface CarFormProps {
-  mode: 'create' | 'edit';
-  initialValues?: Car;
+  title: string;
+  submitLabel: string;
+  initialValues?: CreateCarInput;
+  children?: ReactNode;
   errors: CarFormErrors;
   submitError: string | null;
   busy: boolean;
@@ -19,8 +21,10 @@ interface CarFormProps {
 }
 
 export function CarForm({
-  mode,
+  title,
+  submitLabel,
   initialValues,
+  children,
   errors,
   submitError,
   busy,
@@ -28,17 +32,14 @@ export function CarForm({
   onSubmit,
 }: CarFormProps) {
   return (
-    <DialogFrame
-      title={mode === 'create' ? 'Add car' : 'Edit car'}
-      onClose={onClose}
-      busy={busy}
-    >
+    <DialogFrame title={title} onClose={onClose} busy={busy}>
       <form className="stack" onSubmit={onSubmit}>
         {submitError && (
           <div className="alert" role="alert">
             {submitError}
           </div>
         )}
+        {children}
         <Field label="Brand *" error={errors.brand}>
           <Input
             name="brand"
@@ -85,7 +86,7 @@ export function CarForm({
         </Field>
         <Field label="Body type *" error={errors.bodyType}>
           <Select name="bodyType" defaultValue={initialValues?.bodyType ?? ''}>
-            <option value="">Select…</option>
+            <option value="">Select...</option>
             {BODY_TYPES.map((type) => {
               return (
                 <option key={type} value={type}>
@@ -96,7 +97,7 @@ export function CarForm({
           </Select>
         </Field>
         <Button type="submit" disabled={busy}>
-          {busy ? 'Saving…' : mode === 'create' ? 'Create' : 'Save'}
+          {busy ? 'Saving...' : submitLabel}
         </Button>
       </form>
     </DialogFrame>

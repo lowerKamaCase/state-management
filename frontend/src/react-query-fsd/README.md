@@ -12,7 +12,7 @@ This tab uses the same car CRUD, filters, sorting, and pagination as the origina
 - Mutation hooks receive callbacks as an options object, for example `useAddPreparationTask({ onSuccess })`. The caller composes the callback; the hook runs it after a successful mutation.
 - `features/delete-car` also owns its confirmation dialog; the mutation error is displayed there. The page receives only the successful deletion callback and refreshes its list.
 - `widgets/car-catalog` renders filters, table, and pagination. It receives data and callbacks through props.
-- `widgets/car-editor` composes create and update hooks with the form.
+- `widgets/car-editor` has separate create and edit components. Creation selects an existing car in a dedicated picker, projects only editable fields into the form, and resets the form when a different car is selected.
 - `widgets/preparation-dialog` composes task query and mutation hooks inside the mounted modal.
 - `pages/cars` wires widgets together. After a task changes, the modal calls `onChanged`; the page uses that callback to refresh the car list. Neither task model imports the car model nor car model imports the task model.
 

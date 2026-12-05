@@ -17,6 +17,7 @@ const TABS = [
     value: 'react-query-vertical-slice-architecture',
     label: 'React Query (Vertical Slice Architecture)',
   },
+  { value: 'react-query-mvvm', label: 'React Query (MVVM)' },
   { value: 'rxjs', label: 'RxJS' },
   { value: 'reatom', label: 'Reatom' },
   { value: 'xstate', label: 'XState' },

@@ -1,34 +1,29 @@
-import type { Car, CreateCarInput } from '../common/car-domain';
+import type { CreateCarInput } from '../common/car-domain';
 import { CarFormModal } from '../common/car-form/CarFormModal';
-import { useCreateCar } from '../slices/create-car';
+import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 import { useUpdateCar } from '../slices/update-car';
 
 interface CarEditorProps {
-  mode: 'create' | 'edit';
-  car?: Car;
+  car: CarListItem;
   onClose: () => void;
-  onSaved: () => void;
+  onSaved: () => void | Promise<unknown>;
 }
 
-export function CarEditor({ mode, car, onClose, onSaved }: CarEditorProps) {
-  const create = useCreateCar({ onSuccess: onSaved });
+export function CarEditor({ car, onClose, onSaved }: CarEditorProps) {
   const update = useUpdateCar({ onSuccess: onSaved });
 
   const save = async (values: CreateCarInput) => {
-    if (mode === 'edit' && car) {
-      await update.updateCar({ id: car.id, input: values });
-    } else {
-      await create.createCar(values);
-    }
+    await update.updateCar({ id: car.id, input: values });
   };
 
   return (
     <CarFormModal
-      mode={mode}
+      title="Edit car"
+      submitLabel="Save"
       initialValues={car}
       onClose={onClose}
       onSubmit={save}
-      isSubmitting={create.isPending || update.isPending}
+      isSubmitting={update.isPending}
     />
   );
 }

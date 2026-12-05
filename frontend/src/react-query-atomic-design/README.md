@@ -2,6 +2,10 @@
 
 This tab repeats the car CRUD, filters, sorting, pagination, and preparation tasks from `react-query-fsd` using an Atomic Design UI hierarchy.
 
+`CarCreator` and `CarEditor` are separate controllers. The creator can search
+and page through existing cars, copy editable fields into a new form, and then
+create a distinct car; the editor only updates an existing car.
+
 ## How the two installed skills were reconciled
 
 - Both describe atoms, molecules, organisms, and templates. Han also names design tokens **quarks** and adds **pages**. `CarsCatalog` groups filters, table, and pagination, like the FSD catalog widget. It lives in `controllers/` as the catalog composition boundary. This example has no `templates/` folder: only one catalog page uses this layout, so a template would merely pass slots through. A template becomes useful when distinct pages share a meaningful layout.

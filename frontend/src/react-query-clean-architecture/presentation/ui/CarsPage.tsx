@@ -4,6 +4,7 @@ import type { PreparationTaskRepository } from '../../application/ports/Preparat
 import type { CarListItem } from '../../domain';
 import { useCarsList } from '../model/useCarsList';
 import { useCarsListParams } from '../model/useCarsListParams';
+import { CarCreator } from './CarCreator';
 import { CarEditor } from './CarEditor';
 import { CarsCatalog } from './CarsCatalog';
 import { DeleteCarDialog } from './DeleteCarDialog';
@@ -11,8 +12,6 @@ import { PreparationDialog } from './PreparationDialog';
 import './catalog.css';
 import './dialog.css';
 import './delete-car-dialog.css';
-
-type EditorState = { mode: 'create' } | { mode: 'edit'; car: CarListItem };
 
 interface CarsPageProps {
   carRepository: CarRepository;
@@ -24,7 +23,8 @@ export function CarsPage({
   preparationTaskRepository,
 }: CarsPageProps) {
   const listParams = useCarsListParams();
-  const [editor, setEditor] = useState<EditorState | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
@@ -47,7 +47,7 @@ export function CarsPage({
           type="button"
           className="btn"
           onClick={() => {
-            setEditor({ mode: 'create' });
+            setIsCreating(true);
           }}
         >
           Add car
@@ -75,7 +75,7 @@ export function CarsPage({
         onPageSizeChange={listParams.changePageSize}
         onOpenTasks={setTasksCar}
         onEdit={(car) => {
-          setEditor({ mode: 'edit', car });
+          setEditingCar(car);
         }}
         onDelete={setCarToDelete}
       />
@@ -92,12 +92,21 @@ export function CarsPage({
         />
       )}
 
-      {editor && (
-        <CarEditor
-          mode={editor.mode}
-          car={editor.mode === 'edit' ? editor.car : undefined}
+      {isCreating && (
+        <CarCreator
+          repository={carRepository}
           onClose={() => {
-            setEditor(null);
+            setIsCreating(false);
+          }}
+          onSaved={list.refetch}
+        />
+      )}
+
+      {editingCar && (
+        <CarEditor
+          car={editingCar}
+          onClose={() => {
+            setEditingCar(null);
           }}
           onSaved={list.refetch}
           repository={carRepository}

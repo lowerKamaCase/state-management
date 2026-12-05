@@ -6,7 +6,7 @@ import {
 } from '../../../entities/car';
 import { DeleteCarDialog } from '../../../features/delete-car';
 import { CarsCatalog } from '../../../widgets/car-catalog';
-import { CarEditor } from '../../../widgets/car-editor';
+import { CarCreator, CarEditor } from '../../../widgets/car-editor';
 import { PreparationDialog } from '../../../widgets/preparation-dialog';
 
 type EditorState = { mode: 'create' } | { mode: 'edit'; car: CarListItem };
@@ -80,10 +80,17 @@ export function CarsPage() {
         />
       )}
 
-      {editor && (
+      {editor?.mode === 'create' && (
+        <CarCreator
+          onClose={() => {
+            setEditor(null);
+          }}
+          onSaved={list.refetch}
+        />
+      )}
+      {editor?.mode === 'edit' && (
         <CarEditor
-          mode={editor.mode}
-          car={editor.mode === 'edit' ? editor.car : undefined}
+          car={editor.car}
           onClose={() => {
             setEditor(null);
           }}

@@ -2,6 +2,10 @@
 
 The tab has the same car catalog, CRUD dialogs, and preparation tasks as the FSD and Atomic Design tabs. Its difference is the direction of source dependencies:
 
+The creator can copy editable fields from a car found through the injected
+repository before creating a new car. `CarCreator` and `CarEditor` are separate
+presentation components; the editor has no picker or creation dependency.
+
 ```text
 domain ← application/ports ← presentation
                   ↑

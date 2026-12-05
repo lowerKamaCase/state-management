@@ -1,10 +1,5 @@
-import { useId, useState } from 'react';
-import {
-  BODY_TYPES,
-  type BodyType,
-  type Car,
-  type CreateCarInput,
-} from '../car-domain';
+import { useId, useState, type ReactNode } from 'react';
+import { BODY_TYPES, type BodyType, type CreateCarInput } from '../car-domain';
 
 interface FormValues {
   brand: string;
@@ -66,16 +61,20 @@ function validate(values: FormValues): FormErrors {
 }
 
 interface CarFormModalProps {
-  mode: 'create' | 'edit';
-  initialValues?: Car;
+  title: string;
+  submitLabel: string;
+  initialValues?: CreateCarInput;
+  children?: ReactNode;
   onClose: () => void;
   onSubmit: (values: CreateCarInput) => Promise<void>;
   isSubmitting: boolean;
 }
 
 export function CarFormModal({
-  mode,
+  title,
+  submitLabel,
   initialValues,
+  children,
   onClose,
   onSubmit,
   isSubmitting,
@@ -85,17 +84,7 @@ export function CarFormModal({
     return `${uid}-${name}`;
   };
   const [values, setValues] = useState<FormValues>(() => {
-    return mode === 'edit' && initialValues
-      ? {
-          brand: initialValues.brand,
-          model: initialValues.model,
-          year: initialValues.year,
-          price: initialValues.price,
-          mileage: initialValues.mileage,
-          color: initialValues.color,
-          bodyType: initialValues.bodyType,
-        }
-      : EMPTY_VALUES;
+    return initialValues ? { ...initialValues } : { ...EMPTY_VALUES };
   });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -144,7 +133,7 @@ export function CarFormModal({
         aria-labelledby={fieldId('title')}
       >
         <h4 className="modal-title" id={fieldId('title')}>
-          {mode === 'create' ? 'Add car' : 'Edit car'}
+          {title}
         </h4>
         <form onSubmit={handleSubmit}>
           <div className="stack">
@@ -154,6 +143,7 @@ export function CarFormModal({
                 {submitError}
               </div>
             )}
+            {children}
             <div className="field">
               <label htmlFor={fieldId('brand')}>Brand *</label>
               <input
@@ -260,7 +250,7 @@ export function CarFormModal({
               disabled={isSubmitting}
               style={{ marginTop: 8 }}
             >
-              {isSubmitting ? 'Saving…' : mode === 'create' ? 'Create' : 'Save'}
+              {isSubmitting ? 'Saving…' : submitLabel}
             </button>
           </div>
         </form>

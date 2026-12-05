@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '../atoms/Button';
+import { CarCreator } from '../controllers/CarCreator';
 import { CarEditor } from '../controllers/CarEditor';
 import { CarsCatalog } from '../controllers/CarsCatalog';
 import { DeleteCarDialog } from '../controllers/DeleteCarDialog';
@@ -10,11 +11,10 @@ import { useCarsListParams } from '../model/car/useCarsListParams';
 import '../quarks/tokens.css';
 import '../styles.css';
 
-type EditorState = { mode: 'create' } | { mode: 'edit'; car: CarListItem };
-
 export function CarsPage() {
   const listParams = useCarsListParams();
-  const [editor, setEditor] = useState<EditorState | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
@@ -36,7 +36,7 @@ export function CarsPage() {
         <Button
           type="button"
           onClick={() => {
-            setEditor({ mode: 'create' });
+            setIsCreating(true);
           }}
         >
           Add car
@@ -64,7 +64,7 @@ export function CarsPage() {
         onPageSizeChange={listParams.changePageSize}
         onOpenTasks={setTasksCar}
         onEdit={(car) => {
-          setEditor({ mode: 'edit', car });
+          setEditingCar(car);
         }}
         onDelete={setCarToDelete}
       />
@@ -80,12 +80,19 @@ export function CarsPage() {
         />
       )}
 
-      {editor && (
-        <CarEditor
-          mode={editor.mode}
-          car={editor.mode === 'edit' ? editor.car : undefined}
+      {isCreating && (
+        <CarCreator
           onClose={() => {
-            setEditor(null);
+            setIsCreating(false);
+          }}
+          onSaved={list.refetch}
+        />
+      )}
+      {editingCar && (
+        <CarEditor
+          car={editingCar}
+          onClose={() => {
+            setEditingCar(null);
           }}
           onSaved={list.refetch}
         />

@@ -4,14 +4,14 @@ import type { CarListItem } from '../slices/list-cars/model/types/car-list-item'
 import { useCarsList } from '../slices/list-cars/model/useCarsList';
 import { useCarsListParams } from '../slices/list-cars/model/useCarsListParams';
 import { CarsCatalog } from '../slices/list-cars/ui/CarsCatalog';
+import { CarCreator } from './CarCreator';
 import { CarEditor } from './CarEditor';
 import { PreparationDialog } from './PreparationDialog';
 
-type EditorState = { mode: 'create' } | { mode: 'edit'; car: CarListItem };
-
 export function CarsPage() {
   const listParams = useCarsListParams();
-  const [editor, setEditor] = useState<EditorState | null>(null);
+  const [isCreating, setIsCreating] = useState(false);
+  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
@@ -36,7 +36,7 @@ export function CarsPage() {
           type="button"
           className="btn"
           onClick={() => {
-            setEditor({ mode: 'create' });
+            setIsCreating(true);
           }}
         >
           Add car
@@ -64,7 +64,7 @@ export function CarsPage() {
         onPageSizeChange={listParams.changePageSize}
         onOpenTasks={setTasksCar}
         onEdit={(car) => {
-          setEditor({ mode: 'edit', car });
+          setEditingCar(car);
         }}
         onDelete={setCarToDelete}
       />
@@ -80,12 +80,19 @@ export function CarsPage() {
         />
       )}
 
-      {editor && (
+      {editingCar && (
         <CarEditor
-          mode={editor.mode}
-          car={editor.mode === 'edit' ? editor.car : undefined}
+          car={editingCar}
           onClose={() => {
-            setEditor(null);
+            setEditingCar(null);
+          }}
+          onSaved={list.refetch}
+        />
+      )}
+      {isCreating && (
+        <CarCreator
+          onClose={() => {
+            setIsCreating(false);
           }}
           onSaved={list.refetch}
         />

@@ -1,34 +1,31 @@
-import type { Car, CreateCarInput } from '../../../entities/car';
-import { useCreateCar } from '../../../features/create-car';
+import { useMemo } from 'react';
+import type { Car } from '../../../entities/car';
 import { useUpdateCar } from '../../../features/update-car';
 import { CarFormModal } from './CarFormModal';
+import { toCreateInput } from './toCreateInput';
 
 interface CarEditorProps {
-  mode: 'create' | 'edit';
-  car?: Car;
+  car: Car;
   onClose: () => void;
   onSaved: () => void;
 }
 
-export function CarEditor({ mode, car, onClose, onSaved }: CarEditorProps) {
-  const create = useCreateCar({ onSuccess: onSaved });
+export function CarEditor({ car, onClose, onSaved }: CarEditorProps) {
   const update = useUpdateCar({ onSuccess: onSaved });
-
-  const save = async (values: CreateCarInput) => {
-    if (mode === 'edit' && car) {
-      await update.updateCar({ id: car.id, input: values });
-    } else {
-      await create.createCar(values);
-    }
-  };
+  const initialValues = useMemo(() => {
+    return toCreateInput(car);
+  }, [car]);
 
   return (
     <CarFormModal
-      mode={mode}
-      initialValues={car}
+      title="Edit car"
+      submitLabel="Save"
+      initialValues={initialValues}
       onClose={onClose}
-      onSubmit={save}
-      isSubmitting={create.isPending || update.isPending}
+      onSubmit={async (values) => {
+        await update.updateCar({ id: car.id, input: values });
+      }}
+      isSubmitting={update.isPending}
     />
   );
 }
