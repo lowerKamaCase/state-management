@@ -17,6 +17,13 @@ const routes = new Set([
   '/zustand-vertical-slice-architecture',
   '/zustand-mvvm',
   '/zustand-hexogonal-architecture',
+  '/effector-fsd',
+  '/effector-atomic-design',
+  '/effector-clean-architecture',
+  '/effector-ddd',
+  '/effector-vertical-slice-architecture',
+  '/effector-mvvm',
+  '/effector-hexogonal-architecture',
 ]);
 
 export function DataSourceSwitch() {

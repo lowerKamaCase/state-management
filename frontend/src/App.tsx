@@ -7,8 +7,15 @@ import {
   useDataSourceMode,
 } from './data-source-mode/DataSourceMode';
 import { DataSourceSwitch } from './data-source-mode/DataSourceSwitch';
+import { CarsPage as EffectorAtomicDesignCarsPage } from './effector-atomic-design/pages/CarsPage';
+import { CarsPage as EffectorCleanArchitectureCarsPage } from './effector-clean-architecture';
+import { CarsPage as EffectorDddCarsPage } from './effector-ddd/page/CarsPage';
 import { CarsPage as EffectorDynamicCarsPage } from './effector-dynamic-models/ui/CarsPage';
+import { CarsPage as EffectorFsdCarsPage } from './effector-fsd/pages/cars';
+import { CarsPage as EffectorHexogonalCarsPage } from './effector-hexogonal-architecture';
+import { CarsPage as EffectorMvvmCarsPage } from './effector-mvvm/view/CarsPage';
 import { CarsPage as EffectorPageModelCarsPage } from './effector-page-model/ui/CarsPage';
+import { CarsPage as EffectorVerticalSliceCarsPage } from './effector-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as EffectorCarsPage } from './effector/ui/CarsPage';
 import { EmptyPage } from './empty/EmptyPage';
 import { CarsPage as JotaiDynamicCarsPage } from './jotai-dynamic-models/ui/CarsPage';
@@ -160,6 +167,50 @@ export default function App() {
                     path="/zustand-hexogonal-architecture"
                     element={
                       <DataSourcePage component={ZustandHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/effector-fsd"
+                    element={<DataSourcePage component={EffectorFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/effector-atomic-design"
+                    element={
+                      <DataSourcePage
+                        component={EffectorAtomicDesignCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/effector-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={EffectorCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/effector-ddd"
+                    element={<DataSourcePage component={EffectorDddCarsPage} />}
+                  />
+                  <Route
+                    path="/effector-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage
+                        component={EffectorVerticalSliceCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/effector-mvvm"
+                    element={
+                      <DataSourcePage component={EffectorMvvmCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/effector-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={EffectorHexogonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />

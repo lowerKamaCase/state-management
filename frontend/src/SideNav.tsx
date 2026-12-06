@@ -64,6 +64,25 @@ const ARCHITECTURE_FAMILIES = [
       },
     ],
   },
+  {
+    id: 'effector',
+    label: 'Effector',
+    links: [
+      { value: 'effector-fsd', label: 'FSD' },
+      { value: 'effector-atomic-design', label: 'Atomic Design' },
+      { value: 'effector-clean-architecture', label: 'Clean Architecture' },
+      { value: 'effector-ddd', label: 'DDD' },
+      {
+        value: 'effector-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'effector-mvvm', label: 'MVVM' },
+      {
+        value: 'effector-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
 ];
 
 type Group = 'static' | 'dynamic' | 'architecture';

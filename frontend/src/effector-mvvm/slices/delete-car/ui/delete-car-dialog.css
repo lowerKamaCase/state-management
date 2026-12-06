@@ -1,0 +1,12 @@
+.evm-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.evm-delete-button {
+  background: var(--color-danger);
+}
+
+.evm-delete-button:hover {
+  background: #c92a2a;
+}
