@@ -1,0 +1,12 @@
+.jotai-ddd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.jotai-ddd-delete-button {
+  background: var(--color-danger);
+}
+
+.jotai-ddd-delete-button:hover {
+  background: #c92a2a;
+}

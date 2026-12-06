@@ -1,0 +1,31 @@
+import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
+import { useDddSource } from '../../../source-context';
+import type { PreparationTaskStatus } from '../../domain';
+
+export function useSetPreparationTaskStatus({
+  onSuccess,
+}: {
+  onSuccess: () => void;
+}) {
+  const source = useDddSource();
+  const mutation = useJotaiAction(
+    ({
+      carId,
+      taskId,
+      status,
+    }: {
+      carId: string;
+      taskId: string;
+      status: PreparationTaskStatus;
+    }) => {
+      return source.setTaskStatus(carId, taskId, status);
+    },
+    { onSuccess },
+  );
+
+  return {
+    setStatus: mutation.mutate,
+    isPending: mutation.isPending,
+    error: mutation.error,
+  };
+}

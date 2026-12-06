@@ -31,6 +31,13 @@ const routes = new Set([
   '/mobx-vertical-slice-architecture',
   '/mobx-mvvm',
   '/mobx-hexogonal-architecture',
+  '/jotai-fsd',
+  '/jotai-atomic-design',
+  '/jotai-clean-architecture',
+  '/jotai-ddd',
+  '/jotai-vertical-slice-architecture',
+  '/jotai-mvvm',
+  '/jotai-hexogonal-architecture',
 ]);
 
 export function DataSourceSwitch() {

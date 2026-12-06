@@ -102,6 +102,25 @@ const ARCHITECTURE_FAMILIES = [
       },
     ],
   },
+  {
+    id: 'jotai',
+    label: 'Jotai',
+    links: [
+      { value: 'jotai-fsd', label: 'FSD' },
+      { value: 'jotai-atomic-design', label: 'Atomic Design' },
+      { value: 'jotai-clean-architecture', label: 'Clean Architecture' },
+      { value: 'jotai-ddd', label: 'DDD' },
+      {
+        value: 'jotai-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'jotai-mvvm', label: 'MVVM' },
+      {
+        value: 'jotai-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
 ];
 
 type Group = 'static' | 'dynamic' | 'architecture';

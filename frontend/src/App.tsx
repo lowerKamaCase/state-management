@@ -18,7 +18,14 @@ import { CarsPage as EffectorPageModelCarsPage } from './effector-page-model/ui/
 import { CarsPage as EffectorVerticalSliceCarsPage } from './effector-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as EffectorCarsPage } from './effector/ui/CarsPage';
 import { EmptyPage } from './empty/EmptyPage';
+import { CarsPage as JotaiAtomicDesignCarsPage } from './jotai-atomic-design/pages/CarsPage';
+import { CarsPage as JotaiCleanArchitectureCarsPage } from './jotai-clean-architecture';
+import { CarsPage as JotaiDddCarsPage } from './jotai-ddd/page/CarsPage';
 import { CarsPage as JotaiDynamicCarsPage } from './jotai-dynamic-models/ui/CarsPage';
+import { CarsPage as JotaiFsdCarsPage } from './jotai-fsd/pages/cars';
+import { CarsPage as JotaiHexogonalCarsPage } from './jotai-hexogonal-architecture';
+import { CarsPage as JotaiMvvmCarsPage } from './jotai-mvvm/view/CarsPage';
+import { CarsPage as JotaiVerticalSliceCarsPage } from './jotai-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as JotaiCarsPage } from './jotai/ui/CarsPage';
 import { CarsPage as MobxAtomicDesignCarsPage } from './mobx-atomic-design/pages/CarsPage';
 import { CarsPage as MobxCleanArchitectureCarsPage } from './mobx-clean-architecture';
@@ -256,6 +263,44 @@ export default function App() {
                     path="/mobx-hexogonal-architecture"
                     element={
                       <DataSourcePage component={MobxHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/jotai-fsd"
+                    element={<DataSourcePage component={JotaiFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/jotai-atomic-design"
+                    element={
+                      <DataSourcePage component={JotaiAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/jotai-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={JotaiCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/jotai-ddd"
+                    element={<DataSourcePage component={JotaiDddCarsPage} />}
+                  />
+                  <Route
+                    path="/jotai-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage component={JotaiVerticalSliceCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/jotai-mvvm"
+                    element={<DataSourcePage component={JotaiMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/jotai-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={JotaiHexogonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />
