@@ -1,0 +1,204 @@
+import { useState } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
+
+const STATIC_LINKS = [
+  { value: 'empty', label: 'Empty' },
+  { value: 'effector', label: 'Effector' },
+  { value: 'zustand', label: 'Zustand' },
+  { value: 'mobx', label: 'MobX' },
+  { value: 'rxjs', label: 'RxJS' },
+  { value: 'reatom', label: 'Reatom' },
+  { value: 'xstate', label: 'XState' },
+  { value: 'jotai', label: 'Jotai' },
+  { value: 'effector-page-model', label: 'Effector (page model)' },
+  { value: 'mobx-page-model', label: 'MobX (page model)' },
+];
+
+const DYNAMIC_LINKS = [
+  { value: 'react-query', label: 'React Query' },
+  { value: 'effector-dynamic-models', label: 'Effector' },
+  { value: 'zustand-dynamic-models', label: 'Zustand' },
+  { value: 'mobx-dynamic-models', label: 'MobX' },
+  { value: 'rxjs-dynamic-models', label: 'RxJS' },
+  { value: 'reatom-dynamic-models', label: 'Reatom' },
+  { value: 'xstate-dynamic-models', label: 'XState' },
+  { value: 'jotai-dynamic-models', label: 'Jotai' },
+];
+
+const ARCHITECTURE_FAMILIES = [
+  {
+    id: 'react-query',
+    label: 'React Query',
+    links: [
+      { value: 'react-query-fsd', label: 'FSD' },
+      { value: 'react-query-atomic-design', label: 'Atomic Design' },
+      { value: 'react-query-clean-architecture', label: 'Clean Architecture' },
+      { value: 'react-query-ddd', label: 'DDD' },
+      {
+        value: 'react-query-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'react-query-mvvm', label: 'MVVM' },
+      {
+        value: 'react-query-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
+];
+
+type Group = 'static' | 'dynamic' | 'architecture';
+type MenuLink = { value: string; label: string };
+
+function groupForRoute(route: string): Group {
+  if (
+    DYNAMIC_LINKS.some((link) => {
+      return link.value === route;
+    })
+  ) {
+    return 'dynamic';
+  }
+  for (const family of ARCHITECTURE_FAMILIES) {
+    if (
+      family.links.some((link) => {
+        return link.value === route;
+      })
+    ) {
+      return 'architecture';
+    }
+  }
+  return 'static';
+}
+
+function familyForRoute(route: string): string | null {
+  for (const family of ARCHITECTURE_FAMILIES) {
+    if (
+      family.links.some((link) => {
+        return link.value === route;
+      })
+    ) {
+      return family.id;
+    }
+  }
+  return null;
+}
+
+function MenuLinks({
+  links,
+  nested = false,
+}: {
+  links: MenuLink[];
+  nested?: boolean;
+}) {
+  return (
+    <ul
+      className={
+        nested ? 'side-nav-links side-nav-links-nested' : 'side-nav-links'
+      }
+    >
+      {links.map((link) => {
+        return (
+          <li key={link.value}>
+            <NavLink
+              to={`/${link.value}`}
+              end
+              className={({ isActive }) => {
+                return isActive ? 'side-nav-link active' : 'side-nav-link';
+              }}
+            >
+              {link.label}
+            </NavLink>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function SideNavMenu({ route }: { route: string }) {
+  const [openGroup, setOpenGroup] = useState<Group | null>(() => {
+    return groupForRoute(route);
+  });
+  const [openFamily, setOpenFamily] = useState<string | null>(() => {
+    return familyForRoute(route);
+  });
+
+  const toggleGroup = (group: Group) => {
+    setOpenGroup((current) => {
+      return current === group ? null : group;
+    });
+  };
+
+  return (
+    <nav className="side-nav" aria-label="Examples">
+      <div className="side-nav-section">
+        <button
+          className="side-nav-toggle"
+          type="button"
+          aria-expanded={openGroup === 'static'}
+          onClick={() => {
+            toggleGroup('static');
+          }}
+        >
+          Static
+        </button>
+        {openGroup === 'static' && <MenuLinks links={STATIC_LINKS} />}
+      </div>
+
+      <div className="side-nav-section">
+        <button
+          className="side-nav-toggle"
+          type="button"
+          aria-expanded={openGroup === 'dynamic'}
+          onClick={() => {
+            toggleGroup('dynamic');
+          }}
+        >
+          Dynamic
+        </button>
+        {openGroup === 'dynamic' && <MenuLinks links={DYNAMIC_LINKS} />}
+      </div>
+
+      <div className="side-nav-section">
+        <button
+          className="side-nav-toggle"
+          type="button"
+          aria-expanded={openGroup === 'architecture'}
+          onClick={() => {
+            toggleGroup('architecture');
+          }}
+        >
+          Architecture Approaches
+        </button>
+        {openGroup === 'architecture' &&
+          ARCHITECTURE_FAMILIES.map((family) => {
+            return (
+              <div className="side-nav-family" key={family.id}>
+                <button
+                  className="side-nav-toggle side-nav-toggle-nested"
+                  type="button"
+                  aria-expanded={openFamily === family.id}
+                  onClick={() => {
+                    setOpenFamily((current) => {
+                      return current === family.id ? null : family.id;
+                    });
+                  }}
+                >
+                  {family.label}
+                </button>
+                {openFamily === family.id && (
+                  <MenuLinks links={family.links} nested />
+                )}
+              </div>
+            );
+          })}
+      </div>
+    </nav>
+  );
+}
+
+export function SideNav() {
+  const { pathname } = useLocation();
+  const route = pathname.replace(/\/$/, '').slice(1);
+  return <SideNavMenu key={route} route={route} />;
+}

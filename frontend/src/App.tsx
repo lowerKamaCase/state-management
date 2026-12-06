@@ -28,7 +28,7 @@ import { CarsPage as ReatomDynamicCarsPage } from './reatom-dynamic-models/ui/Ca
 import { CarsPage as ReatomCarsPage } from './reatom/ui/CarsPage';
 import { CarsPage as RxjsDynamicCarsPage } from './rxjs-dynamic-models/ui/CarsPage';
 import { CarsPage as RxjsCarsPage } from './rxjs/ui/CarsPage';
-import { TabNav } from './TabNav';
+import { SideNav } from './SideNav';
 import { CarsPage as XstateDynamicCarsPage } from './xstate-dynamic-models/ui/CarsPage';
 import { CarsPage as XstateCarsPage } from './xstate/ui/CarsPage';
 import { CarsPage as ZustandDynamicCarsPage } from './zustand-dynamic-models/ui/CarsPage';
@@ -54,102 +54,114 @@ export default function App() {
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <DataSourceModeProvider>
-            <div className="container">
-              <TabNav />
-              <DataSourceSwitch />
-              <Routes>
-                <Route path="/" element={<Navigate to="/effector" replace />} />
-                <Route path="/effector" element={<EffectorCarsPage />} />
-                <Route path="/zustand" element={<ZustandCarsPage />} />
-                <Route path="/mobx" element={<MobxCarsPage />} />
-                <Route path="/react-query" element={<ReactQueryCarsPage />} />
-                <Route
-                  path="/react-query-fsd"
-                  element={<DataSourcePage component={ReactQueryFsdCarsPage} />}
-                />
-                <Route
-                  path="/react-query-atomic-design"
-                  element={
-                    <DataSourcePage
-                      component={ReactQueryAtomicDesignCarsPage}
-                    />
-                  }
-                />
-                <Route
-                  path="/react-query-clean-architecture"
-                  element={
-                    <DataSourcePage
-                      component={ReactQueryCleanArchitectureCarsPage}
-                    />
-                  }
-                />
-                <Route
-                  path="/react-query-ddd"
-                  element={<DataSourcePage component={ReactQueryDddCarsPage} />}
-                />
-                <Route
-                  path="/react-query-vertical-slice-architecture"
-                  element={
-                    <DataSourcePage
-                      component={ReactQueryVerticalSliceCarsPage}
-                    />
-                  }
-                />
-                <Route
-                  path="/react-query-mvvm"
-                  element={
-                    <DataSourcePage component={ReactQueryMvvmCarsPage} />
-                  }
-                />
-                <Route
-                  path="/react-query-hexogonal-architecture"
-                  element={
-                    <DataSourcePage component={ReactQueryHexogonalCarsPage} />
-                  }
-                />
-                <Route path="/rxjs" element={<RxjsCarsPage />} />
-                <Route path="/reatom" element={<ReatomCarsPage />} />
-                <Route path="/xstate" element={<XstateCarsPage />} />
-                <Route path="/jotai" element={<JotaiCarsPage />} />
-                <Route path="/empty" element={<EmptyPage />} />
-                <Route
-                  path="/effector-dynamic-models"
-                  element={<EffectorDynamicCarsPage />}
-                />
-                <Route
-                  path="/zustand-dynamic-models"
-                  element={<ZustandDynamicCarsPage />}
-                />
-                <Route
-                  path="/mobx-dynamic-models"
-                  element={<MobxDynamicCarsPage />}
-                />
-                <Route
-                  path="/rxjs-dynamic-models"
-                  element={<RxjsDynamicCarsPage />}
-                />
-                <Route
-                  path="/reatom-dynamic-models"
-                  element={<ReatomDynamicCarsPage />}
-                />
-                <Route
-                  path="/xstate-dynamic-models"
-                  element={<XstateDynamicCarsPage />}
-                />
-                <Route
-                  path="/jotai-dynamic-models"
-                  element={<JotaiDynamicCarsPage />}
-                />
-                <Route
-                  path="/effector-page-model"
-                  element={<EffectorPageModelCarsPage />}
-                />
-                <Route
-                  path="/mobx-page-model"
-                  element={<MobxPageModelCarsPage />}
-                />
-                <Route path="*" element={<Navigate to="/effector" replace />} />
-              </Routes>
+            <div className="app-layout">
+              <SideNav />
+              <main className="app-content">
+                <DataSourceSwitch />
+                <Routes>
+                  <Route
+                    path="/"
+                    element={<Navigate to="/effector" replace />}
+                  />
+                  <Route path="/effector" element={<EffectorCarsPage />} />
+                  <Route path="/zustand" element={<ZustandCarsPage />} />
+                  <Route path="/mobx" element={<MobxCarsPage />} />
+                  <Route path="/react-query" element={<ReactQueryCarsPage />} />
+                  <Route
+                    path="/react-query-fsd"
+                    element={
+                      <DataSourcePage component={ReactQueryFsdCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/react-query-atomic-design"
+                    element={
+                      <DataSourcePage
+                        component={ReactQueryAtomicDesignCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/react-query-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={ReactQueryCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/react-query-ddd"
+                    element={
+                      <DataSourcePage component={ReactQueryDddCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/react-query-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage
+                        component={ReactQueryVerticalSliceCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/react-query-mvvm"
+                    element={
+                      <DataSourcePage component={ReactQueryMvvmCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/react-query-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={ReactQueryHexogonalCarsPage} />
+                    }
+                  />
+                  <Route path="/rxjs" element={<RxjsCarsPage />} />
+                  <Route path="/reatom" element={<ReatomCarsPage />} />
+                  <Route path="/xstate" element={<XstateCarsPage />} />
+                  <Route path="/jotai" element={<JotaiCarsPage />} />
+                  <Route path="/empty" element={<EmptyPage />} />
+                  <Route
+                    path="/effector-dynamic-models"
+                    element={<EffectorDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/zustand-dynamic-models"
+                    element={<ZustandDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/mobx-dynamic-models"
+                    element={<MobxDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/rxjs-dynamic-models"
+                    element={<RxjsDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/reatom-dynamic-models"
+                    element={<ReatomDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/xstate-dynamic-models"
+                    element={<XstateDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/jotai-dynamic-models"
+                    element={<JotaiDynamicCarsPage />}
+                  />
+                  <Route
+                    path="/effector-page-model"
+                    element={<EffectorPageModelCarsPage />}
+                  />
+                  <Route
+                    path="/mobx-page-model"
+                    element={<MobxPageModelCarsPage />}
+                  />
+                  <Route
+                    path="*"
+                    element={<Navigate to="/effector" replace />}
+                  />
+                </Routes>
+              </main>
             </div>
           </DataSourceModeProvider>
         </BrowserRouter>
