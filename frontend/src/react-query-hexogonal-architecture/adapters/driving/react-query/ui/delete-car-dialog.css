@@ -1,0 +1,12 @@
+.hex-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.hex-delete-button {
+  background: var(--color-danger);
+}
+
+.hex-delete-button:hover {
+  background: #c92a2a;
+}

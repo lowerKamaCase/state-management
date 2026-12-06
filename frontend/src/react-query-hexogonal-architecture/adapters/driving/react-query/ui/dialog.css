@@ -1,0 +1,38 @@
+.hex-preparation-dialog {
+  width: 520px;
+}
+.hex-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.hex-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hex-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.hex-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.hex-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.hex-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.hex-task-form {
+  align-items: flex-end;
+}
+.hex-task-field {
+  flex: 1;
+}

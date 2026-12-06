@@ -9,6 +9,7 @@ const routes = new Set([
   '/react-query-ddd',
   '/react-query-mvvm',
   '/react-query-vertical-slice-architecture',
+  '/react-query-hexogonal-architecture',
 ]);
 
 export function DataSourceSwitch() {

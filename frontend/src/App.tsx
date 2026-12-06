@@ -20,6 +20,7 @@ import { CarsPage as ReactQueryAtomicDesignCarsPage } from './react-query-atomic
 import { CarsPage as ReactQueryCleanArchitectureCarsPage } from './react-query-clean-architecture';
 import { CarsPage as ReactQueryDddCarsPage } from './react-query-ddd/page/CarsPage';
 import { CarsPage as ReactQueryFsdCarsPage } from './react-query-fsd/pages/cars';
+import { CarsPage as ReactQueryHexogonalCarsPage } from './react-query-hexogonal-architecture';
 import { CarsPage as ReactQueryMvvmCarsPage } from './react-query-mvvm/view/CarsPage';
 import { CarsPage as ReactQueryVerticalSliceCarsPage } from './react-query-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ReactQueryCarsPage } from './react-query/ui/CarsPage';
@@ -98,6 +99,12 @@ export default function App() {
                   path="/react-query-mvvm"
                   element={
                     <DataSourcePage component={ReactQueryMvvmCarsPage} />
+                  }
+                />
+                <Route
+                  path="/react-query-hexogonal-architecture"
+                  element={
+                    <DataSourcePage component={ReactQueryHexogonalCarsPage} />
                   }
                 />
                 <Route path="/rxjs" element={<RxjsCarsPage />} />
