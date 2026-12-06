@@ -10,6 +10,13 @@ const routes = new Set([
   '/react-query-mvvm',
   '/react-query-vertical-slice-architecture',
   '/react-query-hexogonal-architecture',
+  '/zustand-fsd',
+  '/zustand-atomic-design',
+  '/zustand-clean-architecture',
+  '/zustand-ddd',
+  '/zustand-vertical-slice-architecture',
+  '/zustand-mvvm',
+  '/zustand-hexogonal-architecture',
 ]);
 
 export function DataSourceSwitch() {

@@ -31,7 +31,14 @@ import { CarsPage as RxjsCarsPage } from './rxjs/ui/CarsPage';
 import { SideNav } from './SideNav';
 import { CarsPage as XstateDynamicCarsPage } from './xstate-dynamic-models/ui/CarsPage';
 import { CarsPage as XstateCarsPage } from './xstate/ui/CarsPage';
+import { CarsPage as ZustandAtomicDesignCarsPage } from './zustand-atomic-design/pages/CarsPage';
+import { CarsPage as ZustandCleanArchitectureCarsPage } from './zustand-clean-architecture';
+import { CarsPage as ZustandDddCarsPage } from './zustand-ddd/page/CarsPage';
 import { CarsPage as ZustandDynamicCarsPage } from './zustand-dynamic-models/ui/CarsPage';
+import { CarsPage as ZustandFsdCarsPage } from './zustand-fsd/pages/cars';
+import { CarsPage as ZustandHexogonalCarsPage } from './zustand-hexogonal-architecture';
+import { CarsPage as ZustandMvvmCarsPage } from './zustand-mvvm/view/CarsPage';
+import { CarsPage as ZustandVerticalSliceCarsPage } from './zustand-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ZustandCarsPage } from './zustand/ui/CarsPage';
 
 const queryClient = new QueryClient();
@@ -113,6 +120,46 @@ export default function App() {
                     path="/react-query-hexogonal-architecture"
                     element={
                       <DataSourcePage component={ReactQueryHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/zustand-fsd"
+                    element={<DataSourcePage component={ZustandFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/zustand-atomic-design"
+                    element={
+                      <DataSourcePage component={ZustandAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/zustand-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={ZustandCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/zustand-ddd"
+                    element={<DataSourcePage component={ZustandDddCarsPage} />}
+                  />
+                  <Route
+                    path="/zustand-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage
+                        component={ZustandVerticalSliceCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/zustand-mvvm"
+                    element={<DataSourcePage component={ZustandMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/zustand-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={ZustandHexogonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />

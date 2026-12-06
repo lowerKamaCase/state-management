@@ -45,6 +45,25 @@ const ARCHITECTURE_FAMILIES = [
       },
     ],
   },
+  {
+    id: 'zustand',
+    label: 'Zustand',
+    links: [
+      { value: 'zustand-fsd', label: 'FSD' },
+      { value: 'zustand-atomic-design', label: 'Atomic Design' },
+      { value: 'zustand-clean-architecture', label: 'Clean Architecture' },
+      { value: 'zustand-ddd', label: 'DDD' },
+      {
+        value: 'zustand-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'zustand-mvvm', label: 'MVVM' },
+      {
+        value: 'zustand-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
 ];
 
 type Group = 'static' | 'dynamic' | 'architecture';
