@@ -42,7 +42,7 @@ export function PreparationDialog({
     event.preventDefault();
     const trimmed = title.trim();
     if (!trimmed || trimmed.length > 100) {
-      setValidationError('Task title must contain 1вЂ“100 characters.');
+      setValidationError('Task title must contain 1–100 characters.');
       return;
     }
     setValidationError(null);

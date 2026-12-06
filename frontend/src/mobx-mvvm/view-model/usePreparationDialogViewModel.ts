@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useMobxState } from '../../shared/lib/mobx/useMobxState';
 import {
   MAX_PREPARATION_TASK_TITLE_LENGTH,
   parsePreparationTaskTitle,
@@ -13,8 +13,10 @@ export function usePreparationDialogViewModel(
   onChanged: () => void,
 ) {
   const list = usePreparationTasks(carId);
-  const [title, setTitle] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const [title, setTitle] = useMobxState('');
+  const [validationError, setValidationError] = useMobxState<string | null>(
+    null,
+  );
 
   const refresh = () => {
     void list.refetch();

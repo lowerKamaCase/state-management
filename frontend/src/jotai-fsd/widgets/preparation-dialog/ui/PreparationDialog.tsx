@@ -43,7 +43,7 @@ export function PreparationDialog({
     event.preventDefault();
     const trimmed = title.trim();
     if (!trimmed || trimmed.length > 100) {
-      setValidationError('Task title must contain 1вЂ“100 characters.');
+      setValidationError('Task title must contain 1–100 characters.');
       return;
     }
     setValidationError(null);
@@ -84,7 +84,7 @@ export function PreparationDialog({
             disabled={isMutating}
             aria-label="Close preparation tasks"
           >
-            вњ•
+            ✕
           </button>
         </div>
         {list.error && <div className="alert alert-mb">{list.error}</div>}
@@ -104,7 +104,7 @@ export function PreparationDialog({
           </div>
         )}
         {list.isLoading ? (
-          <p>Loading tasksвЂ¦</p>
+          <p>Loading tasks…</p>
         ) : (
           <ul className="jotai-fsd-task-list">
             {list.tasks.map((task) => {
@@ -151,7 +151,7 @@ export function PreparationDialog({
             className="btn"
             disabled={add.isPending || !title.trim()}
           >
-            {add.isPending ? 'AddingвЂ¦' : 'Add task'}
+            {add.isPending ? 'Adding…' : 'Add task'}
           </button>
         </form>
       </div>

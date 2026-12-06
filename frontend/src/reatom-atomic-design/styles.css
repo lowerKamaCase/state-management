@@ -1,0 +1,81 @@
+.reatom-atomic-design-page .ad-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--ad-space-sm);
+  margin-bottom: var(--ad-space-md);
+}
+.reatom-atomic-design-page .ad-field-sm {
+  width: var(--ad-control-width-sm);
+}
+.reatom-atomic-design-page .ad-field-md {
+  width: var(--ad-control-width-md);
+}
+.reatom-atomic-design-page .ad-field-grow {
+  flex: 1;
+  min-width: var(--ad-control-width-md);
+}
+.reatom-atomic-design-page .ad-table-wrap {
+  overflow-x: auto;
+}
+.reatom-atomic-design-page .ad-sort-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font: inherit;
+  font-weight: var(--ad-font-weight-semibold);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.reatom-atomic-design-page .ad-task-button {
+  white-space: nowrap;
+  padding: var(--ad-space-xs) var(--ad-space-sm);
+}
+.reatom-atomic-design-page .ad-pagination {
+  margin-top: var(--ad-space-md);
+  margin-bottom: 0;
+}
+.reatom-atomic-design-page .ad-dialog {
+  width: var(--ad-dialog-width);
+}
+.reatom-atomic-design-page .ad-dialog-title {
+  margin-bottom: 0;
+}
+.reatom-atomic-design-page .ad-dialog-content {
+  margin-top: var(--ad-space-md);
+}
+.reatom-atomic-design-page .ad-dialog-actions {
+  justify-content: flex-end;
+  margin-top: var(--ad-space-lg);
+}
+.reatom-atomic-design-page .ad-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 var(--ad-space-md);
+  display: flex;
+  flex-direction: column;
+  gap: var(--ad-space-sm);
+}
+.reatom-atomic-design-page .ad-task-list li {
+  padding: var(--ad-space-sm) 0;
+  border-bottom: 1px solid var(--ad-line);
+}
+.reatom-atomic-design-page .ad-task-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ad-space-sm);
+  cursor: pointer;
+}
+.reatom-atomic-design-page .ad-task-done {
+  text-decoration: line-through;
+  color: var(--ad-muted);
+}
+.reatom-atomic-design-page .ad-task-form {
+  align-items: flex-end;
+}
+.reatom-atomic-design-page .ad-danger {
+  background: var(--ad-danger);
+}
+.reatom-atomic-design-page .ad-danger:hover {
+  background: var(--ad-danger-hover);
+}

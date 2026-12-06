@@ -1,0 +1,12 @@
+.reatom-fsd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.reatom-fsd-delete-button {
+  background: var(--color-danger);
+}
+
+.reatom-fsd-delete-button:hover {
+  background: #c92a2a;
+}

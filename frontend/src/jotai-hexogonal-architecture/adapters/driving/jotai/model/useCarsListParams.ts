@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useJotaiState } from '../../../../../shared/lib/jotai/useJotaiState';
 import type {
   CarsFilters,
   CarSortField,
@@ -7,7 +7,7 @@ import type {
 } from '../../../../hexagon/domain';
 
 export function useCarsListParams() {
-  const [params, setParams] = useState<CarsQueryParams>({
+  const [params, setParams] = useJotaiState<CarsQueryParams>({
     filters: {},
     sortBy: 'createdAt',
     order: 'desc',

@@ -1,0 +1,12 @@
+.jhex-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.jhex-delete-button {
+  background: var(--color-danger);
+}
+
+.jhex-delete-button:hover {
+  background: #c92a2a;
+}

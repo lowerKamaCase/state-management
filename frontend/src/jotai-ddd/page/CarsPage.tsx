@@ -38,7 +38,7 @@ function CarsPageContent() {
   return (
     <div>
       <div className="group-between">
-        <h3 className="page-title">Cars В· Jotai + DDD</h3>
+        <h3 className="page-title">Cars · Jotai + DDD</h3>
         <button
           type="button"
           className="btn"

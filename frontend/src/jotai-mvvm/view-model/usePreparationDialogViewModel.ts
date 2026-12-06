@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useJotaiState } from '../../shared/lib/jotai/useJotaiState';
 import {
   MAX_PREPARATION_TASK_TITLE_LENGTH,
   parsePreparationTaskTitle,
@@ -13,8 +13,10 @@ export function usePreparationDialogViewModel(
   onChanged: () => void,
 ) {
   const list = usePreparationTasks(carId);
-  const [title, setTitle] = useState('');
-  const [validationError, setValidationError] = useState<string | null>(null);
+  const [title, setTitle] = useJotaiState('');
+  const [validationError, setValidationError] = useJotaiState<string | null>(
+    null,
+  );
 
   const refresh = () => {
     void list.refetch();
@@ -31,7 +33,7 @@ export function usePreparationDialogViewModel(
   const addTask = () => {
     const parsedTitle = parsePreparationTaskTitle(title);
     if (parsedTitle === null) {
-      setValidationError('Task title must contain 1вЂ“100 characters.');
+      setValidationError('Task title must contain 1–100 characters.');
       return;
     }
     setValidationError(null);

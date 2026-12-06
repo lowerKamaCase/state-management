@@ -82,7 +82,7 @@ function CarsPageContent() {
     <div>
       <div className="group-between">
         <h3 className="page-title">
-          Cars В· Jotai + Vertical Slice Architecture
+          Cars · Jotai + Vertical Slice Architecture
         </h3>
         <button
           type="button"

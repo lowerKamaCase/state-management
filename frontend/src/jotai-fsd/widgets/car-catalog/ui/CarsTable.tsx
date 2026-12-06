@@ -42,7 +42,7 @@ export function CarsTable({
 
   return (
     <div className="table-wrap jotai-fsd-table-scroll">
-      {isLoading && <div className="loading-overlay">LoadingвЂ¦</div>}
+      {isLoading && <div className="loading-overlay">Loading…</div>}
       <table className="cars-table">
         <thead>
           <tr>
@@ -69,8 +69,8 @@ export function CarsTable({
                       {column.label}
                       {column.key === sortBy
                         ? order === 'asc'
-                          ? ' в†‘'
-                          : ' в†“'
+                          ? ' ↑'
+                          : ' ↓'
                         : ''}
                     </button>
                   ) : (
@@ -117,7 +117,7 @@ export function CarsTable({
                       }}
                       aria-label={`Edit ${car.brand} ${car.model}`}
                     >
-                      вњЋ
+                      ✎
                     </button>
                     <button
                       type="button"
@@ -127,7 +127,7 @@ export function CarsTable({
                       }}
                       aria-label={`Delete ${car.brand} ${car.model}`}
                     >
-                      вњ•
+                      ✕
                     </button>
                   </div>
                 </td>

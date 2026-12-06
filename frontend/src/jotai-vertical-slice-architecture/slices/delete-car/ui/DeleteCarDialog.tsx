@@ -65,7 +65,7 @@ export function DeleteCarDialog({
             }}
             disabled={deletion.isPending}
           >
-            {deletion.isPending ? 'DeletingвЂ¦' : 'Delete'}
+            {deletion.isPending ? 'Deleting…' : 'Delete'}
           </button>
         </div>
       </div>

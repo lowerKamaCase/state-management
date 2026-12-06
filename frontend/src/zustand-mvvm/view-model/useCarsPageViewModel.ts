@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useZustandState } from '../../shared/lib/zustand/useZustandState';
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 import type { CarSortField } from '../slices/list-cars/model/types/car-sort-field';
 import { useCarsList } from '../slices/list-cars/model/useCarsList';
@@ -13,10 +13,12 @@ export function useCarsPageViewModel() {
     listParams.changeFilters,
     listParams.resetFilters,
   );
-  const [isCreating, setIsCreating] = useState(false);
-  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
-  const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
-  const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
+  const [isCreating, setIsCreating] = useZustandState(false);
+  const [editingCar, setEditingCar] = useZustandState<CarListItem | null>(null);
+  const [tasksCar, setTasksCar] = useZustandState<CarListItem | null>(null);
+  const [carToDelete, setCarToDelete] = useZustandState<CarListItem | null>(
+    null,
+  );
 
   const handleCarDeleted = () => {
     setCarToDelete(null);

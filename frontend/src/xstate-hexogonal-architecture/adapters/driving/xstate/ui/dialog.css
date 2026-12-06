@@ -1,0 +1,38 @@
+.jhex-preparation-dialog {
+  width: 520px;
+}
+.jhex-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.jhex-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.jhex-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.jhex-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.jhex-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.jhex-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.jhex-task-form {
+  align-items: flex-end;
+}
+.jhex-task-field {
+  flex: 1;
+}

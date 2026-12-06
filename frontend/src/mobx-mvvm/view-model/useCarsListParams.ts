@@ -1,11 +1,11 @@
-﻿import { useState } from 'react';
+import { useMobxState } from '../../shared/lib/mobx/useMobxState';
 import type { CarSortField } from '../slices/list-cars/model/types/car-sort-field';
 import type { CarsFilters } from '../slices/list-cars/model/types/cars-filters';
 import type { CarsQueryParams } from '../slices/list-cars/model/types/cars-query-params';
 import type { SortOrder } from '../slices/list-cars/model/types/sort-order';
 
 export function useCarsListParams() {
-  const [params, setParams] = useState<CarsQueryParams>({
+  const [params, setParams] = useMobxState<CarsQueryParams>({
     filters: {},
     sortBy: 'createdAt',
     order: 'desc',

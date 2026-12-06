@@ -1,0 +1,12 @@
+.reatom-ddd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.reatom-ddd-delete-button {
+  background: var(--color-danger);
+}
+
+.reatom-ddd-delete-button:hover {
+  background: #c92a2a;
+}

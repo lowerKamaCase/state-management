@@ -36,7 +36,7 @@ export function CarSourcePicker({
           params.changeFilters({ search: event.currentTarget.value });
         }}
       />
-      {picker.isLoading && <span className="text-dim">Loading carsвЂ¦</span>}
+      {picker.isLoading && <span className="text-dim">Loading cars…</span>}
       {picker.error && <span className="error">{picker.error}</span>}
       {!picker.isLoading && !picker.error && picker.cars.length === 0 && (
         <span className="text-dim">No cars found</span>
@@ -54,7 +54,7 @@ export function CarSourcePicker({
           );
         }}
       >
-        <option value="">Select a car to copyвЂ¦</option>
+        <option value="">Select a car to copy…</option>
         {options.map((car) => {
           return (
             <option key={car.id} value={car.id}>

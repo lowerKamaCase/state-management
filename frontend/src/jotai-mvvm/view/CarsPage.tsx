@@ -22,7 +22,7 @@ function CarsPageContent() {
   return (
     <div>
       <div className="group-between">
-        <h3 className="page-title">Cars В· Jotai + MVVM</h3>
+        <h3 className="page-title">Cars · Jotai + MVVM</h3>
         <button type="button" className="btn" onClick={viewModel.openCreate}>
           Add car
         </button>

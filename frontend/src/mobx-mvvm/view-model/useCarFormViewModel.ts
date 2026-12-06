@@ -1,4 +1,4 @@
-﻿import { useState } from 'react';
+import { useMobxState } from '../../shared/lib/mobx/useMobxState';
 import type { BodyType, CreateCarInput } from '../common/car-domain';
 
 export interface FormValues {
@@ -86,11 +86,11 @@ export function useCarFormViewModel({
   onSubmit,
   onClose,
 }: FormOptions) {
-  const [values, setValues] = useState<FormValues>(() => {
+  const [values, setValues] = useMobxState<FormValues>(() => {
     return fromInput(initialValues);
   });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [errors, setErrors] = useMobxState<FormErrors>({});
+  const [submitError, setSubmitError] = useMobxState<string | null>(null);
 
   const setField = <K extends keyof FormValues>(
     key: K,

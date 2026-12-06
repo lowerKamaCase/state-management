@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useZustandState } from '../../shared/lib/zustand/useZustandState';
 import type { BodyType, CreateCarInput } from '../common/car-domain';
 
 export interface FormValues {
@@ -86,11 +86,11 @@ export function useCarFormViewModel({
   onSubmit,
   onClose,
 }: FormOptions) {
-  const [values, setValues] = useState<FormValues>(() => {
+  const [values, setValues] = useZustandState<FormValues>(() => {
     return fromInput(initialValues);
   });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [errors, setErrors] = useZustandState<FormErrors>({});
+  const [submitError, setSubmitError] = useZustandState<string | null>(null);
 
   const setField = <K extends keyof FormValues>(
     key: K,

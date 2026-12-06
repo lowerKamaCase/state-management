@@ -32,7 +32,7 @@ export function CarsPage() {
   return (
     <div className="jotai-atomic-design-page">
       <header className="group-between">
-        <h3 className="page-title">Cars В· Jotai + Atomic Design</h3>
+        <h3 className="page-title">Cars · Jotai + Atomic Design</h3>
         <Button
           type="button"
           onClick={() => {

@@ -1,0 +1,12 @@
+.zrxjsclean-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zrxjsclean-delete-button {
+  background: var(--color-danger);
+}
+
+.zrxjsclean-delete-button:hover {
+  background: #c92a2a;
+}

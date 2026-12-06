@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffectorState } from '../../shared/lib/effector/useEffectorState';
 import type { BodyType, CreateCarInput } from '../common/car-domain';
 
 export interface FormValues {
@@ -86,11 +86,11 @@ export function useCarFormViewModel({
   onSubmit,
   onClose,
 }: FormOptions) {
-  const [values, setValues] = useState<FormValues>(() => {
+  const [values, setValues] = useEffectorState<FormValues>(() => {
     return fromInput(initialValues);
   });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [errors, setErrors] = useEffectorState<FormErrors>({});
+  const [submitError, setSubmitError] = useEffectorState<string | null>(null);
 
   const setField = <K extends keyof FormValues>(
     key: K,

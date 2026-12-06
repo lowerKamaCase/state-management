@@ -40,7 +40,7 @@ export function CarRowActions({
             }}
             aria-label={`Edit ${name}`}
           >
-            вњЋ
+            ✎
           </Button>
           <Button
             type="button"
@@ -51,7 +51,7 @@ export function CarRowActions({
             }}
             aria-label={`Delete ${name}`}
           >
-            вњ•
+            ✕
           </Button>
         </div>
       </td>

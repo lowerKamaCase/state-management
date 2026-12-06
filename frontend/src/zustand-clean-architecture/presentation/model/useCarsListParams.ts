@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useZustandState } from '../../../shared/lib/zustand/useZustandState';
 import type {
   CarsFilters,
   CarSortField,
@@ -7,7 +7,7 @@ import type {
 } from '../../domain';
 
 export function useCarsListParams() {
-  const [params, setParams] = useState<CarsQueryParams>({
+  const [params, setParams] = useZustandState<CarsQueryParams>({
     filters: {},
     sortBy: 'createdAt',
     order: 'desc',

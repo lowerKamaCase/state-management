@@ -45,12 +45,33 @@ import { CarsPage as ReactQueryHexogonalCarsPage } from './react-query-hexogonal
 import { CarsPage as ReactQueryMvvmCarsPage } from './react-query-mvvm/view/CarsPage';
 import { CarsPage as ReactQueryVerticalSliceCarsPage } from './react-query-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ReactQueryCarsPage } from './react-query/ui/CarsPage';
+import { CarsPage as ReatomAtomicDesignCarsPage } from './reatom-atomic-design/pages/CarsPage';
+import { CarsPage as ReatomCleanArchitectureCarsPage } from './reatom-clean-architecture';
+import { CarsPage as ReatomDddCarsPage } from './reatom-ddd/page/CarsPage';
 import { CarsPage as ReatomDynamicCarsPage } from './reatom-dynamic-models/ui/CarsPage';
+import { CarsPage as ReatomFsdCarsPage } from './reatom-fsd/pages/cars';
+import { CarsPage as ReatomHexogonalCarsPage } from './reatom-hexogonal-architecture';
+import { CarsPage as ReatomMvvmCarsPage } from './reatom-mvvm/view/CarsPage';
+import { CarsPage as ReatomVerticalSliceCarsPage } from './reatom-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ReatomCarsPage } from './reatom/ui/CarsPage';
+import { CarsPage as RxjsAtomicDesignCarsPage } from './rxjs-atomic-design/pages/CarsPage';
+import { CarsPage as RxjsCleanArchitectureCarsPage } from './rxjs-clean-architecture';
+import { CarsPage as RxjsDddCarsPage } from './rxjs-ddd/page/CarsPage';
 import { CarsPage as RxjsDynamicCarsPage } from './rxjs-dynamic-models/ui/CarsPage';
+import { CarsPage as RxjsFsdCarsPage } from './rxjs-fsd/pages/cars';
+import { CarsPage as RxjsHexogonalCarsPage } from './rxjs-hexogonal-architecture';
+import { CarsPage as RxjsMvvmCarsPage } from './rxjs-mvvm/view/CarsPage';
+import { CarsPage as RxjsVerticalSliceCarsPage } from './rxjs-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as RxjsCarsPage } from './rxjs/ui/CarsPage';
 import { SideNav } from './SideNav';
+import { CarsPage as XstateAtomicDesignCarsPage } from './xstate-atomic-design/pages/CarsPage';
+import { CarsPage as XstateCleanArchitectureCarsPage } from './xstate-clean-architecture';
+import { CarsPage as XstateDddCarsPage } from './xstate-ddd/page/CarsPage';
 import { CarsPage as XstateDynamicCarsPage } from './xstate-dynamic-models/ui/CarsPage';
+import { CarsPage as XstateFsdCarsPage } from './xstate-fsd/pages/cars';
+import { CarsPage as XstateHexogonalCarsPage } from './xstate-hexogonal-architecture';
+import { CarsPage as XstateMvvmCarsPage } from './xstate-mvvm/view/CarsPage';
+import { CarsPage as XstateVerticalSliceCarsPage } from './xstate-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as XstateCarsPage } from './xstate/ui/CarsPage';
 import { CarsPage as ZustandAtomicDesignCarsPage } from './zustand-atomic-design/pages/CarsPage';
 import { CarsPage as ZustandCleanArchitectureCarsPage } from './zustand-clean-architecture';
@@ -301,6 +322,120 @@ export default function App() {
                     path="/jotai-hexogonal-architecture"
                     element={
                       <DataSourcePage component={JotaiHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/rxjs-fsd"
+                    element={<DataSourcePage component={RxjsFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/rxjs-atomic-design"
+                    element={
+                      <DataSourcePage component={RxjsAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/rxjs-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={RxjsCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/rxjs-ddd"
+                    element={<DataSourcePage component={RxjsDddCarsPage} />}
+                  />
+                  <Route
+                    path="/rxjs-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage component={RxjsVerticalSliceCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/rxjs-mvvm"
+                    element={<DataSourcePage component={RxjsMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/rxjs-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={RxjsHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/reatom-fsd"
+                    element={<DataSourcePage component={ReatomFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/reatom-atomic-design"
+                    element={
+                      <DataSourcePage component={ReatomAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/reatom-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={ReatomCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/reatom-ddd"
+                    element={<DataSourcePage component={ReatomDddCarsPage} />}
+                  />
+                  <Route
+                    path="/reatom-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage component={ReatomVerticalSliceCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/reatom-mvvm"
+                    element={<DataSourcePage component={ReatomMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/reatom-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={ReatomHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/xstate-fsd"
+                    element={<DataSourcePage component={XstateFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/xstate-atomic-design"
+                    element={
+                      <DataSourcePage component={XstateAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/xstate-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={XstateCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/xstate-ddd"
+                    element={<DataSourcePage component={XstateDddCarsPage} />}
+                  />
+                  <Route
+                    path="/xstate-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage component={XstateVerticalSliceCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/xstate-mvvm"
+                    element={<DataSourcePage component={XstateMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/xstate-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={XstateHexogonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />

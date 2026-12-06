@@ -42,7 +42,7 @@ export function CarsTable({
 
   return (
     <div className="table-wrap ad-table-wrap">
-      {isLoading && <div className="loading-overlay">LoadingвЂ¦</div>}
+      {isLoading && <div className="loading-overlay">Loading…</div>}
       <table className="cars-table">
         <thead>
           <tr>

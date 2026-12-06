@@ -52,7 +52,7 @@ export function DialogFrame({
             disabled={busy}
             aria-label={closeLabel}
           >
-            Г—
+            ×
           </Button>
         </div>
         <div className="ad-dialog-content">{children}</div>

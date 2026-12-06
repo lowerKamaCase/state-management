@@ -1,0 +1,16 @@
+.reatom-mvvm-table-scroll {
+  overflow-x: auto;
+}
+.reatom-mvvm-sort-button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.reatom-mvvm-tasks-button {
+  white-space: nowrap;
+  padding: 5px 8px;
+}

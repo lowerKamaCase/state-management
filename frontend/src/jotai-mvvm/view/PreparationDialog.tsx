@@ -86,7 +86,7 @@ function PreparationDialogView({
             disabled={viewModel.isMutating}
             aria-label="Close preparation tasks"
           >
-            вњ•
+            ✕
           </button>
         </div>
         {viewModel.listError && (
@@ -108,7 +108,7 @@ function PreparationDialogView({
           </div>
         )}
         {viewModel.isLoading ? (
-          <p>Loading tasksвЂ¦</p>
+          <p>Loading tasks…</p>
         ) : (
           <ul className="jotai-mvvm-task-list">
             {viewModel.tasks.map((task) => {
@@ -157,7 +157,7 @@ function PreparationDialogView({
             className="btn"
             disabled={viewModel.isAdding || !viewModel.title.trim()}
           >
-            {viewModel.isAdding ? 'AddingвЂ¦' : 'Add task'}
+            {viewModel.isAdding ? 'Adding…' : 'Add task'}
           </button>
         </form>
       </div>

@@ -15,6 +15,6 @@ create a distinct car; the editor only updates an existing car.
 
 ## Dependency and state rules
 
-`pages в†’ controllers / organisms в†’ molecules в†’ atoms в†’ quarks`. `controllers` and `pages` may use `model` hooks. `model` calls `api` functions; one model never imports another model's hook or store. Car list parameters and modal state are created by mounted components. The shared Jotai resource/action hooks scope request state to their mounted consumers while the selected HTTP or IndexedDB source remains available through the existing data-source switch.
+`pages → controllers / organisms → molecules → atoms → quarks`. `controllers` and `pages` may use `model` hooks. `model` calls `api` functions; one model never imports another model's hook or store. Car list parameters and modal state are created by mounted components. The shared Jotai resource/action hooks scope request state to their mounted consumers while the selected HTTP or IndexedDB source remains available through the existing data-source switch.
 
 Each mutation receives an options object such as `useAddPreparationTask({ onSuccess })`. The controller composes refresh callbacks after successful mutations; preparation-task model code does not directly refresh car model code. Props contain only the values and callbacks the UI component uses.

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffectorState } from '../../shared/lib/effector/useEffectorState';
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 import type { CarSortField } from '../slices/list-cars/model/types/car-sort-field';
 import { useCarsList } from '../slices/list-cars/model/useCarsList';
@@ -13,10 +13,14 @@ export function useCarsPageViewModel() {
     listParams.changeFilters,
     listParams.resetFilters,
   );
-  const [isCreating, setIsCreating] = useState(false);
-  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
-  const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
-  const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
+  const [isCreating, setIsCreating] = useEffectorState(false);
+  const [editingCar, setEditingCar] = useEffectorState<CarListItem | null>(
+    null,
+  );
+  const [tasksCar, setTasksCar] = useEffectorState<CarListItem | null>(null);
+  const [carToDelete, setCarToDelete] = useEffectorState<CarListItem | null>(
+    null,
+  );
 
   const handleCarDeleted = () => {
     setCarToDelete(null);

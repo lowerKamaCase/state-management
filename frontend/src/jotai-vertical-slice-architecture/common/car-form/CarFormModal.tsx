@@ -232,7 +232,7 @@ export function CarFormModal({
                   );
                 }}
               >
-                <option value="">SelectвЂ¦</option>
+                <option value="">Select…</option>
                 {BODY_TYPES.map((t) => {
                   return (
                     <option key={t} value={t}>
@@ -251,7 +251,7 @@ export function CarFormModal({
               disabled={isSubmitting}
               style={{ marginTop: 8 }}
             >
-              {isSubmitting ? 'SavingвЂ¦' : submitLabel}
+              {isSubmitting ? 'Saving…' : submitLabel}
             </button>
           </div>
         </form>

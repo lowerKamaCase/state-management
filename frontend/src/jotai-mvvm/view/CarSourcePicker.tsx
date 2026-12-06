@@ -46,7 +46,7 @@ export function CarSourcePicker({
           onSearchChange(event.currentTarget.value);
         }}
       />
-      {loading && <span className="text-dim">Loading carsвЂ¦</span>}
+      {loading && <span className="text-dim">Loading cars…</span>}
       {error && <span className="error">{error}</span>}
       {!loading && !error && cars.length === 0 && (
         <span className="text-dim">No cars found</span>
@@ -65,7 +65,7 @@ export function CarSourcePicker({
           onSelect(car);
         }}
       >
-        <option value="">Select a car to copyвЂ¦</option>
+        <option value="">Select a car to copy…</option>
         {selectedCar && !selectedCarInResults && (
           <option value={selectedCar.id}>
             {selectedCar.brand} {selectedCar.model} ({selectedCar.year})

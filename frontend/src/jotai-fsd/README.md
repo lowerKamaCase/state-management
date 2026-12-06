@@ -4,7 +4,7 @@ This tab uses the same car CRUD, filters, sorting, and pagination as the React Q
 
 ## Dependency direction
 
-`pages в†’ widgets в†’ features в†’ entities в†’ shared`. Imports between slices on the same layer are avoided. Each slice exposes a narrow `index.ts` public API; the page imports widgets only through those APIs.
+`pages → widgets → features → entities → shared`. Imports between slices on the same layer are avoided. Each slice exposes a narrow `index.ts` public API; the page imports widgets only through those APIs.
 
 - `entities/car` owns car types, the list request and Jotai resource hook, and `useCarsListParams` for reusable car-list filters, sorting, and pagination.
 - `entities/preparation-task` owns task types, the list request, and the Jotai resource hook.

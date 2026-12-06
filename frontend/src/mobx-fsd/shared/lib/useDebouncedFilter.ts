@@ -1,11 +1,12 @@
-﻿import { useEffect, useRef, useState } from 'react';
+﻿import { useEffect, useRef } from 'react';
+import { useMobxState } from '../../../shared/lib/mobx/useMobxState';
 
 export function useDebouncedFilter(
   initialValue: string,
   delay: number,
   onCommit: (value: string) => void,
 ) {
-  const [value, setValue] = useState(initialValue);
+  const [value, setValue] = useMobxState(initialValue);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {

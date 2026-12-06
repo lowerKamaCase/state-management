@@ -121,6 +121,63 @@ const ARCHITECTURE_FAMILIES = [
       },
     ],
   },
+  {
+    id: 'rxjs',
+    label: 'RxJS',
+    links: [
+      { value: 'rxjs-fsd', label: 'FSD' },
+      { value: 'rxjs-atomic-design', label: 'Atomic Design' },
+      { value: 'rxjs-clean-architecture', label: 'Clean Architecture' },
+      { value: 'rxjs-ddd', label: 'DDD' },
+      {
+        value: 'rxjs-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'rxjs-mvvm', label: 'MVVM' },
+      {
+        value: 'rxjs-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
+  {
+    id: 'reatom',
+    label: 'Reatom',
+    links: [
+      { value: 'reatom-fsd', label: 'FSD' },
+      { value: 'reatom-atomic-design', label: 'Atomic Design' },
+      { value: 'reatom-clean-architecture', label: 'Clean Architecture' },
+      { value: 'reatom-ddd', label: 'DDD' },
+      {
+        value: 'reatom-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'reatom-mvvm', label: 'MVVM' },
+      {
+        value: 'reatom-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
+  {
+    id: 'xstate',
+    label: 'XState',
+    links: [
+      { value: 'xstate-fsd', label: 'FSD' },
+      { value: 'xstate-atomic-design', label: 'Atomic Design' },
+      { value: 'xstate-clean-architecture', label: 'Clean Architecture' },
+      { value: 'xstate-ddd', label: 'DDD' },
+      {
+        value: 'xstate-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'xstate-mvvm', label: 'MVVM' },
+      {
+        value: 'xstate-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
 ];
 
 type Group = 'static' | 'dynamic' | 'architecture';

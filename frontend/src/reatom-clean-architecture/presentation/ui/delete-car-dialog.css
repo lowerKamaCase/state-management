@@ -1,0 +1,12 @@
+.zreatomclean-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zreatomclean-delete-button {
+  background: var(--color-danger);
+}
+
+.zreatomclean-delete-button:hover {
+  background: #c92a2a;
+}

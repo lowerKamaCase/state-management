@@ -40,7 +40,7 @@ export function DeleteConfirmation({
           onClick={onConfirm}
           disabled={busy}
         >
-          {busy ? 'DeletingвЂ¦' : 'Delete'}
+          {busy ? 'Deleting…' : 'Delete'}
         </Button>
       </div>
     </DialogFrame>

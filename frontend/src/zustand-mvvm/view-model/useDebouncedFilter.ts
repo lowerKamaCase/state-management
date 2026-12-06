@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
+import { useZustandState } from '../../shared/lib/zustand/useZustandState';
 
 export function useDebouncedFilter(
   initialValue: string,
   delay: number,
   onCommit: (value: string) => void,
 ) {
-  const [value, setValue] = useState(initialValue);
+  const [value, setValue] = useZustandState(initialValue);
   const timer = useRef<number | null>(null);
 
   useEffect(() => {

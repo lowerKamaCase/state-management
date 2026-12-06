@@ -36,7 +36,7 @@ export function SortHeading({
         }}
       >
         {label}
-        {field === sortBy ? (order === 'asc' ? ' в†‘' : ' в†“') : ''}
+        {field === sortBy ? (order === 'asc' ? ' ↑' : ' ↓') : ''}
       </Button>
     </th>
   );

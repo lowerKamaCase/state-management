@@ -87,7 +87,7 @@ function DeleteCarDialogView({
             onClick={viewModel.confirmDelete}
             disabled={viewModel.isPending}
           >
-            {viewModel.isPending ? 'DeletingвЂ¦' : 'Delete'}
+            {viewModel.isPending ? 'Deleting…' : 'Delete'}
           </button>
         </div>
       </div>

@@ -70,7 +70,7 @@ export function PreparationTasks({
         </div>
       )}
       {isLoading ? (
-        <p>Loading tasksвЂ¦</p>
+        <p>Loading tasks…</p>
       ) : (
         <ul className="ad-task-list">
           {tasks.map((task) => {
@@ -101,7 +101,7 @@ export function PreparationTasks({
           />
         </Field>
         <Button type="submit" disabled={adding || !title.trim()}>
-          {adding ? 'AddingвЂ¦' : 'Add task'}
+          {adding ? 'Adding…' : 'Add task'}
         </Button>
       </form>
     </DialogFrame>
