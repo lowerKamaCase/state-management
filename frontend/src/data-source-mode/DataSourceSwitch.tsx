@@ -24,6 +24,13 @@ const routes = new Set([
   '/effector-vertical-slice-architecture',
   '/effector-mvvm',
   '/effector-hexogonal-architecture',
+  '/mobx-fsd',
+  '/mobx-atomic-design',
+  '/mobx-clean-architecture',
+  '/mobx-ddd',
+  '/mobx-vertical-slice-architecture',
+  '/mobx-mvvm',
+  '/mobx-hexogonal-architecture',
 ]);
 
 export function DataSourceSwitch() {

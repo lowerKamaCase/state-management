@@ -83,6 +83,25 @@ const ARCHITECTURE_FAMILIES = [
       },
     ],
   },
+  {
+    id: 'mobx',
+    label: 'MobX',
+    links: [
+      { value: 'mobx-fsd', label: 'FSD' },
+      { value: 'mobx-atomic-design', label: 'Atomic Design' },
+      { value: 'mobx-clean-architecture', label: 'Clean Architecture' },
+      { value: 'mobx-ddd', label: 'DDD' },
+      {
+        value: 'mobx-vertical-slice-architecture',
+        label: 'Vertical Slice Architecture',
+      },
+      { value: 'mobx-mvvm', label: 'MVVM' },
+      {
+        value: 'mobx-hexogonal-architecture',
+        label: 'Hexagonal Architecture',
+      },
+    ],
+  },
 ];
 
 type Group = 'static' | 'dynamic' | 'architecture';

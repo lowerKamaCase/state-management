@@ -20,8 +20,15 @@ import { CarsPage as EffectorCarsPage } from './effector/ui/CarsPage';
 import { EmptyPage } from './empty/EmptyPage';
 import { CarsPage as JotaiDynamicCarsPage } from './jotai-dynamic-models/ui/CarsPage';
 import { CarsPage as JotaiCarsPage } from './jotai/ui/CarsPage';
+import { CarsPage as MobxAtomicDesignCarsPage } from './mobx-atomic-design/pages/CarsPage';
+import { CarsPage as MobxCleanArchitectureCarsPage } from './mobx-clean-architecture';
+import { CarsPage as MobxDddCarsPage } from './mobx-ddd/page/CarsPage';
 import { CarsPage as MobxDynamicCarsPage } from './mobx-dynamic-models/ui/CarsPage';
+import { CarsPage as MobxFsdCarsPage } from './mobx-fsd/pages/cars';
+import { CarsPage as MobxHexogonalCarsPage } from './mobx-hexogonal-architecture';
+import { CarsPage as MobxMvvmCarsPage } from './mobx-mvvm/view/CarsPage';
 import { CarsPage as MobxPageModelCarsPage } from './mobx-page-model/ui/CarsPage';
+import { CarsPage as MobxVerticalSliceCarsPage } from './mobx-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as MobxCarsPage } from './mobx/ui/CarsPage';
 import { CarsPage as ReactQueryAtomicDesignCarsPage } from './react-query-atomic-design/pages/CarsPage';
 import { CarsPage as ReactQueryCleanArchitectureCarsPage } from './react-query-clean-architecture';
@@ -211,6 +218,44 @@ export default function App() {
                     path="/effector-hexogonal-architecture"
                     element={
                       <DataSourcePage component={EffectorHexogonalCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/mobx-fsd"
+                    element={<DataSourcePage component={MobxFsdCarsPage} />}
+                  />
+                  <Route
+                    path="/mobx-atomic-design"
+                    element={
+                      <DataSourcePage component={MobxAtomicDesignCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/mobx-clean-architecture"
+                    element={
+                      <DataSourcePage
+                        component={MobxCleanArchitectureCarsPage}
+                      />
+                    }
+                  />
+                  <Route
+                    path="/mobx-ddd"
+                    element={<DataSourcePage component={MobxDddCarsPage} />}
+                  />
+                  <Route
+                    path="/mobx-vertical-slice-architecture"
+                    element={
+                      <DataSourcePage component={MobxVerticalSliceCarsPage} />
+                    }
+                  />
+                  <Route
+                    path="/mobx-mvvm"
+                    element={<DataSourcePage component={MobxMvvmCarsPage} />}
+                  />
+                  <Route
+                    path="/mobx-hexogonal-architecture"
+                    element={
+                      <DataSourcePage component={MobxHexogonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />

@@ -1,0 +1,68 @@
+﻿import { useState } from 'react';
+import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
+import type { CarSortField } from '../slices/list-cars/model/types/car-sort-field';
+import { useCarsList } from '../slices/list-cars/model/useCarsList';
+import { useCarsFiltersViewModel } from './useCarsFiltersViewModel';
+import { useCarsListParams } from './useCarsListParams';
+
+export function useCarsPageViewModel() {
+  const listParams = useCarsListParams();
+  const list = useCarsList(listParams.queryParams);
+  const filtersViewModel = useCarsFiltersViewModel(
+    listParams.filters,
+    listParams.changeFilters,
+    listParams.resetFilters,
+  );
+  const [isCreating, setIsCreating] = useState(false);
+  const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
+  const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
+  const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
+
+  const handleCarDeleted = () => {
+    setCarToDelete(null);
+    if (list.cars.length === 1 && listParams.page > 1) {
+      listParams.changePage(listParams.page - 1);
+    } else {
+      void list.refetch();
+    }
+  };
+
+  return {
+    listParams,
+    list,
+    filtersViewModel,
+    isCreating,
+    editingCar,
+    tasksCar,
+    carToDelete,
+    openCreate: () => {
+      setIsCreating(true);
+    },
+    openEdit: (car: CarListItem) => {
+      setEditingCar(car);
+    },
+    closeCreate: () => {
+      setIsCreating(false);
+    },
+    closeEdit: () => {
+      setEditingCar(null);
+    },
+    openTasks: setTasksCar,
+    closeTasks: () => {
+      setTasksCar(null);
+    },
+    requestDelete: setCarToDelete,
+    closeDelete: () => {
+      setCarToDelete(null);
+    },
+    handleCarDeleted,
+    toggleSort: (field: CarSortField) => {
+      listParams.changeSort(
+        field,
+        field === listParams.sortBy && listParams.order === 'asc'
+          ? 'desc'
+          : 'asc',
+      );
+    },
+  };
+}
