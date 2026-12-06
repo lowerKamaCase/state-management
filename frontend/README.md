@@ -1,32 +1,18 @@
-# React + TypeScript + Vite
+# Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React, TypeScript, and Vite frontend for the [State Management and Architecture Comparison](../README.md). The left menu groups the examples into **Static**, **Dynamic**, and **Architecture Approaches**. The root README lists the managers, route names, backend API, and local setup.
 
-Currently, two official plugins are available:
+The original static and dynamic examples compare state manager models behind a shared car table. The architecture examples add preparation tasks, a create-from-existing-car workflow, and an HTTP/IndexedDB data source switch. Each `src/<manager>-<approach>/` folder has its own README and does not import another architecture example. Shared infrastructure is in `src/shared/`; the browser database is in `src/data-sources/indexed-db/`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Open http://localhost:5173. For HTTP mode, run the backend on `http://localhost:3000/api`; otherwise choose **IndexedDB** on an architecture page. The IndexedDB data is created in the browser on first use and persists there. Set `VITE_API_BASE_URL` in `.env.local` if the backend is elsewhere.
+
+```bash
+npm run build
+npm run lint
+npm run test:hexagonal
+```
