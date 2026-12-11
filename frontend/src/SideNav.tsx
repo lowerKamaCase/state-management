@@ -40,7 +40,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'react-query-mvvm', label: 'MVVM' },
       {
-        value: 'react-query-hexogonal-architecture',
+        value: 'react-query-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -59,7 +59,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'zustand-mvvm', label: 'MVVM' },
       {
-        value: 'zustand-hexogonal-architecture',
+        value: 'zustand-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -78,7 +78,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'effector-mvvm', label: 'MVVM' },
       {
-        value: 'effector-hexogonal-architecture',
+        value: 'effector-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -97,7 +97,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'mobx-mvvm', label: 'MVVM' },
       {
-        value: 'mobx-hexogonal-architecture',
+        value: 'mobx-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -116,7 +116,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'jotai-mvvm', label: 'MVVM' },
       {
-        value: 'jotai-hexogonal-architecture',
+        value: 'jotai-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -135,7 +135,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'rxjs-mvvm', label: 'MVVM' },
       {
-        value: 'rxjs-hexogonal-architecture',
+        value: 'rxjs-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -154,7 +154,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'reatom-mvvm', label: 'MVVM' },
       {
-        value: 'reatom-hexogonal-architecture',
+        value: 'reatom-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],
@@ -173,7 +173,7 @@ const ARCHITECTURE_FAMILIES = [
       },
       { value: 'xstate-mvvm', label: 'MVVM' },
       {
-        value: 'xstate-hexogonal-architecture',
+        value: 'xstate-hexagonal-architecture',
         label: 'Hexagonal Architecture',
       },
     ],

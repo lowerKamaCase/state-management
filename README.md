@@ -40,9 +40,9 @@ Architecture routes combine any manager below with any approach suffix:
 | DDD                         | `ddd`                         | `/mobx-ddd`                          |
 | Vertical Slice Architecture | `vertical-slice-architecture` | `/jotai-vertical-slice-architecture` |
 | MVVM                        | `mvvm`                        | `/rxjs-mvvm`                         |
-| Hexagonal Architecture      | `hexogonal-architecture`      | `/xstate-hexogonal-architecture`     |
+| Hexagonal Architecture      | `hexagonal-architecture`      | `/xstate-hexagonal-architecture`     |
 
-The `hexogonal-architecture` spelling is retained in folder names and URLs for compatibility; the menu displays “Hexagonal Architecture”. Each architecture folder has its own README explaining its dependency direction.
+Each architecture folder has its own README explaining its dependency direction.
 
 Architecture examples provide car filters, sorting, pagination, creation, editing and deletion. They also show preparation progress and a modal for adding and completing preparation tasks. When creating a car, an existing car can be selected as the starting values; the new car remains a separate record.
 

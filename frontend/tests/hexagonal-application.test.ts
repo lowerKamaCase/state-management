@@ -1,15 +1,15 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { createCarsApplication } from '../src/react-query-hexogonal-architecture/hexagon/application/createCarsApplication.ts';
+import { createCarsApplication } from '../src/react-query-hexagonal-architecture/hexagon/application/createCarsApplication.ts';
 import type {
   CarCatalogReader,
   CarRepository,
   PreparationTaskRepository,
-} from '../src/react-query-hexogonal-architecture/hexagon/application/ports.ts';
+} from '../src/react-query-hexagonal-architecture/hexagon/application/ports.ts';
 import type {
   Car,
   PreparationTask,
-} from '../src/react-query-hexogonal-architecture/hexagon/domain/index.ts';
+} from '../src/react-query-hexagonal-architecture/hexagon/domain/index.ts';
 
 const original: Car = {
   id: 'car-1',

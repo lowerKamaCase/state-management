@@ -12,7 +12,7 @@ import { CarsPage as EffectorCleanArchitectureCarsPage } from './effector-clean-
 import { CarsPage as EffectorDddCarsPage } from './effector-ddd/page/CarsPage';
 import { CarsPage as EffectorDynamicCarsPage } from './effector-dynamic-models/ui/CarsPage';
 import { CarsPage as EffectorFsdCarsPage } from './effector-fsd/pages/cars';
-import { CarsPage as EffectorHexogonalCarsPage } from './effector-hexogonal-architecture';
+import { CarsPage as EffectorHexagonalCarsPage } from './effector-hexagonal-architecture';
 import { CarsPage as EffectorMvvmCarsPage } from './effector-mvvm/view/CarsPage';
 import { CarsPage as EffectorPageModelCarsPage } from './effector-page-model/ui/CarsPage';
 import { CarsPage as EffectorVerticalSliceCarsPage } from './effector-vertical-slice-architecture/page/CarsPage';
@@ -23,7 +23,7 @@ import { CarsPage as JotaiCleanArchitectureCarsPage } from './jotai-clean-archit
 import { CarsPage as JotaiDddCarsPage } from './jotai-ddd/page/CarsPage';
 import { CarsPage as JotaiDynamicCarsPage } from './jotai-dynamic-models/ui/CarsPage';
 import { CarsPage as JotaiFsdCarsPage } from './jotai-fsd/pages/cars';
-import { CarsPage as JotaiHexogonalCarsPage } from './jotai-hexogonal-architecture';
+import { CarsPage as JotaiHexagonalCarsPage } from './jotai-hexagonal-architecture';
 import { CarsPage as JotaiMvvmCarsPage } from './jotai-mvvm/view/CarsPage';
 import { CarsPage as JotaiVerticalSliceCarsPage } from './jotai-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as JotaiCarsPage } from './jotai/ui/CarsPage';
@@ -32,7 +32,7 @@ import { CarsPage as MobxCleanArchitectureCarsPage } from './mobx-clean-architec
 import { CarsPage as MobxDddCarsPage } from './mobx-ddd/page/CarsPage';
 import { CarsPage as MobxDynamicCarsPage } from './mobx-dynamic-models/ui/CarsPage';
 import { CarsPage as MobxFsdCarsPage } from './mobx-fsd/pages/cars';
-import { CarsPage as MobxHexogonalCarsPage } from './mobx-hexogonal-architecture';
+import { CarsPage as MobxHexagonalCarsPage } from './mobx-hexagonal-architecture';
 import { CarsPage as MobxMvvmCarsPage } from './mobx-mvvm/view/CarsPage';
 import { CarsPage as MobxPageModelCarsPage } from './mobx-page-model/ui/CarsPage';
 import { CarsPage as MobxVerticalSliceCarsPage } from './mobx-vertical-slice-architecture/page/CarsPage';
@@ -41,7 +41,7 @@ import { CarsPage as ReactQueryAtomicDesignCarsPage } from './react-query-atomic
 import { CarsPage as ReactQueryCleanArchitectureCarsPage } from './react-query-clean-architecture';
 import { CarsPage as ReactQueryDddCarsPage } from './react-query-ddd/page/CarsPage';
 import { CarsPage as ReactQueryFsdCarsPage } from './react-query-fsd/pages/cars';
-import { CarsPage as ReactQueryHexogonalCarsPage } from './react-query-hexogonal-architecture';
+import { CarsPage as ReactQueryHexagonalCarsPage } from './react-query-hexagonal-architecture';
 import { CarsPage as ReactQueryMvvmCarsPage } from './react-query-mvvm/view/CarsPage';
 import { CarsPage as ReactQueryVerticalSliceCarsPage } from './react-query-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ReactQueryCarsPage } from './react-query/ui/CarsPage';
@@ -50,7 +50,7 @@ import { CarsPage as ReatomCleanArchitectureCarsPage } from './reatom-clean-arch
 import { CarsPage as ReatomDddCarsPage } from './reatom-ddd/page/CarsPage';
 import { CarsPage as ReatomDynamicCarsPage } from './reatom-dynamic-models/ui/CarsPage';
 import { CarsPage as ReatomFsdCarsPage } from './reatom-fsd/pages/cars';
-import { CarsPage as ReatomHexogonalCarsPage } from './reatom-hexogonal-architecture';
+import { CarsPage as ReatomHexagonalCarsPage } from './reatom-hexagonal-architecture';
 import { CarsPage as ReatomMvvmCarsPage } from './reatom-mvvm/view/CarsPage';
 import { CarsPage as ReatomVerticalSliceCarsPage } from './reatom-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ReatomCarsPage } from './reatom/ui/CarsPage';
@@ -59,7 +59,7 @@ import { CarsPage as RxjsCleanArchitectureCarsPage } from './rxjs-clean-architec
 import { CarsPage as RxjsDddCarsPage } from './rxjs-ddd/page/CarsPage';
 import { CarsPage as RxjsDynamicCarsPage } from './rxjs-dynamic-models/ui/CarsPage';
 import { CarsPage as RxjsFsdCarsPage } from './rxjs-fsd/pages/cars';
-import { CarsPage as RxjsHexogonalCarsPage } from './rxjs-hexogonal-architecture';
+import { CarsPage as RxjsHexagonalCarsPage } from './rxjs-hexagonal-architecture';
 import { CarsPage as RxjsMvvmCarsPage } from './rxjs-mvvm/view/CarsPage';
 import { CarsPage as RxjsVerticalSliceCarsPage } from './rxjs-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as RxjsCarsPage } from './rxjs/ui/CarsPage';
@@ -69,7 +69,7 @@ import { CarsPage as XstateCleanArchitectureCarsPage } from './xstate-clean-arch
 import { CarsPage as XstateDddCarsPage } from './xstate-ddd/page/CarsPage';
 import { CarsPage as XstateDynamicCarsPage } from './xstate-dynamic-models/ui/CarsPage';
 import { CarsPage as XstateFsdCarsPage } from './xstate-fsd/pages/cars';
-import { CarsPage as XstateHexogonalCarsPage } from './xstate-hexogonal-architecture';
+import { CarsPage as XstateHexagonalCarsPage } from './xstate-hexagonal-architecture';
 import { CarsPage as XstateMvvmCarsPage } from './xstate-mvvm/view/CarsPage';
 import { CarsPage as XstateVerticalSliceCarsPage } from './xstate-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as XstateCarsPage } from './xstate/ui/CarsPage';
@@ -78,7 +78,7 @@ import { CarsPage as ZustandCleanArchitectureCarsPage } from './zustand-clean-ar
 import { CarsPage as ZustandDddCarsPage } from './zustand-ddd/page/CarsPage';
 import { CarsPage as ZustandDynamicCarsPage } from './zustand-dynamic-models/ui/CarsPage';
 import { CarsPage as ZustandFsdCarsPage } from './zustand-fsd/pages/cars';
-import { CarsPage as ZustandHexogonalCarsPage } from './zustand-hexogonal-architecture';
+import { CarsPage as ZustandHexagonalCarsPage } from './zustand-hexagonal-architecture';
 import { CarsPage as ZustandMvvmCarsPage } from './zustand-mvvm/view/CarsPage';
 import { CarsPage as ZustandVerticalSliceCarsPage } from './zustand-vertical-slice-architecture/page/CarsPage';
 import { CarsPage as ZustandCarsPage } from './zustand/ui/CarsPage';
@@ -159,9 +159,9 @@ export default function App() {
                     }
                   />
                   <Route
-                    path="/react-query-hexogonal-architecture"
+                    path="/react-query-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={ReactQueryHexogonalCarsPage} />
+                      <DataSourcePage component={ReactQueryHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -199,9 +199,9 @@ export default function App() {
                     element={<DataSourcePage component={ZustandMvvmCarsPage} />}
                   />
                   <Route
-                    path="/zustand-hexogonal-architecture"
+                    path="/zustand-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={ZustandHexogonalCarsPage} />
+                      <DataSourcePage component={ZustandHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -243,9 +243,9 @@ export default function App() {
                     }
                   />
                   <Route
-                    path="/effector-hexogonal-architecture"
+                    path="/effector-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={EffectorHexogonalCarsPage} />
+                      <DataSourcePage component={EffectorHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -281,9 +281,9 @@ export default function App() {
                     element={<DataSourcePage component={MobxMvvmCarsPage} />}
                   />
                   <Route
-                    path="/mobx-hexogonal-architecture"
+                    path="/mobx-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={MobxHexogonalCarsPage} />
+                      <DataSourcePage component={MobxHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -319,9 +319,9 @@ export default function App() {
                     element={<DataSourcePage component={JotaiMvvmCarsPage} />}
                   />
                   <Route
-                    path="/jotai-hexogonal-architecture"
+                    path="/jotai-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={JotaiHexogonalCarsPage} />
+                      <DataSourcePage component={JotaiHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -357,9 +357,9 @@ export default function App() {
                     element={<DataSourcePage component={RxjsMvvmCarsPage} />}
                   />
                   <Route
-                    path="/rxjs-hexogonal-architecture"
+                    path="/rxjs-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={RxjsHexogonalCarsPage} />
+                      <DataSourcePage component={RxjsHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -395,9 +395,9 @@ export default function App() {
                     element={<DataSourcePage component={ReatomMvvmCarsPage} />}
                   />
                   <Route
-                    path="/reatom-hexogonal-architecture"
+                    path="/reatom-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={ReatomHexogonalCarsPage} />
+                      <DataSourcePage component={ReatomHexagonalCarsPage} />
                     }
                   />
                   <Route
@@ -433,9 +433,9 @@ export default function App() {
                     element={<DataSourcePage component={XstateMvvmCarsPage} />}
                   />
                   <Route
-                    path="/xstate-hexogonal-architecture"
+                    path="/xstate-hexagonal-architecture"
                     element={
-                      <DataSourcePage component={XstateHexogonalCarsPage} />
+                      <DataSourcePage component={XstateHexagonalCarsPage} />
                     }
                   />
                   <Route path="/rxjs" element={<RxjsCarsPage />} />
