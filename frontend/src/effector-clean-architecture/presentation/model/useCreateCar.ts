@@ -2,13 +2,16 @@ import { useEffectorAction } from '../../../shared/lib/effector/useEffectorActio
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CreateCarInput } from '../../domain';
 
-export function useCreateCar(
-  repository: CarRepository,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useCreateCar({
+  createCar,
+  onSuccess,
+}: {
+  createCar: CarRepository['create'];
+  onSuccess: () => void;
+}) {
   const mutation = useEffectorAction(
     (input: CreateCarInput) => {
-      return repository.create(input);
+      return createCar(input);
     },
     { onSuccess },
   );

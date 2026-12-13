@@ -4,14 +4,14 @@ import type { ForBrowsingCars } from '../../../../hexagon/application/ports';
 import type { CarsQueryParams } from '../../../../hexagon/domain';
 
 export function useCarsList(
-  browsing: ForBrowsingCars,
+  listCars: ForBrowsingCars['listCars'],
   source: DataSourceMode,
   params: CarsQueryParams,
 ) {
   const query = useQuery({
     queryKey: ['hexagonal-architecture', 'cars', source, params],
     queryFn: () => {
-      return browsing.listCars(params);
+      return listCars(params);
     },
     placeholderData: keepPreviousData,
   });

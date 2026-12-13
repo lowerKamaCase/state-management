@@ -2,13 +2,16 @@ import { useZustandAction } from '../../../../../shared/lib/zustand/useZustandAc
 import type { ForEditingCars } from '../../../../hexagon/application/ports';
 import type { UpdateCarInput } from '../../../../hexagon/domain';
 
-export function useUpdateCar(
-  editing: ForEditingCars,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useUpdateCar({
+  updateCar,
+  onSuccess,
+}: {
+  updateCar: ForEditingCars['updateCar'];
+  onSuccess: () => void;
+}) {
   const mutation = useZustandAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return editing.updateCar(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

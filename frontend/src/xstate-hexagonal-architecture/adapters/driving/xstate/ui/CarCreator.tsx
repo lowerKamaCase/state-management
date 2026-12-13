@@ -11,34 +11,36 @@ import { CarSourcePicker } from './CarSourcePicker';
 
 interface CarCreatorProps {
   source: DataSourceMode;
-  browsing: ForBrowsingCars;
-  editing: ForEditingCars;
+  listCars: ForBrowsingCars['listCars'];
+  createCar: ForEditingCars['createCar'];
+  createDraftFrom: ForEditingCars['createDraftFrom'];
   onClose: () => void;
   onSaved: () => void;
 }
 
 function toCreateInput(
   car: CarListItem | null,
-  editing: ForEditingCars,
+  createDraftFrom: ForEditingCars['createDraftFrom'],
 ): CreateCarInput | undefined {
   if (!car) {
     return undefined;
   }
-  return editing.createDraftFrom(car);
+  return createDraftFrom(car);
 }
 
 export function CarCreator({
   source,
-  browsing,
-  editing,
+  listCars,
+  createCar,
+  createDraftFrom,
   onClose,
   onSaved,
 }: CarCreatorProps) {
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
-  const creation = useCreateCar(editing, { onSuccess: onSaved });
+  const creation = useCreateCar({ createCar, onSuccess: onSaved });
   const initialValues = useMemo(() => {
-    return toCreateInput(selectedCar, editing);
-  }, [selectedCar, editing]);
+    return toCreateInput(selectedCar, createDraftFrom);
+  }, [selectedCar, createDraftFrom]);
 
   return (
     <CarFormModal
@@ -54,7 +56,7 @@ export function CarCreator({
     >
       <CarSourcePicker
         source={source}
-        browsing={browsing}
+        listCars={listCars}
         selectedCar={selectedCar}
         onSelect={setSelectedCar}
         disabled={creation.isPending}

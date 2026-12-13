@@ -27,7 +27,7 @@ export function PreparationDialog({
 }: PreparationDialogProps) {
   const titleId = useId();
   const inputId = useId();
-  const list = usePreparationTasks(preparing, source, carId);
+  const list = usePreparationTasks(preparing.listTasks, source, carId);
   const [title, setTitle] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -36,13 +36,13 @@ export function PreparationDialog({
     onChanged();
   };
 
-  const addition = useAddPreparationTask(preparing, carId, {
+  const addition = useAddPreparationTask(preparing.addTask, carId, {
     onSuccess: () => {
       setTitle('');
       refresh();
     },
   });
-  const statusChange = useSetPreparationTaskStatus(preparing, {
+  const statusChange = useSetPreparationTaskStatus(preparing.toggleTaskStatus, {
     onSuccess: refresh,
   });
   const isMutating = addition.isPending || statusChange.isPending;

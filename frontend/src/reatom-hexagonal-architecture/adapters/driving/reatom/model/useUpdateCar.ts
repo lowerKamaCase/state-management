@@ -2,13 +2,16 @@ import { useReatomAction } from '../../../../../shared/lib/reatom/useReatomActio
 import type { ForEditingCars } from '../../../../hexagon/application/ports';
 import type { UpdateCarInput } from '../../../../hexagon/domain';
 
-export function useUpdateCar(
-  editing: ForEditingCars,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useUpdateCar({
+  updateCar,
+  onSuccess,
+}: {
+  updateCar: ForEditingCars['updateCar'];
+  onSuccess: () => void;
+}) {
   const mutation = useReatomAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return editing.updateCar(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

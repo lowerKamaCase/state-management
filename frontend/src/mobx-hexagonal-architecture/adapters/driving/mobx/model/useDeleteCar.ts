@@ -1,13 +1,16 @@
 import { useMobxAction } from '../../../../../shared/lib/mobx/useMobxAction';
 import type { ForEditingCars } from '../../../../hexagon/application/ports';
 
-export function useDeleteCar(
-  editing: ForEditingCars,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useDeleteCar({
+  deleteCar,
+  onSuccess,
+}: {
+  deleteCar: ForEditingCars['deleteCar'];
+  onSuccess: () => void;
+}) {
   const mutation = useMobxAction(
     (id: string) => {
-      return editing.deleteCar(id);
+      return deleteCar(id);
     },
     { onSuccess },
   );

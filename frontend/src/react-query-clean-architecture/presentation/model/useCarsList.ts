@@ -4,14 +4,14 @@ import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CarsQueryParams } from '../../domain';
 
 export function useCarsList(
-  repository: CarRepository,
+  listCars: CarRepository['list'],
   source: DataSourceMode,
   params: CarsQueryParams,
 ) {
   const query = useQuery({
     queryKey: ['clean-architecture', 'cars', source, params],
     queryFn: () => {
-      return repository.list(params);
+      return listCars(params);
     },
     placeholderData: keepPreviousData,
   });

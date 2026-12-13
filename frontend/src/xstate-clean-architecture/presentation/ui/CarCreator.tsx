@@ -8,7 +8,8 @@ import { CarSourcePicker } from './CarSourcePicker';
 
 interface CarCreatorProps {
   source: DataSourceMode;
-  repository: CarRepository;
+  listCars: CarRepository['list'];
+  createCar: CarRepository['create'];
   onClose: () => void;
   onSaved: () => void;
 }
@@ -30,12 +31,13 @@ function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
 
 export function CarCreator({
   source,
-  repository,
+  listCars,
+  createCar,
   onClose,
   onSaved,
 }: CarCreatorProps) {
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
-  const creation = useCreateCar(repository, { onSuccess: onSaved });
+  const creation = useCreateCar({ createCar, onSuccess: onSaved });
   const initialValues = useMemo(() => {
     return toCreateInput(selectedCar);
   }, [selectedCar]);
@@ -54,7 +56,7 @@ export function CarCreator({
     >
       <CarSourcePicker
         source={source}
-        repository={repository}
+        listCars={listCars}
         selectedCar={selectedCar}
         onSelect={setSelectedCar}
         disabled={creation.isPending}

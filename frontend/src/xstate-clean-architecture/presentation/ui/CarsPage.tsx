@@ -31,7 +31,7 @@ export function CarsPage({
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
-  const list = useCarsList(carRepository, source, listParams.queryParams);
+  const list = useCarsList(carRepository.list, source, listParams.queryParams);
 
   const handleCarDeleted = () => {
     setCarToDelete(null);
@@ -91,14 +91,15 @@ export function CarsPage({
             setCarToDelete(null);
           }}
           onDeleted={handleCarDeleted}
-          repository={carRepository}
+          removeCar={carRepository.remove}
         />
       )}
 
       {isCreating && (
         <CarCreator
           source={source}
-          repository={carRepository}
+          listCars={carRepository.list}
+          createCar={carRepository.create}
           onClose={() => {
             setIsCreating(false);
           }}
@@ -113,7 +114,7 @@ export function CarsPage({
             setEditingCar(null);
           }}
           onSaved={list.refetch}
-          repository={carRepository}
+          updateCar={carRepository.update}
         />
       )}
 

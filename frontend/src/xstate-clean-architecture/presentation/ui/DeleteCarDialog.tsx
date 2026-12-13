@@ -8,7 +8,7 @@ interface DeleteCarDialogProps {
   carName: string;
   onClose: () => void;
   onDeleted: () => void;
-  repository: CarRepository;
+  removeCar: CarRepository['remove'];
 }
 
 export function DeleteCarDialog({
@@ -16,10 +16,10 @@ export function DeleteCarDialog({
   carName,
   onClose,
   onDeleted,
-  repository,
+  removeCar,
 }: DeleteCarDialogProps) {
   const titleId = useId();
-  const deletion = useDeleteCar(repository, { onSuccess: onDeleted });
+  const deletion = useDeleteCar({ removeCar, onSuccess: onDeleted });
 
   return (
     <div

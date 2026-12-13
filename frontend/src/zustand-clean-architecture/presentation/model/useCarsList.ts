@@ -4,14 +4,14 @@ import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CarsQueryParams } from '../../domain';
 
 export function useCarsList(
-  repository: CarRepository,
+  listCars: CarRepository['list'],
   source: DataSourceMode,
   params: CarsQueryParams,
 ) {
   const query = useZustandResource({
     key: ['zustand-clean-architecture', 'cars', source, params],
     load: () => {
-      return repository.list(params);
+      return listCars(params);
     },
   });
 

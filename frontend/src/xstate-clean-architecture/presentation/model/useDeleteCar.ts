@@ -1,13 +1,16 @@
 import { useXstateAction } from '../../../shared/lib/xstate/useXstateAction';
 import type { CarRepository } from '../../application/ports/CarRepository';
 
-export function useDeleteCar(
-  repository: CarRepository,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useDeleteCar({
+  removeCar,
+  onSuccess,
+}: {
+  removeCar: CarRepository['remove'];
+  onSuccess: () => void;
+}) {
   const mutation = useXstateAction(
     (id: string) => {
-      return repository.remove(id);
+      return removeCar(id);
     },
     {
       onSuccess,

@@ -2,13 +2,16 @@ import { useMutation } from '@tanstack/react-query';
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { CreateCarInput } from '../../domain';
 
-export function useCreateCar(
-  repository: CarRepository,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useCreateCar({
+  createCar,
+  onSuccess,
+}: {
+  createCar: CarRepository['create'];
+  onSuccess: () => void;
+}) {
   const mutation = useMutation({
     mutationFn: (input: CreateCarInput) => {
-      return repository.create(input);
+      return createCar(input);
     },
     onSuccess,
   });

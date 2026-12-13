@@ -5,14 +5,14 @@ import type { ForPreparingCars } from '../../../../hexagon/application/ports';
 import type { PreparationTask } from '../../../../hexagon/domain';
 
 export function usePreparationTasks(
-  preparing: ForPreparingCars,
+  listTasks: ForPreparingCars['listTasks'],
   source: DataSourceMode,
   carId: string,
 ) {
   const query = useJotaiResource({
     key: ['jotai-hexagonal-architecture', 'preparation-tasks', source, carId],
     load: () => {
-      return preparing.listTasks(carId);
+      return listTasks(carId);
     },
   });
 
@@ -29,13 +29,13 @@ interface MutationOptions {
 }
 
 export function useAddPreparationTask(
-  preparing: ForPreparingCars,
+  addTask: ForPreparingCars['addTask'],
   carId: string,
   { onSuccess }: MutationOptions,
 ) {
   const mutation = useJotaiAction(
     (title: string) => {
-      return preparing.addTask(carId, title);
+      return addTask(carId, title);
     },
     { onSuccess },
   );
@@ -48,12 +48,12 @@ export function useAddPreparationTask(
 }
 
 export function useSetPreparationTaskStatus(
-  preparing: ForPreparingCars,
+  toggleTaskStatus: ForPreparingCars['toggleTaskStatus'],
   { onSuccess }: MutationOptions,
 ) {
   const mutation = useJotaiAction(
     (task: PreparationTask) => {
-      return preparing.toggleTaskStatus(task);
+      return toggleTaskStatus(task);
     },
     { onSuccess },
   );

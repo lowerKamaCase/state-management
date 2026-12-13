@@ -6,7 +6,7 @@ import { useCarsList } from '../model/useCarsList';
 
 interface CarSourcePickerProps {
   source: DataSourceMode;
-  repository: CarRepository;
+  listCars: CarRepository['list'];
   selectedCar: CarListItem | null;
   onSelect: (car: CarListItem | null) => void;
   disabled?: boolean;
@@ -14,7 +14,7 @@ interface CarSourcePickerProps {
 
 export function CarSourcePicker({
   source,
-  repository,
+  listCars,
   selectedCar,
   onSelect,
   disabled = false,
@@ -28,7 +28,7 @@ export function CarSourcePicker({
     page,
     pageSize: 20,
   };
-  const list = useCarsList(repository, source, params);
+  const list = useCarsList(listCars, source, params);
   const selectedIsOnPage = selectedCar
     ? list.cars.some((car) => {
         return car.id === selectedCar.id;

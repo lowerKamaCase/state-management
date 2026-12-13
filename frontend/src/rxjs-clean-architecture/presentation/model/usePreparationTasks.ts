@@ -5,14 +5,14 @@ import type { PreparationTaskRepository } from '../../application/ports/Preparat
 import type { PreparationTaskStatus } from '../../domain';
 
 export function usePreparationTasks(
-  repository: PreparationTaskRepository,
+  list: PreparationTaskRepository['list'],
   source: DataSourceMode,
   carId: string,
 ) {
   const query = useRxjsResource({
     key: ['rxjs-clean-architecture', 'preparation-tasks', source, carId],
     load: () => {
-      return repository.list(carId);
+      return list(carId);
     },
   });
 
@@ -29,13 +29,13 @@ interface MutationOptions {
 }
 
 export function useAddPreparationTask(
-  repository: PreparationTaskRepository,
+  add: PreparationTaskRepository['add'],
   carId: string,
   { onSuccess }: MutationOptions,
 ) {
   const mutation = useRxjsAction(
     (title: string) => {
-      return repository.add(carId, title);
+      return add(carId, title);
     },
     { onSuccess },
   );
@@ -48,13 +48,13 @@ export function useAddPreparationTask(
 }
 
 export function useSetPreparationTaskStatus(
-  repository: PreparationTaskRepository,
+  setStatus: PreparationTaskRepository['setStatus'],
   carId: string,
   { onSuccess }: MutationOptions,
 ) {
   const mutation = useRxjsAction(
     ({ taskId, status }: { taskId: string; status: PreparationTaskStatus }) => {
-      return repository.setStatus(carId, taskId, status);
+      return setStatus(carId, taskId, status);
     },
     { onSuccess },
   );

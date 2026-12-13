@@ -8,7 +8,7 @@ interface DeleteCarDialogProps {
   carName: string;
   onClose: () => void;
   onDeleted: () => void;
-  editing: ForEditingCars;
+  deleteCar: ForEditingCars['deleteCar'];
 }
 
 export function DeleteCarDialog({
@@ -16,10 +16,10 @@ export function DeleteCarDialog({
   carName,
   onClose,
   onDeleted,
-  editing,
+  deleteCar,
 }: DeleteCarDialogProps) {
   const titleId = useId();
-  const deletion = useDeleteCar(editing, { onSuccess: onDeleted });
+  const deletion = useDeleteCar({ deleteCar, onSuccess: onDeleted });
 
   return (
     <div

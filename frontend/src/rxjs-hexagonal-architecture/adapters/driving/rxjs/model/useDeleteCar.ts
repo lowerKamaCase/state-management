@@ -1,13 +1,16 @@
 import { useRxjsAction } from '../../../../../shared/lib/rxjs/useRxjsAction';
 import type { ForEditingCars } from '../../../../hexagon/application/ports';
 
-export function useDeleteCar(
-  editing: ForEditingCars,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useDeleteCar({
+  deleteCar,
+  onSuccess,
+}: {
+  deleteCar: ForEditingCars['deleteCar'];
+  onSuccess: () => void;
+}) {
   const mutation = useRxjsAction(
     (id: string) => {
-      return editing.deleteCar(id);
+      return deleteCar(id);
     },
     { onSuccess },
   );

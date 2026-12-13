@@ -7,11 +7,18 @@ interface CarEditorProps {
   car: Car;
   onClose: () => void;
   onSaved: () => void;
-  editing: ForEditingCars;
+  updateCar: ForEditingCars['updateCar'];
+  createDraftFrom: ForEditingCars['createDraftFrom'];
 }
 
-export function CarEditor({ car, onClose, onSaved, editing }: CarEditorProps) {
-  const update = useUpdateCar(editing, { onSuccess: onSaved });
+export function CarEditor({
+  car,
+  onClose,
+  onSaved,
+  updateCar,
+  createDraftFrom,
+}: CarEditorProps) {
+  const update = useUpdateCar({ updateCar, onSuccess: onSaved });
 
   const save = async (values: CreateCarInput) => {
     await update.updateCar({ id: car.id, input: values });
@@ -21,7 +28,7 @@ export function CarEditor({ car, onClose, onSaved, editing }: CarEditorProps) {
     <CarFormModal
       title="Edit car"
       submitLabel="Save"
-      initialValues={editing.createDraftFrom(car)}
+      initialValues={createDraftFrom(car)}
       onClose={onClose}
       onSubmit={save}
       isSubmitting={update.isPending}

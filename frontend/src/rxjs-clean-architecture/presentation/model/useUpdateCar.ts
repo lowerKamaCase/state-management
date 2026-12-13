@@ -2,13 +2,16 @@ import { useRxjsAction } from '../../../shared/lib/rxjs/useRxjsAction';
 import type { CarRepository } from '../../application/ports/CarRepository';
 import type { UpdateCarInput } from '../../domain';
 
-export function useUpdateCar(
-  repository: CarRepository,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useUpdateCar({
+  updateCar,
+  onSuccess,
+}: {
+  updateCar: CarRepository['update'];
+  onSuccess: () => void;
+}) {
   const mutation = useRxjsAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return repository.update(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

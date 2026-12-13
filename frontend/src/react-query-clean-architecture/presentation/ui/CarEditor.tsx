@@ -7,16 +7,16 @@ interface CarEditorProps {
   car: Car;
   onClose: () => void;
   onSaved: () => void;
-  repository: CarRepository;
+  updateCar: CarRepository['update'];
 }
 
 export function CarEditor({
   car,
   onClose,
   onSaved,
-  repository,
+  updateCar,
 }: CarEditorProps) {
-  const update = useUpdateCar(repository, { onSuccess: onSaved });
+  const update = useUpdateCar({ updateCar, onSuccess: onSaved });
 
   const save = async (values: CreateCarInput) => {
     await update.updateCar({ id: car.id, input: values });

@@ -4,14 +4,14 @@ import type { ForBrowsingCars } from '../../../../hexagon/application/ports';
 import type { CarsQueryParams } from '../../../../hexagon/domain';
 
 export function useCarsList(
-  browsing: ForBrowsingCars,
+  listCars: ForBrowsingCars['listCars'],
   source: DataSourceMode,
   params: CarsQueryParams,
 ) {
   const query = useEffectorResource({
     key: ['effector-hexagonal-architecture', 'cars', source, params],
     load: () => {
-      return browsing.listCars(params);
+      return listCars(params);
     },
   });
 

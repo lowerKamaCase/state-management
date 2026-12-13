@@ -1,13 +1,16 @@
 import { useReatomAction } from '../../../shared/lib/reatom/useReatomAction';
 import type { CarRepository } from '../../application/ports/CarRepository';
 
-export function useDeleteCar(
-  repository: CarRepository,
-  { onSuccess }: { onSuccess: () => void },
-) {
+export function useDeleteCar({
+  removeCar,
+  onSuccess,
+}: {
+  removeCar: CarRepository['remove'];
+  onSuccess: () => void;
+}) {
   const mutation = useReatomAction(
     (id: string) => {
-      return repository.remove(id);
+      return removeCar(id);
     },
     {
       onSuccess,
