@@ -1,0 +1,58 @@
+import { useReatomState } from '../../shared/lib/reatom/useReatomState';
+import {
+  MAX_PREPARATION_TASK_TITLE_LENGTH,
+  parsePreparationTaskTitle,
+  type PreparationTask,
+} from '../common/preparation-task';
+import { useAddPreparationTask } from '../slices/add-preparation-task';
+import { usePreparationTasks } from '../slices/list-preparation-tasks/usePreparationTasks';
+import { useSetPreparationTaskStatus } from '../slices/set-preparation-task-status';
+
+export function usePreparationDialogViewModel(carId: string) {
+  const list = usePreparationTasks(carId);
+  const [title, setTitle] = useReatomState('');
+  const [validationError, setValidationError] = useReatomState<string | null>(
+    null,
+  );
+
+  const add = useAddPreparationTask({
+    onSuccess: () => {
+      setTitle('');
+    },
+  });
+  const status = useSetPreparationTaskStatus();
+
+  const addTask = () => {
+    const parsedTitle = parsePreparationTaskTitle(title);
+    if (parsedTitle === null) {
+      setValidationError('Task title must contain 1–100 characters.');
+      return;
+    }
+    setValidationError(null);
+    add.addTask({ carId, title: parsedTitle });
+  };
+  const toggleStatus = (task: PreparationTask) => {
+    status.setStatus({
+      carId,
+      taskId: task.id,
+      status: task.status === 'DONE' ? 'OPEN' : 'DONE',
+    });
+  };
+
+  return {
+    tasks: list.tasks,
+    isLoading: list.isLoading,
+    listError: list.error,
+    title,
+    setTitle,
+    validationError,
+    addError: add.error,
+    statusError: status.error,
+    isAdding: add.isPending,
+    isChangingStatus: status.isPending,
+    isMutating: add.isPending || status.isPending,
+    maxTitleLength: MAX_PREPARATION_TASK_TITLE_LENGTH,
+    addTask,
+    toggleStatus,
+  };
+}

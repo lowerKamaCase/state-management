@@ -1,0 +1,38 @@
+.effector-vsa-preparation-dialog {
+  width: 520px;
+}
+.effector-vsa-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.effector-vsa-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.effector-vsa-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.effector-vsa-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.effector-vsa-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.effector-vsa-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.effector-vsa-task-form {
+  align-items: flex-end;
+}
+.effector-vsa-task-field {
+  flex: 1;
+}

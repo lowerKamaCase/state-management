@@ -1,0 +1,12 @@
+.mhex-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.mhex-delete-button {
+  background: var(--color-danger);
+}
+
+.mhex-delete-button:hover {
+  background: #c92a2a;
+}

@@ -1,0 +1,12 @@
+.zxstateclean-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zxstateclean-delete-button {
+  background: var(--color-danger);
+}
+
+.zxstateclean-delete-button:hover {
+  background: #c92a2a;
+}

@@ -1,7 +1,14 @@
 import { reatomContext, useCreateCtx } from '@reatom/npm-react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import type { ComponentType } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { lazy, Suspense, type ComponentType } from 'react';
+import {
+  BrowserRouter,
+  Link,
+  Navigate,
+  Route,
+  Routes,
+  useParams,
+} from 'react-router-dom';
 import {
   DataSourceModeProvider,
   useDataSourceMode,
@@ -84,10 +91,42 @@ import { CarsPage as ZustandVerticalSliceCarsPage } from './zustand-vertical-sli
 import { CarsPage as ZustandCarsPage } from './zustand/ui/CarsPage';
 
 const queryClient = new QueryClient();
+const wrongWayPages: Record<string, ComponentType> = Object.fromEntries(
+  Object.entries(
+    import.meta.glob<{ default: ComponentType }>('./*-wrong-way/entry.ts'),
+  ).map(([path, load]) => {
+    const variant = path
+      .replace(/^\.\//, '')
+      .replace(/-wrong-way\/entry\.ts$/, '');
+    return [variant, lazy(load)];
+  }),
+);
 
 function DataSourcePage({ component: Page }: { component: ComponentType }) {
   const { mode } = useDataSourceMode();
   return <Page key={mode} />;
+}
+
+function WrongWayRoute() {
+  const { variant } = useParams();
+  const { mode } = useDataSourceMode();
+  const Page = wrongWayPages[variant ?? ''];
+
+  if (!Page) {
+    return <Navigate to="/effector" replace />;
+  }
+
+  return (
+    <>
+      <p className="wrong-way-note">
+        This example intentionally couples actions to the catalog model.{' '}
+        <Link to={`/${variant}`}>Compare with the independent version</Link>.
+      </p>
+      <Suspense fallback={<p>Loading example...</p>}>
+        <Page key={mode} />
+      </Suspense>
+    </>
+  );
 }
 
 export default function App() {
@@ -478,6 +517,10 @@ export default function App() {
                   <Route
                     path="/mobx-page-model"
                     element={<MobxPageModelCarsPage />}
+                  />
+                  <Route
+                    path="/wrong-way/:variant"
+                    element={<WrongWayRoute />}
                   />
                   <Route
                     path="*"

@@ -1,0 +1,12 @@
+.zustand-fsd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zustand-fsd-delete-button {
+  background: var(--color-danger);
+}
+
+.zustand-fsd-delete-button:hover {
+  background: #c92a2a;
+}

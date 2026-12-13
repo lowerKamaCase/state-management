@@ -1,0 +1,12 @@
+.zmobxclean-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zmobxclean-delete-button {
+  background: var(--color-danger);
+}
+
+.zmobxclean-delete-button:hover {
+  background: #c92a2a;
+}

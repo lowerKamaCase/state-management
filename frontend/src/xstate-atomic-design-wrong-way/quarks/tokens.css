@@ -1,0 +1,14 @@
+.xstate-atomic-design-page {
+  --ad-space-xs: 4px;
+  --ad-space-sm: 8px;
+  --ad-space-md: 16px;
+  --ad-space-lg: 20px;
+  --ad-control-width-sm: 100px;
+  --ad-control-width-md: 140px;
+  --ad-dialog-width: 520px;
+  --ad-line: var(--color-border);
+  --ad-muted: var(--color-text-dim);
+  --ad-danger: var(--color-danger);
+  --ad-danger-hover: #c92a2a;
+  --ad-font-weight-semibold: 600;
+}

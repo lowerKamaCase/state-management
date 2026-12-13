@@ -1,0 +1,12 @@
+.ddd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.ddd-delete-button {
+  background: var(--color-danger);
+}
+
+.ddd-delete-button:hover {
+  background: #c92a2a;
+}

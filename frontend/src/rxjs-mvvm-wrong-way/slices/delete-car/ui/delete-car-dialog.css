@@ -1,0 +1,12 @@
+.rxjs-mvvm-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.rxjs-mvvm-delete-button {
+  background: var(--color-danger);
+}
+
+.rxjs-mvvm-delete-button:hover {
+  background: #c92a2a;
+}

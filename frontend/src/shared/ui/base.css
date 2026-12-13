@@ -33,6 +33,14 @@ body {
   overflow-x: auto;
 }
 
+.wrong-way-note {
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border: 1px solid #ffd8a8;
+  border-radius: var(--radius);
+  background: #fff4e6;
+}
+
 /* side navigation */
 .side-nav {
   position: sticky;

@@ -1,0 +1,38 @@
+.reatom-vsa-preparation-dialog {
+  width: 520px;
+}
+.reatom-vsa-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.reatom-vsa-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reatom-vsa-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.reatom-vsa-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.reatom-vsa-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.reatom-vsa-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.reatom-vsa-task-form {
+  align-items: flex-end;
+}
+.reatom-vsa-task-field {
+  flex: 1;
+}

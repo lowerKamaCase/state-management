@@ -1,0 +1,12 @@
+.zhex-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zhex-delete-button {
+  background: var(--color-danger);
+}
+
+.zhex-delete-button:hover {
+  background: #c92a2a;
+}

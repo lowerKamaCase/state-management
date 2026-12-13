@@ -1,0 +1,12 @@
+.effector-fsd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.effector-fsd-delete-button {
+  background: var(--color-danger);
+}
+
+.effector-fsd-delete-button:hover {
+  background: #c92a2a;
+}

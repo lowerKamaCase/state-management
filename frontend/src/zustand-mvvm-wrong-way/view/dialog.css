@@ -1,0 +1,38 @@
+.zvm-preparation-dialog {
+  width: 520px;
+}
+.zvm-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.zvm-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.zvm-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.zvm-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.zvm-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.zvm-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.zvm-task-form {
+  align-items: flex-end;
+}
+.zvm-task-field {
+  flex: 1;
+}

@@ -180,10 +180,23 @@ const ARCHITECTURE_FAMILIES = [
   },
 ];
 
-type Group = 'static' | 'dynamic' | 'architecture';
+const WRONG_WAY_FAMILIES = ARCHITECTURE_FAMILIES.map((family) => {
+  return {
+    ...family,
+    id: `wrong-way-${family.id}`,
+    links: family.links.map((link) => {
+      return { ...link, value: `wrong-way/${link.value}` };
+    }),
+  };
+});
+
+type Group = 'static' | 'dynamic' | 'architecture' | 'architecture-wrong-way';
 type MenuLink = { value: string; label: string };
 
 function groupForRoute(route: string): Group {
+  if (route.startsWith('wrong-way/')) {
+    return 'architecture-wrong-way';
+  }
   if (
     DYNAMIC_LINKS.some((link) => {
       return link.value === route;
@@ -204,7 +217,7 @@ function groupForRoute(route: string): Group {
 }
 
 function familyForRoute(route: string): string | null {
-  for (const family of ARCHITECTURE_FAMILIES) {
+  for (const family of [...ARCHITECTURE_FAMILIES, ...WRONG_WAY_FAMILIES]) {
     if (
       family.links.some((link) => {
         return link.value === route;
@@ -324,6 +337,39 @@ function SideNavMenu({ route }: { route: string }) {
         </button>
         {openGroups.has('architecture') &&
           ARCHITECTURE_FAMILIES.map((family) => {
+            return (
+              <div className="side-nav-family" key={family.id}>
+                <button
+                  className="side-nav-toggle side-nav-toggle-nested"
+                  type="button"
+                  aria-expanded={openFamilies.has(family.id)}
+                  onClick={() => {
+                    toggleFamily(family.id);
+                  }}
+                >
+                  {family.label}
+                </button>
+                {openFamilies.has(family.id) && (
+                  <MenuLinks links={family.links} nested />
+                )}
+              </div>
+            );
+          })}
+      </div>
+
+      <div className="side-nav-section">
+        <button
+          className="side-nav-toggle"
+          type="button"
+          aria-expanded={openGroups.has('architecture-wrong-way')}
+          onClick={() => {
+            toggleGroup('architecture-wrong-way');
+          }}
+        >
+          Architecture Approaches (wrong way, dont do that in a real project)
+        </button>
+        {openGroups.has('architecture-wrong-way') &&
+          WRONG_WAY_FAMILIES.map((family) => {
             return (
               <div className="side-nav-family" key={family.id}>
                 <button

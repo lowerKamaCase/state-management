@@ -1,0 +1,12 @@
+.zvm-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.zvm-delete-button {
+  background: var(--color-danger);
+}
+
+.zvm-delete-button:hover {
+  background: #c92a2a;
+}

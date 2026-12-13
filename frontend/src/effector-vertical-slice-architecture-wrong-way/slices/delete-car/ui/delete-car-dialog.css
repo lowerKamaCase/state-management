@@ -1,0 +1,12 @@
+.effector-vsa-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.effector-vsa-delete-button {
+  background: var(--color-danger);
+}
+
+.effector-vsa-delete-button:hover {
+  background: #c92a2a;
+}

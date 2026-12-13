@@ -1,0 +1,12 @@
+﻿.mobx-mvvm-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.mobx-mvvm-delete-button {
+  background: var(--color-danger);
+}
+
+.mobx-mvvm-delete-button:hover {
+  background: #c92a2a;
+}

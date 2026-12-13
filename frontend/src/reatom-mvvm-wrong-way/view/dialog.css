@@ -1,0 +1,38 @@
+.reatom-mvvm-preparation-dialog {
+  width: 520px;
+}
+.reatom-mvvm-preparation-dialog .modal-title {
+  margin-bottom: 0;
+}
+.reatom-mvvm-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.reatom-mvvm-task-list li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.reatom-mvvm-task-list label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+.reatom-mvvm-task-list input {
+  width: 17px;
+  height: 17px;
+}
+.reatom-mvvm-task-done span {
+  text-decoration: line-through;
+  color: var(--color-text-dim);
+}
+.reatom-mvvm-task-form {
+  align-items: flex-end;
+}
+.reatom-mvvm-task-field {
+  flex: 1;
+}

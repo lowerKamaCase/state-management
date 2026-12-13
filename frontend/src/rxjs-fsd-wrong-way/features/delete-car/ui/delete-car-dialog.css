@@ -1,0 +1,12 @@
+.rxjs-fsd-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.rxjs-fsd-delete-button {
+  background: var(--color-danger);
+}
+
+.rxjs-fsd-delete-button:hover {
+  background: #c92a2a;
+}

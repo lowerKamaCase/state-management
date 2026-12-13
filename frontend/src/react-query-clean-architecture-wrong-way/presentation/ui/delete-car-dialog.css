@@ -1,0 +1,12 @@
+.clean-delete-actions {
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.clean-delete-button {
+  background: var(--color-danger);
+}
+
+.clean-delete-button:hover {
+  background: #c92a2a;
+}
