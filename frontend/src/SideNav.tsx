@@ -249,16 +249,35 @@ function MenuLinks({
 }
 
 function SideNavMenu({ route }: { route: string }) {
-  const [openGroup, setOpenGroup] = useState<Group | null>(() => {
-    return groupForRoute(route);
+  const [openGroups, setOpenGroups] = useState<Set<Group>>(() => {
+    return new Set([groupForRoute(route)]);
   });
-  const [openFamily, setOpenFamily] = useState<string | null>(() => {
-    return familyForRoute(route);
+  const [openFamilies, setOpenFamilies] = useState<Set<string>>(() => {
+    const family = familyForRoute(route);
+    return new Set(family ? [family] : []);
   });
 
   const toggleGroup = (group: Group) => {
-    setOpenGroup((current) => {
-      return current === group ? null : group;
+    setOpenGroups((current) => {
+      const next = new Set(current);
+      if (next.has(group)) {
+        next.delete(group);
+      } else {
+        next.add(group);
+      }
+      return next;
+    });
+  };
+
+  const toggleFamily = (family: string) => {
+    setOpenFamilies((current) => {
+      const next = new Set(current);
+      if (next.has(family)) {
+        next.delete(family);
+      } else {
+        next.add(family);
+      }
+      return next;
     });
   };
 
@@ -268,58 +287,56 @@ function SideNavMenu({ route }: { route: string }) {
         <button
           className="side-nav-toggle"
           type="button"
-          aria-expanded={openGroup === 'static'}
+          aria-expanded={openGroups.has('static')}
           onClick={() => {
             toggleGroup('static');
           }}
         >
           Static
         </button>
-        {openGroup === 'static' && <MenuLinks links={STATIC_LINKS} />}
+        {openGroups.has('static') && <MenuLinks links={STATIC_LINKS} />}
       </div>
 
       <div className="side-nav-section">
         <button
           className="side-nav-toggle"
           type="button"
-          aria-expanded={openGroup === 'dynamic'}
+          aria-expanded={openGroups.has('dynamic')}
           onClick={() => {
             toggleGroup('dynamic');
           }}
         >
           Dynamic
         </button>
-        {openGroup === 'dynamic' && <MenuLinks links={DYNAMIC_LINKS} />}
+        {openGroups.has('dynamic') && <MenuLinks links={DYNAMIC_LINKS} />}
       </div>
 
       <div className="side-nav-section">
         <button
           className="side-nav-toggle"
           type="button"
-          aria-expanded={openGroup === 'architecture'}
+          aria-expanded={openGroups.has('architecture')}
           onClick={() => {
             toggleGroup('architecture');
           }}
         >
           Architecture Approaches
         </button>
-        {openGroup === 'architecture' &&
+        {openGroups.has('architecture') &&
           ARCHITECTURE_FAMILIES.map((family) => {
             return (
               <div className="side-nav-family" key={family.id}>
                 <button
                   className="side-nav-toggle side-nav-toggle-nested"
                   type="button"
-                  aria-expanded={openFamily === family.id}
+                  aria-expanded={openFamilies.has(family.id)}
                   onClick={() => {
-                    setOpenFamily((current) => {
-                      return current === family.id ? null : family.id;
-                    });
+                    toggleFamily(family.id);
                   }}
                 >
                   {family.label}
                 </button>
-                {openFamily === family.id && (
+                {openFamilies.has(family.id) && (
                   <MenuLinks links={family.links} nested />
                 )}
               </div>
@@ -333,5 +350,5 @@ function SideNavMenu({ route }: { route: string }) {
 export function SideNav() {
   const { pathname } = useLocation();
   const route = pathname.replace(/\/$/, '').slice(1);
-  return <SideNavMenu key={route} route={route} />;
+  return <SideNavMenu route={route} />;
 }
