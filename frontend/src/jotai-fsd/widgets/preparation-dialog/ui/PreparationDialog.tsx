@@ -2,8 +2,8 @@ import { useId, useState, type FormEvent } from 'react';
 import {
   usePreparationTasks,
   type PreparationTask,
+  type TaskDataSource,
 } from '../../../entities/preparation-task';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 import { useAddPreparationTask } from '../../../features/add-preparation-task';
 import { useSetPreparationTaskStatus } from '../../../features/set-preparation-task-status';
 

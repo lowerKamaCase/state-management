@@ -1,5 +1,5 @@
 import { useRxjsAction } from '../../../../shared/lib/rxjs/useRxjsAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 
 export function useCreateCar(
   args: { onSuccess: () => void } & { createCar: CarDataSource['createCar'] },

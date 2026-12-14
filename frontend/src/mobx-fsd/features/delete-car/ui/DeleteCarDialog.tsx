@@ -1,5 +1,5 @@
 import { useId } from 'react';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 import { useDeleteCar } from '../model/useDeleteCar';
 import './delete-car-dialog.css';
 

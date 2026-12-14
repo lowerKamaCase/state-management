@@ -1,5 +1,5 @@
 ﻿import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import { type TaskDataSource } from '../../../entities/preparation-task';
 
 export function useAddPreparationTask(
   args: {

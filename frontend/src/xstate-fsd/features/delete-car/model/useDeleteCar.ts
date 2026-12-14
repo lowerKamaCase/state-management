@@ -1,5 +1,5 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 
 export function useDeleteCar(
   args: { onSuccess: () => void } & { deleteCar: CarDataSource['deleteCar'] },

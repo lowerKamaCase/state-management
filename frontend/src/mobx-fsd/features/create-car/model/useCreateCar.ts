@@ -1,5 +1,5 @@
 ﻿import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 
 export function useCreateCar(
   args: { onSuccess: () => void } & { createCar: CarDataSource['createCar'] },

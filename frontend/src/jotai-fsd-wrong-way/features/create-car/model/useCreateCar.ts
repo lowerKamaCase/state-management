@@ -1,5 +1,5 @@
 import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 import { catalogModel } from '../../../wrong-way-models';
 
 export function useCreateCar(args: { createCar: CarDataSource['createCar'] }) {

@@ -2,9 +2,9 @@ import { useId } from 'react';
 import {
   useCarsList,
   useCarsListParams,
+  type CarDataSource,
   type CarListItem,
 } from '../../../entities/car';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
 interface CarSourcePickerProps {
   selectedCar: CarListItem | null;

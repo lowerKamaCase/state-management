@@ -1,6 +1,8 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import type { PreparationTaskStatus } from '../../../entities/preparation-task';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import {
+  type PreparationTaskStatus,
+  type TaskDataSource,
+} from '../../../entities/preparation-task';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
 export function useSetPreparationTaskStatus(args: {

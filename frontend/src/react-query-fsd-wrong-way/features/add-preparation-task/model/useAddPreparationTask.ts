@@ -1,5 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import { type TaskDataSource } from '../../../entities/preparation-task';
 
 export function useAddPreparationTask(
   args: {

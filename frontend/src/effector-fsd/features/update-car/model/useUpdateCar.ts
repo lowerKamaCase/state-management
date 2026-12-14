@@ -1,6 +1,5 @@
 import { useEffectorAction } from '../../../../shared/lib/effector/useEffectorAction';
-import type { UpdateCarInput } from '../../../entities/car';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource, type UpdateCarInput } from '../../../entities/car';
 
 export function useUpdateCar(
   args: { onSuccess: () => void } & { updateCar: CarDataSource['updateCar'] },

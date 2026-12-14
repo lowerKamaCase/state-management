@@ -1,5 +1,5 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import { type TaskDataSource } from '../../../entities/preparation-task';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
 export function useAddPreparationTask(

@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { CarListItem } from '../../../entities/car';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource, type CarListItem } from '../../../entities/car';
 import { useCreateCar } from '../../../features/create-car';
 import { CarFormModal } from './CarFormModal';
 import { CarSourcePicker } from './CarSourcePicker';

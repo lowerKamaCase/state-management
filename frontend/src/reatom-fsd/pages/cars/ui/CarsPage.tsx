@@ -2,20 +2,21 @@ import { useState } from 'react';
 import { useDataSourceMode } from '../../../../data-source-mode/DataSourceMode';
 import * as indexedDb from '../../../../data-sources/indexed-db';
 import {
+  getCars,
   useCarsList,
   useCarsListParams,
+  type CarDataSource,
   type CarListItem,
 } from '../../../entities/car';
-import { getCars } from '../../../entities/car/api/cars';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
-import { getPreparationTasks } from '../../../entities/preparation-task/api/tasks';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
-import { addPreparationTask } from '../../../features/add-preparation-task/api/addPreparationTask';
-import { createCar } from '../../../features/create-car/api/createCar';
-import { DeleteCarDialog } from '../../../features/delete-car';
-import { deleteCar } from '../../../features/delete-car/api/deleteCar';
-import { setPreparationTaskStatus } from '../../../features/set-preparation-task-status/api/setPreparationTaskStatus';
-import { updateCar } from '../../../features/update-car/api/updateCar';
+import {
+  getPreparationTasks,
+  type TaskDataSource,
+} from '../../../entities/preparation-task';
+import { addPreparationTask } from '../../../features/add-preparation-task';
+import { createCar } from '../../../features/create-car';
+import { deleteCar, DeleteCarDialog } from '../../../features/delete-car';
+import { setPreparationTaskStatus } from '../../../features/set-preparation-task-status';
+import { updateCar } from '../../../features/update-car';
 import { CarsCatalog } from '../../../widgets/car-catalog';
 import { CarCreator, CarEditor } from '../../../widgets/car-editor';
 import { PreparationDialog } from '../../../widgets/preparation-dialog';

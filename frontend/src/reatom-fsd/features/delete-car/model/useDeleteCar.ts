@@ -1,5 +1,5 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 
 export function useDeleteCar(
   args: { onSuccess: () => void } & { deleteCar: CarDataSource['deleteCar'] },

@@ -1,6 +1,5 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import type { UpdateCarInput } from '../../../entities/car';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource, type UpdateCarInput } from '../../../entities/car';
 import { catalogModel } from '../../../wrong-way-models';
 
 export function useUpdateCar(args: { updateCar: CarDataSource['updateCar'] }) {

@@ -1,5 +1,5 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 
 export function useCreateCar(
   args: { onSuccess: () => void } & { createCar: CarDataSource['createCar'] },

@@ -1,5 +1,5 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
-import type { CarDataSource } from '../../../entities/car/model/dataSource';
+import { type CarDataSource } from '../../../entities/car';
 import { catalogModel } from '../../../wrong-way-models';
 
 export function useDeleteCar(

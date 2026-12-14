@@ -1,6 +1,8 @@
 import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
-import type { PreparationTaskStatus } from '../../../entities/preparation-task';
-import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import {
+  type PreparationTaskStatus,
+  type TaskDataSource,
+} from '../../../entities/preparation-task';
 
 export function useSetPreparationTaskStatus(
   args: {

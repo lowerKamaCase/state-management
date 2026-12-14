@@ -11,3 +11,5 @@ export type { SortOrder } from './model/types/sort-order';
 export type { PaginatedCars } from './model/types/paginated-cars';
 export type { CreateCarInput } from './model/types/create-car-input';
 export type { UpdateCarInput } from './model/types/update-car-input';
+export { getCars } from './api/cars';
+export type { CarDataSource } from './model/dataSource';
