@@ -1,10 +1,14 @@
 import { useEffectorAction } from '../../../../shared/lib/effector/useEffectorAction';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useDddSource();
-  const mutation = useEffectorAction(source.deleteCar, {
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: DddDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useEffectorAction(deleteCar, {
     onSuccess: () => {
       catalogModel.refreshRequested();
       onSuccess();

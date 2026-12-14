@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import type { CarListItem } from '../../../catalog/model/types/car-list-item';
+import type { DddDataSource } from '../../../data-source';
 import type { CreateCarInput } from '../../domain';
 import { CarFormModal } from '../../ui/CarFormModal';
 import { useCreateCar } from '../model/useCreateCar';
@@ -7,6 +8,9 @@ import { CarSourcePicker } from './CarSourcePicker';
 
 interface CarCreatorProps {
   onClose: () => void;
+  createCar: DddDataSource['createCar'];
+  listCars: DddDataSource['listCars'];
+  mode: DddDataSource['mode'];
 }
 
 function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
@@ -24,8 +28,17 @@ function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
   };
 }
 
-export function CarCreator({ onClose }: CarCreatorProps) {
-  const create = useCreateCar({ onSuccess: onClose });
+export function CarCreator({
+  onClose,
+  createCar,
+  listCars,
+  mode,
+}: CarCreatorProps) {
+  const create = useCreateCar({
+    onSuccess: onClose,
+    createCar: createCar,
+    mode: mode,
+  });
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
   const initialValues = useMemo(() => {
     return toCreateInput(selectedCar);
@@ -44,6 +57,8 @@ export function CarCreator({ onClose }: CarCreatorProps) {
       isSubmitting={create.isPending}
     >
       <CarSourcePicker
+        listCars={listCars}
+        mode={mode}
         selectedCar={selectedCar}
         onSelect={setSelectedCar}
         disabled={create.isPending}

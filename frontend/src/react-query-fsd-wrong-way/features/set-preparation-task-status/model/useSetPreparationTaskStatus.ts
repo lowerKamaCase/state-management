@@ -1,9 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { PreparationTaskStatus } from '../../../entities/preparation-task';
-import { useTaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 
-export function useSetPreparationTaskStatus() {
-  const source = useTaskDataSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: TaskDataSource['setTaskStatus'];
+  mode: TaskDataSource['mode'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+  const mode = args.mode;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({
@@ -15,11 +20,11 @@ export function useSetPreparationTaskStatus() {
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({
-        queryKey: ['fsd-wrong-way', 'preparation-tasks', source.mode],
+        queryKey: ['fsd-wrong-way', 'preparation-tasks', mode],
       });
       void queryClient.invalidateQueries({
         queryKey: ['fsd-wrong-way', 'cars'],

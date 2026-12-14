@@ -1,4 +1,5 @@
 import { useId, useState, type FormEvent } from 'react';
+import type { DddDataSource } from '../../data-source';
 import { useAddPreparationTask } from '../add';
 import {
   MAX_PREPARATION_TASK_TITLE_LENGTH,
@@ -14,6 +15,10 @@ interface PreparationDialogProps {
   carName: string;
   onClose: () => void;
   onChanged: () => void;
+  listTasks: DddDataSource['listTasks'];
+  addTask: DddDataSource['addTask'];
+  setTaskStatus: DddDataSource['setTaskStatus'];
+  mode: DddDataSource['mode'];
 }
 
 export function PreparationDialog({
@@ -21,10 +26,18 @@ export function PreparationDialog({
   carName,
   onClose,
   onChanged,
+  listTasks,
+  addTask,
+  setTaskStatus,
+  mode,
 }: PreparationDialogProps) {
   const titleId = useId();
   const inputId = useId();
-  const list = usePreparationTasks(carId);
+  const list = usePreparationTasks({
+    carId: carId,
+    listTasks: listTasks,
+    mode: mode,
+  });
   const [title, setTitle] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -38,8 +51,12 @@ export function PreparationDialog({
       setTitle('');
       refresh();
     },
+    addTask: addTask,
   });
-  const status = useSetPreparationTaskStatus({ onSuccess: refresh });
+  const status = useSetPreparationTaskStatus({
+    onSuccess: refresh,
+    setTaskStatus: setTaskStatus,
+  });
   const isMutating = add.isPending || status.isPending;
 
   const handleAdd = (event: FormEvent<HTMLFormElement>) => {

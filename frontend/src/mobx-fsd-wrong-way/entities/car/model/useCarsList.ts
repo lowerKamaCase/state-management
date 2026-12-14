@@ -1,16 +1,22 @@
 import { catalogModel, pickerModel } from '../../../wrong-way-models';
-import { useCarDataSource } from './dataSource';
+import type { CarDataSource } from './dataSource';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(
-  params: CarsQueryParams,
-  scope: 'catalog' | 'picker' = 'catalog',
-) {
-  const source = useCarDataSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: CarDataSource['listCars'];
+  mode: CarDataSource['mode'];
+  scope?: 'catalog' | 'picker';
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+  const scope = args.scope ?? 'catalog';
+
   const query = (scope === 'picker' ? pickerModel : catalogModel).useResource({
-    key: ['mobx-fsd', 'cars', source.mode, params],
+    key: ['mobx-fsd', 'cars', mode, params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

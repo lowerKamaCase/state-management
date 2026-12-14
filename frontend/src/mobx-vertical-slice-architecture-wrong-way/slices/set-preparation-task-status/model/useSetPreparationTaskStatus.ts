@@ -1,10 +1,13 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
-export function useSetPreparationTaskStatus() {
-  const { setTaskStatus } = useVerticalSliceDataSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: VerticalSliceDataSource['setTaskStatus'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+
   const mutation = useMobxAction(
     ({
       carId,

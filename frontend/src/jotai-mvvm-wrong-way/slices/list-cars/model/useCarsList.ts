@@ -1,16 +1,22 @@
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel, pickerModel } from '../../../wrong-way-models';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(
-  params: CarsQueryParams,
-  scope: 'catalog' | 'picker' = 'catalog',
-) {
-  const source = useMvvmSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: MvvmDataSource['listCars'];
+  mode: MvvmDataSource['mode'];
+  scope?: 'catalog' | 'picker';
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+  const scope = args.scope ?? 'catalog';
+
   const q = (scope === 'picker' ? pickerModel : catalogModel).useResource({
-    key: ['jotai-mvvm-wrong-way', 'cars', source.mode, params],
+    key: ['jotai-mvvm-wrong-way', 'cars', mode, params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

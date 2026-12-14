@@ -1,15 +1,17 @@
 import { useMutation } from '@tanstack/react-query';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 
-export function useAddPreparationTask({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const source = useDddSource();
+export function useAddPreparationTask(
+  args: {
+    onSuccess: () => void;
+  } & { addTask: DddDataSource['addTask'] },
+) {
+  const addTask = args.addTask;
+  const { onSuccess } = args;
+
   const mutation = useMutation({
     mutationFn: ({ carId, title }: { carId: string; title: string }) => {
-      return source.addTask(carId, title);
+      return addTask(carId, title);
     },
     onSuccess,
   });

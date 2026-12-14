@@ -1,4 +1,5 @@
 import type { Car } from '../common/car-domain';
+import type { MvvmDataSource } from '../data-source';
 import { useCarEditorViewModel } from '../view-model/useCarEditorViewModel';
 import { CarFormModal } from './CarFormModal';
 
@@ -6,10 +7,16 @@ interface CarEditorProps {
   car: Car;
   onClose: () => void;
   onSaved: () => void;
+  updateCar: MvvmDataSource['updateCar'];
 }
 
-export function CarEditor({ car, onClose, onSaved }: CarEditorProps) {
-  const { form, isSubmitting } = useCarEditorViewModel({
+export function CarEditor({
+  car,
+  onClose,
+  onSaved,
+  updateCar,
+}: CarEditorProps) {
+  const { form, isSubmitting } = useCarEditorViewModel(updateCar, {
     car,
     onClose,
     onSaved,

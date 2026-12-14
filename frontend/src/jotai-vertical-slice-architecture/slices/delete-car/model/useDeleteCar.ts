@@ -1,8 +1,14 @@
 ﻿import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const { deleteCar } = useVerticalSliceDataSource();
+export function useDeleteCar(
+  args: { onSuccess: () => void } & {
+    deleteCar: VerticalSliceDataSource['deleteCar'];
+  },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
   const mutation = useJotaiAction(deleteCar, { onSuccess });
 
   return {

@@ -1,10 +1,14 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
-  const mutation = useXstateAction(source.deleteCar, {
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: MvvmDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useXstateAction(deleteCar, {
     onSuccess: () => {
       catalogModel.actor.send({ type: 'REFRESH' });
       onSuccess();

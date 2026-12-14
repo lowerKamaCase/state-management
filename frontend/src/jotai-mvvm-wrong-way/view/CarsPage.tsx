@@ -1,21 +1,21 @@
+import { useMvvmDataSource, type MvvmDataSource } from '../data-source';
 import { DeleteCarDialog } from '../slices/delete-car';
 import { CarsCatalog } from '../slices/list-cars/ui/CarsCatalog';
-import { MvvmSourceProvider } from '../source-context';
 import { useCarsPageViewModel } from '../view-model/useCarsPageViewModel';
 import { CarCreator } from './CarCreator';
 import { CarEditor } from './CarEditor';
 import { PreparationDialog } from './PreparationDialog';
 
 export function CarsPage() {
-  return (
-    <MvvmSourceProvider>
-      <CarsPageContent />
-    </MvvmSourceProvider>
-  );
+  const dataSource = useMvvmDataSource();
+  return <CarsPageContent dataSource={dataSource} />;
 }
 
-function CarsPageContent() {
-  const viewModel = useCarsPageViewModel();
+function CarsPageContent({ dataSource }: { dataSource: MvvmDataSource }) {
+  const viewModel = useCarsPageViewModel({
+    listCars: dataSource.listCars,
+    mode: dataSource.mode,
+  });
   const { listParams, list, isCreating, editingCar, tasksCar, carToDelete } =
     viewModel;
 
@@ -52,6 +52,7 @@ function CarsPageContent() {
 
       {carToDelete && (
         <DeleteCarDialog
+          deleteCar={dataSource.deleteCar}
           carId={carToDelete.id}
           carName={`${carToDelete.brand} ${carToDelete.model}`}
           onClose={viewModel.closeDelete}
@@ -59,12 +60,27 @@ function CarsPageContent() {
         />
       )}
 
-      {isCreating && <CarCreator onClose={viewModel.closeCreate} />}
+      {isCreating && (
+        <CarCreator
+          createCar={dataSource.createCar}
+          listCars={dataSource.listCars}
+          mode={dataSource.mode}
+          onClose={viewModel.closeCreate}
+        />
+      )}
       {editingCar && (
-        <CarEditor car={editingCar} onClose={viewModel.closeEdit} />
+        <CarEditor
+          updateCar={dataSource.updateCar}
+          car={editingCar}
+          onClose={viewModel.closeEdit}
+        />
       )}
       {tasksCar && (
         <PreparationDialog
+          listTasks={dataSource.listTasks}
+          mode={dataSource.mode}
+          addTask={dataSource.addTask}
+          setTaskStatus={dataSource.setTaskStatus}
           key={tasksCar.id}
           carId={tasksCar.id}
           carName={`${tasksCar.brand} ${tasksCar.model}`}

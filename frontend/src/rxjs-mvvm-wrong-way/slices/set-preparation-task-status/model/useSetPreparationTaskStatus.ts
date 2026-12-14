@@ -1,10 +1,13 @@
 import { useRxjsAction } from '../../../../shared/lib/rxjs/useRxjsAction';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
-export function useSetPreparationTaskStatus() {
-  const source = useMvvmSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: MvvmDataSource['setTaskStatus'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+
   const mutation = useRxjsAction(
     ({
       carId,
@@ -15,7 +18,7 @@ export function useSetPreparationTaskStatus() {
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     {
       onSuccess: () => {

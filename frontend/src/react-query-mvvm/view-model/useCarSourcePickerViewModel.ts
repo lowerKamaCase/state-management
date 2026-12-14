@@ -1,9 +1,16 @@
+import type { MvvmDataSource } from '../data-source';
 import { useCarsList } from '../slices/list-cars/model/useCarsList';
 import { useCarsListParams } from './useCarsListParams';
 
-export function useCarSourcePickerViewModel() {
+export function useCarSourcePickerViewModel(
+  source: Pick<MvvmDataSource, 'listCars' | 'mode'>,
+) {
   const params = useCarsListParams();
-  const list = useCarsList(params.queryParams);
+  const list = useCarsList({
+    params: params.queryParams,
+    listCars: source.listCars,
+    mode: source.mode,
+  });
 
   return {
     cars: list.cars,

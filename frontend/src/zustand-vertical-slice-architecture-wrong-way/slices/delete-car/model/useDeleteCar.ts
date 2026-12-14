@@ -1,9 +1,15 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const { deleteCar } = useVerticalSliceDataSource();
+export function useDeleteCar(
+  args: { onSuccess: () => void } & {
+    deleteCar: VerticalSliceDataSource['deleteCar'];
+  },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
   const mutation = useZustandAction(deleteCar, {
     onSuccess: () => {
       catalogModel.store.setState((state) => {

@@ -1,13 +1,20 @@
 import { useJotaiState } from '../../shared/lib/jotai/useJotaiState';
+import type { MvvmDataSource } from '../data-source';
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 import type { CarSortField } from '../slices/list-cars/model/types/car-sort-field';
 import { useCarsList } from '../slices/list-cars/model/useCarsList';
 import { useCarsFiltersViewModel } from './useCarsFiltersViewModel';
 import { useCarsListParams } from './useCarsListParams';
 
-export function useCarsPageViewModel() {
+export function useCarsPageViewModel(
+  source: Pick<MvvmDataSource, 'listCars' | 'mode'>,
+) {
   const listParams = useCarsListParams();
-  const list = useCarsList(listParams.queryParams);
+  const list = useCarsList({
+    params: listParams.queryParams,
+    listCars: source.listCars,
+    mode: source.mode,
+  });
   const filtersViewModel = useCarsFiltersViewModel(
     listParams.filters,
     listParams.changeFilters,

@@ -1,9 +1,13 @@
 import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useCreateCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
-  const mutation = useJotaiAction(source.createCar, { onSuccess });
+export function useCreateCar(
+  args: { onSuccess: () => void } & { createCar: MvvmDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useJotaiAction(createCar, { onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };
 }

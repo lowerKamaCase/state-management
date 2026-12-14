@@ -1,9 +1,13 @@
 import { useEffectorAction } from '../../../../shared/lib/effector/useEffectorAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
-export function useCreateCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useCarDataSource();
-  const mutation = useEffectorAction(source.createCar, { onSuccess });
+export function useCreateCar(
+  args: { onSuccess: () => void } & { createCar: CarDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useEffectorAction(createCar, { onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };
 }

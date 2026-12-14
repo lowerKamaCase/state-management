@@ -1,13 +1,15 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useUpdateCar({
-  onSuccess,
-}: {
-  onSuccess: () => void | Promise<unknown>;
-}) {
-  const { updateCar } = useVerticalSliceDataSource();
+export function useUpdateCar(
+  args: {
+    onSuccess: () => void | Promise<unknown>;
+  } & { updateCar: VerticalSliceDataSource['updateCar'] },
+) {
+  const updateCar = args.updateCar;
+  const { onSuccess } = args;
+
   const mutation = useMobxAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
       return updateCar(id, input);

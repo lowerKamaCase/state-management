@@ -1,13 +1,20 @@
 ﻿import { useMobxResource } from '../../../shared/lib/mobx/useMobxResource';
-import { useDddSource } from '../../source-context';
+import type { DddDataSource } from '../../data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const source = useDddSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: DddDataSource['listCars'];
+  mode: DddDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useMobxResource({
-    key: ['mobx-ddd', source.mode, 'cars', params],
+    key: ['mobx-ddd', mode, 'cars', params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

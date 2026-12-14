@@ -1,10 +1,11 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useMvvmSource();
-  const mutation = useReatomAction(source.createCar, {
+export function useCreateCar(args: { createCar: MvvmDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useReatomAction(createCar, {
     onSuccess: () => {
       catalogModel.refreshRequestedAtom(catalogModel.getCtx(), (value) => {
         return value + 1;

@@ -1,4 +1,5 @@
 import type { Car, CreateCarInput } from '../common/car-domain';
+import type { MvvmDataSource } from '../data-source';
 import { useUpdateCar } from '../slices/update-car';
 import { useCarFormViewModel } from './useCarFormViewModel';
 
@@ -7,8 +8,11 @@ interface EditorOptions {
   onClose: () => void;
 }
 
-export function useCarEditorViewModel({ car, onClose }: EditorOptions) {
-  const update = useUpdateCar();
+export function useCarEditorViewModel(
+  updateCar: MvvmDataSource['updateCar'],
+  { car, onClose }: EditorOptions,
+) {
+  const update = useUpdateCar({ updateCar: updateCar });
   const save = async (values: CreateCarInput) => {
     await update.updateCar({ id: car.id, input: values });
   };

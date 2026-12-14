@@ -1,13 +1,15 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const { setTaskStatus } = useVerticalSliceDataSource();
+export function useSetPreparationTaskStatus(
+  args: {
+    onSuccess: () => void;
+  } & { setTaskStatus: VerticalSliceDataSource['setTaskStatus'] },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const { onSuccess } = args;
+
   const mutation = useReatomAction(
     ({
       carId,

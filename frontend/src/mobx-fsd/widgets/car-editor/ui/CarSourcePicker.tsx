@@ -1,25 +1,34 @@
-﻿import { useId } from 'react';
+import { useId } from 'react';
 import {
   useCarsList,
   useCarsListParams,
   type CarListItem,
 } from '../../../entities/car';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
 interface CarSourcePickerProps {
   selectedCar: CarListItem | null;
   onSelect: (car: CarListItem | null) => void;
   disabled?: boolean;
+  listCars: CarDataSource['listCars'];
+  mode: CarDataSource['mode'];
 }
 
 export function CarSourcePicker({
   selectedCar,
   onSelect,
   disabled = false,
+  listCars,
+  mode,
 }: CarSourcePickerProps) {
   const searchId = useId();
   const selectId = useId();
   const params = useCarsListParams();
-  const list = useCarsList(params.queryParams);
+  const list = useCarsList({
+    params: params.queryParams,
+    listCars: listCars,
+    mode: mode,
+  });
   const options =
     selectedCar &&
     !list.cars.some((car) => {

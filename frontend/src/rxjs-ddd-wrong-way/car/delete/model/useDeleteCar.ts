@@ -1,10 +1,14 @@
 import { useRxjsAction } from '../../../../shared/lib/rxjs/useRxjsAction';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useDddSource();
-  const mutation = useRxjsAction(source.deleteCar, {
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: DddDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useRxjsAction(deleteCar, {
     onSuccess: () => {
       catalogModel.refreshRequested.next();
       onSuccess();

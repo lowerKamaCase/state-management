@@ -7,15 +7,9 @@ import {
   type CarListItem,
 } from '../../../entities/car';
 import { getCars } from '../../../entities/car/api/cars';
-import {
-  CarDataSourceProvider,
-  type CarDataSource,
-} from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 import { getPreparationTasks } from '../../../entities/preparation-task/api/tasks';
-import {
-  TaskDataSourceProvider,
-  type TaskDataSource,
-} from '../../../entities/preparation-task/model/dataSource';
+import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 import { addPreparationTask } from '../../../features/add-preparation-task/api/addPreparationTask';
 import { createCar } from '../../../features/create-car/api/createCar';
 import { DeleteCarDialog } from '../../../features/delete-car';
@@ -59,26 +53,28 @@ const indexedTasks: TaskDataSource = {
 
 export function CarsPage() {
   const { mode } = useDataSourceMode();
-  return (
-    <CarDataSourceProvider
-      source={mode === 'indexeddb' ? indexedCars : httpCars}
-    >
-      <TaskDataSourceProvider
-        source={mode === 'indexeddb' ? indexedTasks : httpTasks}
-      >
-        <CarsPageContent />
-      </TaskDataSourceProvider>
-    </CarDataSourceProvider>
-  );
+  const carSource = mode === 'indexeddb' ? indexedCars : httpCars;
+  const taskSource = mode === 'indexeddb' ? indexedTasks : httpTasks;
+  return <CarsPageContent carSource={carSource} taskSource={taskSource} />;
 }
 
-function CarsPageContent() {
+function CarsPageContent({
+  carSource,
+  taskSource,
+}: {
+  carSource: CarDataSource;
+  taskSource: TaskDataSource;
+}) {
   const listParams = useCarsListParams();
   const [editor, setEditor] = useState<EditorState | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
-  const list = useCarsList(listParams.queryParams);
+  const list = useCarsList({
+    params: listParams.queryParams,
+    listCars: carSource.listCars,
+    mode: carSource.mode,
+  });
 
   const handleCarDeleted = () => {
     setCarToDelete(null);
@@ -130,6 +126,8 @@ function CarsPageContent() {
 
       {carToDelete && (
         <DeleteCarDialog
+          mode={carSource.mode}
+          deleteCar={carSource.deleteCar}
           carId={carToDelete.id}
           carName={`${carToDelete.brand} ${carToDelete.model}`}
           onClose={() => {
@@ -141,6 +139,9 @@ function CarsPageContent() {
 
       {editor?.mode === 'create' && (
         <CarCreator
+          createCar={carSource.createCar}
+          listCars={carSource.listCars}
+          mode={carSource.mode}
           onClose={() => {
             setEditor(null);
           }}
@@ -148,6 +149,8 @@ function CarsPageContent() {
       )}
       {editor?.mode === 'edit' && (
         <CarEditor
+          mode={carSource.mode}
+          updateCar={carSource.updateCar}
           car={editor.car}
           onClose={() => {
             setEditor(null);
@@ -156,6 +159,10 @@ function CarsPageContent() {
       )}
       {tasksCar && (
         <PreparationDialog
+          listTasks={taskSource.listTasks}
+          addTask={taskSource.addTask}
+          setTaskStatus={taskSource.setTaskStatus}
+          mode={taskSource.mode}
           key={tasksCar.id}
           carId={tasksCar.id}
           carName={`${tasksCar.brand} ${tasksCar.model}`}

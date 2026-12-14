@@ -1,10 +1,14 @@
 import { useZustandAction } from '../../../shared/lib/zustand/useZustandAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import { catalogModel } from '../../wrong-way-models';
 
-export function useDeleteCar({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const { source } = useCarsDataSource();
-  const mutation = useZustandAction(source.deleteCar, {
+export function useDeleteCar(
+  args: { onSuccess?: () => void } & { deleteCar: CarsDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useZustandAction(deleteCar, {
     onSuccess: () => {
       catalogModel.store.setState((state) => {
         return { refreshRequested: state.refreshRequested + 1 };

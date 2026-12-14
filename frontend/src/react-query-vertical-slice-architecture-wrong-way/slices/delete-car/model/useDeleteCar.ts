@@ -1,8 +1,16 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const { deleteCar, mode } = useVerticalSliceDataSource();
+export function useDeleteCar(
+  args: { onSuccess: () => void } & {
+    deleteCar: VerticalSliceDataSource['deleteCar'];
+    mode: VerticalSliceDataSource['mode'];
+  },
+) {
+  const deleteCar = args.deleteCar;
+  const mode = args.mode;
+  const { onSuccess } = args;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: deleteCar,

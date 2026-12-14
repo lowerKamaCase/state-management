@@ -1,13 +1,15 @@
 ﻿import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const source = useMvvmSource();
+export function useSetPreparationTaskStatus(
+  args: {
+    onSuccess: () => void;
+  } & { setTaskStatus: MvvmDataSource['setTaskStatus'] },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const { onSuccess } = args;
+
   const mutation = useMobxAction(
     ({
       carId,
@@ -18,7 +20,7 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     { onSuccess },
   );

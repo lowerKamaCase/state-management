@@ -1,12 +1,14 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useCreateCar({
-  onSuccess,
-}: {
-  onSuccess: () => void | Promise<unknown>;
-}) {
-  const { createCar } = useVerticalSliceDataSource();
+export function useCreateCar(
+  args: {
+    onSuccess: () => void | Promise<unknown>;
+  } & { createCar: VerticalSliceDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
   const mutation = useMobxAction(createCar, { onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };

@@ -1,8 +1,15 @@
 import { useXstateResource } from '../../../shared/lib/xstate/useXstateResource';
-import { useVerticalSliceDataSource } from '../../common/data-source';
+import type { VerticalSliceDataSource } from '../../common/data-source';
 
-export function usePreparationTasks(carId: string) {
-  const { mode, listTasks } = useVerticalSliceDataSource();
+export function usePreparationTasks(args: {
+  carId: string;
+  listTasks: VerticalSliceDataSource['listTasks'];
+  mode: VerticalSliceDataSource['mode'];
+}) {
+  const listTasks = args.listTasks;
+  const mode = args.mode;
+  const carId = args.carId;
+
   const query = useXstateResource({
     key: ['xstate-vertical-slice', 'preparation-tasks', mode, carId],
     load: () => {

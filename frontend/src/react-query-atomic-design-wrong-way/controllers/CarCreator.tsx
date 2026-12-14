@@ -1,4 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react';
+import type { CarsDataSourceSelection } from '../dataSource';
 import type { CarFormErrors } from '../model/car/types/car-form-errors';
 import type { CarListItem } from '../model/car/types/car-list-item';
 import type { CreateCarInput } from '../model/car/types/create-car-input';
@@ -9,6 +10,9 @@ import { CarSourcePicker } from './CarSourcePicker';
 
 interface CarCreatorProps {
   onClose: () => void;
+  createCar: CarsDataSourceSelection['source']['createCar'];
+  listCars: CarsDataSourceSelection['source']['listCars'];
+  mode: CarsDataSourceSelection['mode'];
 }
 
 function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
@@ -26,8 +30,16 @@ function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
   };
 }
 
-export function CarCreator({ onClose }: CarCreatorProps) {
-  const create = useCreateCar();
+export function CarCreator({
+  onClose,
+  createCar,
+  listCars,
+  mode,
+}: CarCreatorProps) {
+  const create = useCreateCar({
+    createCar: createCar,
+    mode: mode,
+  });
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
   const [errors, setErrors] = useState<CarFormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -65,6 +77,8 @@ export function CarCreator({ onClose }: CarCreatorProps) {
       onSubmit={submit}
     >
       <CarSourcePicker
+        listCars={listCars}
+        mode={mode}
         selectedCar={selectedCar}
         onSelect={(car) => {
           setSelectedCar(car);

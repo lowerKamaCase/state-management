@@ -119,7 +119,9 @@ function WrongWayRoute() {
   return (
     <>
       <p className="wrong-way-note">
-        This example intentionally couples actions to the catalog model.{' '}
+        This page works correctly, but intentionally violates dependency
+        inversion: action models directly depend on the catalog model or its
+        cache key. That coupling makes them harder to reuse.{' '}
         <Link to={`/${variant}`}>Compare with the independent version</Link>.
       </p>
       <Suspense fallback={<p>Loading example...</p>}>

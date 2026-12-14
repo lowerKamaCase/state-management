@@ -1,10 +1,11 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useDddSource();
-  const mutation = useXstateAction(source.createCar, {
+export function useCreateCar(args: { createCar: DddDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useXstateAction(createCar, {
     onSuccess: () => {
       catalogModel.actor.send({ type: 'REFRESH' });
     },

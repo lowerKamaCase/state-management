@@ -1,9 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
 
-export function useSetPreparationTaskStatus() {
-  const { setTaskStatus, mode } = useVerticalSliceDataSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: VerticalSliceDataSource['setTaskStatus'];
+  mode: VerticalSliceDataSource['mode'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+  const mode = args.mode;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({

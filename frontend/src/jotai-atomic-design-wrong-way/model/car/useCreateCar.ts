@@ -1,10 +1,14 @@
 import { useJotaiAction } from '../../../shared/lib/jotai/useJotaiAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import { catalogModel } from '../../wrong-way-models';
 
-export function useCreateCar({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const { source } = useCarsDataSource();
-  const mutation = useJotaiAction(source.createCar, {
+export function useCreateCar(
+  args: { onSuccess?: () => void } & { createCar: CarsDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useJotaiAction(createCar, {
     onSuccess: () => {
       catalogModel.store.set(catalogModel.refreshRequestedAtom, (value) => {
         return value + 1;

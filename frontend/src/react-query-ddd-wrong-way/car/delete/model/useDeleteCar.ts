@@ -1,14 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useDddSource();
+export function useDeleteCar(
+  args: { onSuccess: () => void } & {
+    deleteCar: DddDataSource['deleteCar'];
+    mode: DddDataSource['mode'];
+  },
+) {
+  const deleteCar = args.deleteCar;
+  const mode = args.mode;
+  const { onSuccess } = args;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: source.deleteCar,
+    mutationFn: deleteCar,
     onSuccess: () => {
       void queryClient.invalidateQueries({
-        queryKey: ['ddd-wrong-way', 'cars', source.mode],
+        queryKey: ['ddd-wrong-way', 'cars', mode],
       });
       onSuccess();
     },

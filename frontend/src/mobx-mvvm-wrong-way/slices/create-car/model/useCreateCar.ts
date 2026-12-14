@@ -1,10 +1,11 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useMvvmSource();
-  const mutation = useMobxAction(source.createCar, {
+export function useCreateCar(args: { createCar: MvvmDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useMobxAction(createCar, {
     onSuccess: () => {
       catalogModel.refreshRequested.set(
         catalogModel.refreshRequested.get() + 1,

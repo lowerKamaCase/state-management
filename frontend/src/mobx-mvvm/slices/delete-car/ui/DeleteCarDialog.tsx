@@ -1,4 +1,5 @@
-﻿import { useId } from 'react';
+import { useId } from 'react';
+import type { MvvmDataSource } from '../../../data-source';
 import { useDeleteCarDialogViewModel } from '../view-model/useDeleteCarDialogViewModel';
 import './delete-car-dialog.css';
 
@@ -7,6 +8,7 @@ interface DeleteCarDialogProps {
   carName: string;
   onClose: () => void;
   onDeleted: () => void;
+  deleteCar: MvvmDataSource['deleteCar'];
 }
 
 export function DeleteCarDialog({
@@ -14,8 +16,9 @@ export function DeleteCarDialog({
   carName,
   onClose,
   onDeleted,
+  deleteCar,
 }: DeleteCarDialogProps) {
-  const viewModel = useDeleteCarDialogViewModel(carId, onDeleted);
+  const viewModel = useDeleteCarDialogViewModel(deleteCar, carId, onDeleted);
   return (
     <DeleteCarDialogView
       carName={carName}

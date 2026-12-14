@@ -1,15 +1,17 @@
 import { useRxjsAction } from '../../../../shared/lib/rxjs/useRxjsAction';
-import { useTaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 
-export function useAddPreparationTask({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const source = useTaskDataSource();
+export function useAddPreparationTask(
+  args: {
+    onSuccess: () => void;
+  } & { addTask: TaskDataSource['addTask'] },
+) {
+  const addTask = args.addTask;
+  const { onSuccess } = args;
+
   const mutation = useRxjsAction(
     ({ carId, title }: { carId: string; title: string }) => {
-      return source.addTask(carId, title);
+      return addTask(carId, title);
     },
     { onSuccess },
   );

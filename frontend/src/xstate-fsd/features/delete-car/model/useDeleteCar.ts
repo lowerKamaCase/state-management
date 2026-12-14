@@ -1,9 +1,13 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useCarDataSource();
-  const mutation = useXstateAction(source.deleteCar, { onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: CarDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useXstateAction(deleteCar, { onSuccess });
 
   return {
     deleteCar: mutation.mutate,

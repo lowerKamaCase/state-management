@@ -1,13 +1,20 @@
 import { useXstateResource } from '../../../../shared/lib/xstate/useXstateResource';
-import { useCarDataSource } from './dataSource';
+import type { CarDataSource } from './dataSource';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const source = useCarDataSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: CarDataSource['listCars'];
+  mode: CarDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useXstateResource({
-    key: ['xstate-fsd', 'cars', source.mode, params],
+    key: ['xstate-fsd', 'cars', mode, params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

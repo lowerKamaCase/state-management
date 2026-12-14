@@ -1,16 +1,18 @@
 ﻿import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
 import type { UpdateCarInput } from '../../../car/domain';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 
-export function useUpdateCar({
-  onSuccess,
-}: {
-  onSuccess: () => void | Promise<unknown>;
-}) {
-  const source = useDddSource();
+export function useUpdateCar(
+  args: {
+    onSuccess: () => void | Promise<unknown>;
+  } & { updateCar: DddDataSource['updateCar'] },
+) {
+  const updateCar = args.updateCar;
+  const { onSuccess } = args;
+
   const mutation = useMobxAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return source.updateCar(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

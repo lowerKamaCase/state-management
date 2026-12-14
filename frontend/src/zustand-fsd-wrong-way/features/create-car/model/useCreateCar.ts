@@ -1,10 +1,11 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useCarDataSource();
-  const mutation = useZustandAction(source.createCar, {
+export function useCreateCar(args: { createCar: CarDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useZustandAction(createCar, {
     onSuccess: () => {
       catalogModel.store.setState((state) => {
         return { refreshRequested: state.refreshRequested + 1 };

@@ -1,13 +1,15 @@
 import { useMutation } from '@tanstack/react-query';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import type { PreparationTaskStatus } from '../../domain';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const source = useDddSource();
+export function useSetPreparationTaskStatus(
+  args: {
+    onSuccess: () => void;
+  } & { setTaskStatus: DddDataSource['setTaskStatus'] },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const { onSuccess } = args;
+
   const mutation = useMutation({
     mutationFn: ({
       carId,
@@ -18,7 +20,7 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     onSuccess,
   });

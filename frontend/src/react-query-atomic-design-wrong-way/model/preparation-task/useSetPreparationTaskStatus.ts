@@ -1,11 +1,17 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import type { PreparationTaskStatus } from './types/preparation-task-status';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: { onSuccess?: () => void } = {}) {
-  const { source, mode } = useCarsDataSource();
+export function useSetPreparationTaskStatus(
+  args: { onSuccess?: () => void } & {
+    setTaskStatus: CarsDataSource['setTaskStatus'];
+    mode: 'http' | 'indexeddb';
+  },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const mode = args.mode;
+  const { onSuccess } = args;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({
@@ -17,7 +23,7 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({

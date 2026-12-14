@@ -1,12 +1,19 @@
-import { useDddSource } from '../../source-context';
+import type { DddDataSource } from '../../data-source';
 import { taskModel } from '../../wrong-way-models';
 
-export function usePreparationTasks(carId: string) {
-  const source = useDddSource();
+export function usePreparationTasks(args: {
+  carId: string;
+  listTasks: DddDataSource['listTasks'];
+  mode: DddDataSource['mode'];
+}) {
+  const listTasks = args.listTasks;
+  const mode = args.mode;
+  const carId = args.carId;
+
   const q = taskModel.useResource({
-    key: ['mobx-ddd-wrong-way', 'tasks', source.mode, carId],
+    key: ['mobx-ddd-wrong-way', 'tasks', mode, carId],
     load: () => {
-      return source.listTasks(carId);
+      return listTasks(carId);
     },
   });
   return {

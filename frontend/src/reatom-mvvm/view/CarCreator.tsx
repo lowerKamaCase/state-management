@@ -1,5 +1,6 @@
 import { useMemo, type ReactNode } from 'react';
 import type { CreateCarInput } from '../common/car-domain';
+import type { MvvmDataSource } from '../data-source';
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 import { useCarCreatorViewModel } from '../view-model/useCarCreatorViewModel';
 import { useCarFormViewModel } from '../view-model/useCarFormViewModel';
@@ -10,6 +11,9 @@ import { CarSourcePicker } from './CarSourcePicker';
 interface CarCreatorProps {
   onClose: () => void;
   onSaved: () => void;
+  createCar: MvvmDataSource['createCar'];
+  listCars: MvvmDataSource['listCars'];
+  mode: MvvmDataSource['mode'];
 }
 
 function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
@@ -59,9 +63,18 @@ function CarCreatorForm({
   );
 }
 
-export function CarCreator({ onClose, onSaved }: CarCreatorProps) {
-  const creator = useCarCreatorViewModel(onSaved);
-  const picker = useCarSourcePickerViewModel();
+export function CarCreator({
+  onClose,
+  onSaved,
+  createCar,
+  listCars,
+  mode,
+}: CarCreatorProps) {
+  const creator = useCarCreatorViewModel(createCar, onSaved);
+  const picker = useCarSourcePickerViewModel({
+    listCars: listCars,
+    mode: mode,
+  });
   const initialValues = useMemo(() => {
     return toCreateInput(creator.selectedCar);
   }, [creator.selectedCar]);

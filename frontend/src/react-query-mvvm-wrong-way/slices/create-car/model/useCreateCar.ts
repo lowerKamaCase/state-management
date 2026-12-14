@@ -1,14 +1,22 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useCreateCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
+export function useCreateCar(
+  args: { onSuccess: () => void } & {
+    createCar: MvvmDataSource['createCar'];
+    mode: MvvmDataSource['mode'];
+  },
+) {
+  const createCar = args.createCar;
+  const mode = args.mode;
+  const { onSuccess } = args;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
-    mutationFn: source.createCar,
+    mutationFn: createCar,
     onSuccess: () => {
       void queryClient.invalidateQueries({
-        queryKey: ['mvvm-wrong-way', 'cars', source.mode],
+        queryKey: ['mvvm-wrong-way', 'cars', mode],
       });
       onSuccess();
     },

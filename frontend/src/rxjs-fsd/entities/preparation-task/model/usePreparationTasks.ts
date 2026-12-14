@@ -1,12 +1,19 @@
 import { useRxjsResource } from '../../../../shared/lib/rxjs/useRxjsResource';
-import { useTaskDataSource } from './dataSource';
+import type { TaskDataSource } from './dataSource';
 
-export function usePreparationTasks(carId: string) {
-  const source = useTaskDataSource();
+export function usePreparationTasks(args: {
+  carId: string;
+  listTasks: TaskDataSource['listTasks'];
+  mode: TaskDataSource['mode'];
+}) {
+  const listTasks = args.listTasks;
+  const mode = args.mode;
+  const carId = args.carId;
+
   const query = useRxjsResource({
-    key: ['rxjs-fsd', 'preparation-tasks', source.mode, carId],
+    key: ['rxjs-fsd', 'preparation-tasks', mode, carId],
     load: () => {
-      return source.listTasks(carId);
+      return listTasks(carId);
     },
   });
 

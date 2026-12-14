@@ -4,12 +4,23 @@ import {
   parsePreparationTaskTitle,
   type PreparationTask,
 } from '../common/preparation-task';
+import type { MvvmDataSource } from '../data-source';
 import { useAddPreparationTask } from '../slices/add-preparation-task';
 import { usePreparationTasks } from '../slices/list-preparation-tasks/usePreparationTasks';
 import { useSetPreparationTaskStatus } from '../slices/set-preparation-task-status';
 
-export function usePreparationDialogViewModel(carId: string) {
-  const list = usePreparationTasks(carId);
+export function usePreparationDialogViewModel(
+  source: Pick<
+    MvvmDataSource,
+    'listTasks' | 'mode' | 'addTask' | 'setTaskStatus'
+  >,
+  carId: string,
+) {
+  const list = usePreparationTasks({
+    carId: carId,
+    listTasks: source.listTasks,
+    mode: source.mode,
+  });
   const [title, setTitle] = useEffectorState('');
   const [validationError, setValidationError] = useEffectorState<string | null>(
     null,
@@ -19,8 +30,11 @@ export function usePreparationDialogViewModel(carId: string) {
     onSuccess: () => {
       setTitle('');
     },
+    addTask: source.addTask,
   });
-  const status = useSetPreparationTaskStatus();
+  const status = useSetPreparationTaskStatus({
+    setTaskStatus: source.setTaskStatus,
+  });
 
   const addTask = () => {
     const parsedTitle = parsePreparationTaskTitle(title);

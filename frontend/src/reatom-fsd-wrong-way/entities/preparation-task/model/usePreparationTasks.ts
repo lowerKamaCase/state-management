@@ -1,12 +1,19 @@
 import { taskModel } from '../../../wrong-way-models';
-import { useTaskDataSource } from './dataSource';
+import type { TaskDataSource } from './dataSource';
 
-export function usePreparationTasks(carId: string) {
-  const source = useTaskDataSource();
+export function usePreparationTasks(args: {
+  carId: string;
+  listTasks: TaskDataSource['listTasks'];
+  mode: TaskDataSource['mode'];
+}) {
+  const listTasks = args.listTasks;
+  const mode = args.mode;
+  const carId = args.carId;
+
   const query = taskModel.useResource({
-    key: ['reatom-fsd', 'preparation-tasks', source.mode, carId],
+    key: ['reatom-fsd', 'preparation-tasks', mode, carId],
     load: () => {
-      return source.listTasks(carId);
+      return listTasks(carId);
     },
   });
 

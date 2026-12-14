@@ -1,12 +1,16 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useUpdateCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
+export function useUpdateCar(
+  args: { onSuccess: () => void } & { updateCar: MvvmDataSource['updateCar'] },
+) {
+  const updateCar = args.updateCar;
+  const { onSuccess } = args;
+
   const mutation = useZustandAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return source.updateCar(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

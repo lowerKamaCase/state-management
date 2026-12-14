@@ -1,16 +1,18 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
-export function useAddPreparationTask({
-  onSuccess,
-}: {
-  onSuccess: () => void;
-}) {
-  const source = useMvvmSource();
+export function useAddPreparationTask(
+  args: {
+    onSuccess: () => void;
+  } & { addTask: MvvmDataSource['addTask'] },
+) {
+  const addTask = args.addTask;
+  const { onSuccess } = args;
+
   const mutation = useReatomAction(
     ({ carId, title }: { carId: string; title: string }) => {
-      return source.addTask(carId, title);
+      return addTask(carId, title);
     },
     {
       onSuccess: () => {

@@ -1,5 +1,6 @@
 import { useId, type FormEvent } from 'react';
 import type { PreparationTask } from '../common/preparation-task';
+import type { MvvmDataSource } from '../data-source';
 import { usePreparationDialogViewModel } from '../view-model/usePreparationDialogViewModel';
 import './dialog.css';
 
@@ -8,6 +9,10 @@ interface PreparationDialogProps {
   carName: string;
   onClose: () => void;
   onChanged: () => void;
+  listTasks: MvvmDataSource['listTasks'];
+  mode: MvvmDataSource['mode'];
+  addTask: MvvmDataSource['addTask'];
+  setTaskStatus: MvvmDataSource['setTaskStatus'];
 }
 
 export function PreparationDialog({
@@ -15,8 +20,21 @@ export function PreparationDialog({
   carName,
   onClose,
   onChanged,
+  listTasks,
+  mode,
+  addTask,
+  setTaskStatus,
 }: PreparationDialogProps) {
-  const viewModel = usePreparationDialogViewModel(carId, onChanged);
+  const viewModel = usePreparationDialogViewModel(
+    {
+      listTasks: listTasks,
+      mode: mode,
+      addTask: addTask,
+      setTaskStatus: setTaskStatus,
+    },
+    carId,
+    onChanged,
+  );
   return (
     <PreparationDialogView
       carName={carName}

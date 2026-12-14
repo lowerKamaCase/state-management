@@ -59,10 +59,12 @@ const httpSource: CarsDataSource = {
   setTaskStatus: httpTasks.setPreparationTaskStatus,
 };
 
-export function useCarsDataSource(): {
+export interface CarsDataSourceSelection {
   source: CarsDataSource;
   mode: DataSourceMode;
-} {
+}
+
+export function useCarsDataSource(): CarsDataSourceSelection {
   const { mode } = useDataSourceMode();
   return { source: mode === 'indexeddb' ? indexedDbSource : httpSource, mode };
 }

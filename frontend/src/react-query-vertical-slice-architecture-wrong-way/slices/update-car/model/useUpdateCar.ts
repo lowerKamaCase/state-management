@@ -1,9 +1,14 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useUpdateCar() {
-  const { updateCar, mode } = useVerticalSliceDataSource();
+export function useUpdateCar(args: {
+  updateCar: VerticalSliceDataSource['updateCar'];
+  mode: VerticalSliceDataSource['mode'];
+}) {
+  const updateCar = args.updateCar;
+  const mode = args.mode;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({ id, input }: { id: string; input: UpdateCarInput }) => {

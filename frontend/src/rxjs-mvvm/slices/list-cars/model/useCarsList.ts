@@ -1,13 +1,20 @@
 import { useRxjsResource } from '../../../../shared/lib/rxjs/useRxjsResource';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const source = useMvvmSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: MvvmDataSource['listCars'];
+  mode: MvvmDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useRxjsResource({
-    key: ['rxjs-mvvm', source.mode, 'cars', params],
+    key: ['rxjs-mvvm', mode, 'cars', params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

@@ -1,12 +1,16 @@
 import { useZustandAction } from '../../../shared/lib/zustand/useZustandAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import type { UpdateCarInput } from './types/update-car-input';
 
-export function useUpdateCar({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const { source } = useCarsDataSource();
+export function useUpdateCar(
+  args: { onSuccess?: () => void } & { updateCar: CarsDataSource['updateCar'] },
+) {
+  const updateCar = args.updateCar;
+  const { onSuccess } = args;
+
   const mutation = useZustandAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return source.updateCar(id, input);
+      return updateCar(id, input);
     },
     { onSuccess },
   );

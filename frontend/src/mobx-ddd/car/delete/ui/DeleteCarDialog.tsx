@@ -1,4 +1,5 @@
-﻿import { useId } from 'react';
+import { useId } from 'react';
+import type { DddDataSource } from '../../../data-source';
 import { useDeleteCar } from '../model/useDeleteCar';
 import './delete-car-dialog.css';
 
@@ -7,6 +8,7 @@ interface DeleteCarDialogProps {
   carName: string;
   onClose: () => void;
   onDeleted: () => void;
+  deleteCar: DddDataSource['deleteCar'];
 }
 
 export function DeleteCarDialog({
@@ -14,9 +16,13 @@ export function DeleteCarDialog({
   carName,
   onClose,
   onDeleted,
+  deleteCar,
 }: DeleteCarDialogProps) {
   const titleId = useId();
-  const deletion = useDeleteCar({ onSuccess: onDeleted });
+  const deletion = useDeleteCar({
+    onSuccess: onDeleted,
+    deleteCar: deleteCar,
+  });
 
   return (
     <div

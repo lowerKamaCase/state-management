@@ -1,13 +1,20 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const source = useMvvmSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: MvvmDataSource['listCars'];
+  mode: MvvmDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useQuery({
-    queryKey: ['mvvm-wrong-way', 'cars', source.mode, params],
+    queryKey: ['mvvm-wrong-way', 'cars', mode, params],
     queryFn: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
     placeholderData: keepPreviousData,
   });

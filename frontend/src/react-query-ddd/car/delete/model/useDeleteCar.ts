@@ -1,9 +1,13 @@
 import { useMutation } from '@tanstack/react-query';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useDddSource();
-  const mutation = useMutation({ mutationFn: source.deleteCar, onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: DddDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useMutation({ mutationFn: deleteCar, onSuccess });
 
   return {
     deleteCar: mutation.mutate,

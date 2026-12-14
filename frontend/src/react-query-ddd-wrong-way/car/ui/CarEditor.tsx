@@ -1,4 +1,5 @@
 import type { CarListItem } from '../../catalog/model/types/car-list-item';
+import type { DddDataSource } from '../../data-source';
 import type { CreateCarInput } from '../domain';
 import { useUpdateCar } from '../update';
 import { CarFormModal } from './CarFormModal';
@@ -6,10 +7,16 @@ import { CarFormModal } from './CarFormModal';
 interface CarEditorProps {
   car: CarListItem;
   onClose: () => void;
+  updateCar: DddDataSource['updateCar'];
+  mode: DddDataSource['mode'];
 }
 
-export function CarEditor({ car, onClose }: CarEditorProps) {
-  const update = useUpdateCar({ onSuccess: onClose });
+export function CarEditor({ car, onClose, updateCar, mode }: CarEditorProps) {
+  const update = useUpdateCar({
+    onSuccess: onClose,
+    updateCar: updateCar,
+    mode: mode,
+  });
 
   const save = async (values: CreateCarInput) => {
     await update.updateCar({ id: car.id, input: values });

@@ -1,9 +1,16 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const { mode, listCars } = useVerticalSliceDataSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: VerticalSliceDataSource['listCars'];
+  mode: VerticalSliceDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useQuery({
     queryKey: ['vertical-slice', 'cars', mode, params],
     queryFn: () => {

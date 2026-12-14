@@ -1,10 +1,14 @@
 import { useReatomAction } from '../../../shared/lib/reatom/useReatomAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import { catalogModel } from '../../wrong-way-models';
 
-export function useCreateCar({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const { source } = useCarsDataSource();
-  const mutation = useReatomAction(source.createCar, {
+export function useCreateCar(
+  args: { onSuccess?: () => void } & { createCar: CarsDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useReatomAction(createCar, {
     onSuccess: () => {
       catalogModel.refreshRequestedAtom(catalogModel.getCtx(), (value) => {
         return value + 1;

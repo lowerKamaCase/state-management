@@ -1,12 +1,19 @@
 import { useQuery } from '@tanstack/react-query';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 
-export function usePreparationTasks(carId: string) {
-  const { source, mode } = useCarsDataSource();
+export function usePreparationTasks(args: {
+  carId: string;
+  listTasks: CarsDataSource['listTasks'];
+  mode: 'http' | 'indexeddb';
+}) {
+  const listTasks = args.listTasks;
+  const mode = args.mode;
+  const carId = args.carId;
+
   const query = useQuery({
     queryKey: ['atomic-design-wrong-way', 'preparation-tasks', mode, carId],
     queryFn: () => {
-      return source.listTasks(carId);
+      return listTasks(carId);
     },
   });
 

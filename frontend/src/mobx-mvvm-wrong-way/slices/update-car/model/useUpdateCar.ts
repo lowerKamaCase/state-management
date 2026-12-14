@@ -1,13 +1,14 @@
 import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
 import type { UpdateCarInput } from '../../../common/car-domain';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useUpdateCar() {
-  const source = useMvvmSource();
+export function useUpdateCar(args: { updateCar: MvvmDataSource['updateCar'] }) {
+  const updateCar = args.updateCar;
+
   const mutation = useMobxAction(
     ({ id, input }: { id: string; input: UpdateCarInput }) => {
-      return source.updateCar(id, input);
+      return updateCar(id, input);
     },
     {
       onSuccess: () => {

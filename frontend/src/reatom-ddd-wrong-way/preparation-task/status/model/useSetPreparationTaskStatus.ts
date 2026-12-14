@@ -1,10 +1,13 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 import type { PreparationTaskStatus } from '../../domain';
 
-export function useSetPreparationTaskStatus() {
-  const source = useDddSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: DddDataSource['setTaskStatus'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+
   const mutation = useReatomAction(
     ({
       carId,
@@ -15,7 +18,7 @@ export function useSetPreparationTaskStatus() {
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     {
       onSuccess: () => {

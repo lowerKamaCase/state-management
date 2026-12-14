@@ -1,9 +1,13 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
-  const mutation = useXstateAction(source.deleteCar, { onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: MvvmDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useXstateAction(deleteCar, { onSuccess });
 
   return {
     deleteCar: mutation.mutate,

@@ -1,10 +1,11 @@
 import { useXstateAction } from '../../../../shared/lib/xstate/useXstateAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useCarDataSource();
-  const mutation = useXstateAction(source.createCar, {
+export function useCreateCar(args: { createCar: CarDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useXstateAction(createCar, {
     onSuccess: () => {
       catalogModel.actor.send({ type: 'REFRESH' });
     },

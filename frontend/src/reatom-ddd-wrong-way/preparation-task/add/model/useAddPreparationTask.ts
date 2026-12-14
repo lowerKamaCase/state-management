@@ -1,14 +1,16 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useDddSource } from '../../../source-context';
+import type { DddDataSource } from '../../../data-source';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
-export function useAddPreparationTask({
-  onSuccess,
-}: { onSuccess?: () => void } = {}) {
-  const source = useDddSource();
+export function useAddPreparationTask(
+  args: { onSuccess?: () => void } & { addTask: DddDataSource['addTask'] },
+) {
+  const addTask = args.addTask;
+  const { onSuccess } = args;
+
   const mutation = useReatomAction(
     ({ carId, title }: { carId: string; title: string }) => {
-      return source.addTask(carId, title);
+      return addTask(carId, title);
     },
     {
       onSuccess: () => {

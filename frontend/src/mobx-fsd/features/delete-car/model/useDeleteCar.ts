@@ -1,9 +1,13 @@
 ﻿import { useMobxAction } from '../../../../shared/lib/mobx/useMobxAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useCarDataSource();
-  const mutation = useMobxAction(source.deleteCar, { onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: CarDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useMobxAction(deleteCar, { onSuccess });
 
   return {
     deleteCar: mutation.mutate,

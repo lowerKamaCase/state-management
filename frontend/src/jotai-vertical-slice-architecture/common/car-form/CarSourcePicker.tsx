@@ -1,20 +1,29 @@
-﻿import type { CarListItem } from '../../slices/list-cars/model/types/car-list-item';
+import type { CarListItem } from '../../slices/list-cars/model/types/car-list-item';
 import { useCarsList } from '../../slices/list-cars/model/useCarsList';
 import { useCarsListParams } from '../../slices/list-cars/model/useCarsListParams';
+import type { VerticalSliceDataSource } from '../data-source';
 
 interface CarSourcePickerProps {
   selectedCar: CarListItem | null;
   onSelect: (car: CarListItem | null) => void;
   disabled?: boolean;
+  listCars: VerticalSliceDataSource['listCars'];
+  mode: VerticalSliceDataSource['mode'];
 }
 
 export function CarSourcePicker({
   selectedCar,
   onSelect,
   disabled = false,
+  listCars,
+  mode,
 }: CarSourcePickerProps) {
   const params = useCarsListParams();
-  const picker = useCarsList(params.queryParams);
+  const picker = useCarsList({
+    params: params.queryParams,
+    listCars: listCars,
+    mode: mode,
+  });
   const options =
     selectedCar &&
     !picker.cars.some((car) => {

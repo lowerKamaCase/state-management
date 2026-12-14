@@ -1,13 +1,19 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { PreparationTaskStatus } from '../../../common/preparation-task';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: {
-  onSuccess?: () => void;
-} = {}) {
-  const source = useMvvmSource();
+export function useSetPreparationTaskStatus(
+  args: {
+    onSuccess?: () => void;
+  } & {
+    setTaskStatus: MvvmDataSource['setTaskStatus'];
+    mode: MvvmDataSource['mode'];
+  },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const mode = args.mode;
+  const { onSuccess } = args;
+
   const queryClient = useQueryClient();
   const mutation = useMutation({
     mutationFn: ({
@@ -19,14 +25,14 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     onSuccess: () => {
       void queryClient.invalidateQueries({
-        queryKey: ['mvvm-wrong-way', 'preparation-tasks', source.mode],
+        queryKey: ['mvvm-wrong-way', 'preparation-tasks', mode],
       });
       void queryClient.invalidateQueries({
-        queryKey: ['mvvm-wrong-way', 'cars', source.mode],
+        queryKey: ['mvvm-wrong-way', 'cars', mode],
       });
       onSuccess?.();
     },

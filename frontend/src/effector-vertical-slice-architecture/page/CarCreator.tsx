@@ -2,12 +2,16 @@ import { useMemo, useState } from 'react';
 import type { CreateCarInput } from '../common/car-domain';
 import { CarFormModal } from '../common/car-form/CarFormModal';
 import { CarSourcePicker } from '../common/car-form/CarSourcePicker';
+import type { VerticalSliceDataSource } from '../common/data-source';
 import { useCreateCar } from '../slices/create-car';
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 
 interface CarCreatorProps {
   onClose: () => void;
   onSaved: () => void | Promise<unknown>;
+  createCar: VerticalSliceDataSource['createCar'];
+  listCars: VerticalSliceDataSource['listCars'];
+  mode: VerticalSliceDataSource['mode'];
 }
 
 function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
@@ -25,8 +29,17 @@ function toCreateInput(car: CarListItem | null): CreateCarInput | undefined {
   };
 }
 
-export function CarCreator({ onClose, onSaved }: CarCreatorProps) {
-  const create = useCreateCar({ onSuccess: onSaved });
+export function CarCreator({
+  onClose,
+  onSaved,
+  createCar,
+  listCars,
+  mode,
+}: CarCreatorProps) {
+  const create = useCreateCar({
+    onSuccess: onSaved,
+    createCar: createCar,
+  });
   const [selectedCar, setSelectedCar] = useState<CarListItem | null>(null);
   const initialValues = useMemo(() => {
     return toCreateInput(selectedCar);
@@ -45,6 +58,8 @@ export function CarCreator({ onClose, onSaved }: CarCreatorProps) {
       isSubmitting={create.isPending}
     >
       <CarSourcePicker
+        listCars={listCars}
+        mode={mode}
         selectedCar={selectedCar}
         onSelect={setSelectedCar}
         disabled={create.isPending}

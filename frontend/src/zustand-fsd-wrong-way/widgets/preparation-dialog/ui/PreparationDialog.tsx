@@ -3,6 +3,7 @@ import {
   usePreparationTasks,
   type PreparationTask,
 } from '../../../entities/preparation-task';
+import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 import { useAddPreparationTask } from '../../../features/add-preparation-task';
 import { useSetPreparationTaskStatus } from '../../../features/set-preparation-task-status';
 
@@ -10,16 +11,28 @@ interface PreparationDialogProps {
   carId: string;
   carName: string;
   onClose: () => void;
+  listTasks: TaskDataSource['listTasks'];
+  addTask: TaskDataSource['addTask'];
+  setTaskStatus: TaskDataSource['setTaskStatus'];
+  mode: TaskDataSource['mode'];
 }
 
 export function PreparationDialog({
   carId,
   carName,
   onClose,
+  listTasks,
+  addTask,
+  setTaskStatus,
+  mode,
 }: PreparationDialogProps) {
   const titleId = useId();
   const inputId = useId();
-  const list = usePreparationTasks(carId);
+  const list = usePreparationTasks({
+    carId: carId,
+    listTasks: listTasks,
+    mode: mode,
+  });
   const [title, setTitle] = useState('');
   const [validationError, setValidationError] = useState<string | null>(null);
 
@@ -27,8 +40,11 @@ export function PreparationDialog({
     onSuccess: () => {
       setTitle('');
     },
+    addTask: addTask,
   });
-  const status = useSetPreparationTaskStatus();
+  const status = useSetPreparationTaskStatus({
+    setTaskStatus: setTaskStatus,
+  });
   const isMutating = add.isPending || status.isPending;
 
   const handleAdd = (event: FormEvent<HTMLFormElement>) => {

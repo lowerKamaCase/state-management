@@ -1,9 +1,13 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useMvvmSource();
-  const mutation = useReatomAction(source.deleteCar, { onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: MvvmDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useReatomAction(deleteCar, { onSuccess });
 
   return {
     deleteCar: mutation.mutate,

@@ -1,8 +1,14 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useVerticalSliceDataSource } from '../../../common/data-source';
+import type { VerticalSliceDataSource } from '../../../common/data-source';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const { deleteCar } = useVerticalSliceDataSource();
+export function useDeleteCar(
+  args: { onSuccess: () => void } & {
+    deleteCar: VerticalSliceDataSource['deleteCar'];
+  },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
   const mutation = useReatomAction(deleteCar, { onSuccess });
 
   return {

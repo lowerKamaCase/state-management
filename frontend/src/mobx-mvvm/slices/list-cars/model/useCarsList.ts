@@ -1,13 +1,20 @@
 ﻿import { useMobxResource } from '../../../../shared/lib/mobx/useMobxResource';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import type { CarsQueryParams } from './types/cars-query-params';
 
-export function useCarsList(params: CarsQueryParams) {
-  const source = useMvvmSource();
+export function useCarsList(args: {
+  params: CarsQueryParams;
+  listCars: MvvmDataSource['listCars'];
+  mode: MvvmDataSource['mode'];
+}) {
+  const listCars = args.listCars;
+  const mode = args.mode;
+  const params = args.params;
+
   const query = useMobxResource({
-    key: ['mobx-mvvm', source.mode, 'cars', params],
+    key: ['mobx-mvvm', mode, 'cars', params],
     load: () => {
-      return source.listCars(params);
+      return listCars(params);
     },
   });
   return {

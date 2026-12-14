@@ -1,9 +1,13 @@
 import { useJotaiAction } from '../../../../shared/lib/jotai/useJotaiAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
-export function useDeleteCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useCarDataSource();
-  const mutation = useJotaiAction(source.deleteCar, { onSuccess });
+export function useDeleteCar(
+  args: { onSuccess: () => void } & { deleteCar: CarDataSource['deleteCar'] },
+) {
+  const deleteCar = args.deleteCar;
+  const { onSuccess } = args;
+
+  const mutation = useJotaiAction(deleteCar, { onSuccess });
 
   return {
     deleteCar: mutation.mutate,

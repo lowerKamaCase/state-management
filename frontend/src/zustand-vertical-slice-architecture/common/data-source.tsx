@@ -1,4 +1,3 @@
-import { createContext, useContext, type ReactNode } from 'react';
 import type { DataSourceMode } from '../../data-source-mode/DataSourceMode';
 import type { CarsQueryParams } from '../slices/list-cars/model/types/cars-query-params';
 import type { PaginatedCars } from '../slices/list-cars/model/types/paginated-cars';
@@ -21,28 +20,4 @@ export interface VerticalSliceDataSource {
     taskId: string,
     status: PreparationTaskStatus,
   ) => Promise<PreparationTask>;
-}
-
-const DataSourceContext = createContext<VerticalSliceDataSource | null>(null);
-
-export function VerticalSliceDataSourceProvider({
-  value,
-  children,
-}: {
-  value: VerticalSliceDataSource;
-  children: ReactNode;
-}) {
-  return (
-    <DataSourceContext.Provider value={value}>
-      {children}
-    </DataSourceContext.Provider>
-  );
-}
-
-export function useVerticalSliceDataSource(): VerticalSliceDataSource {
-  const value = useContext(DataSourceContext);
-  if (!value) {
-    throw new Error('VerticalSliceDataSourceProvider is missing');
-  }
-  return value;
 }

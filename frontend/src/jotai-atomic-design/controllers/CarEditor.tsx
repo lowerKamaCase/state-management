@@ -1,4 +1,5 @@
-﻿import { useMemo, useState, type FormEvent } from 'react';
+import { useMemo, useState, type FormEvent } from 'react';
+import type { CarsDataSourceSelection } from '../dataSource';
 import type { Car } from '../model/car/types/car';
 import type { CarFormErrors } from '../model/car/types/car-form-errors';
 import { useUpdateCar } from '../model/car/useUpdateCar';
@@ -9,10 +10,19 @@ interface CarEditorProps {
   car: Car;
   onClose: () => void;
   onSaved: () => void;
+  updateCar: CarsDataSourceSelection['source']['updateCar'];
 }
 
-export function CarEditor({ car, onClose, onSaved }: CarEditorProps) {
-  const update = useUpdateCar({ onSuccess: onSaved });
+export function CarEditor({
+  car,
+  onClose,
+  onSaved,
+  updateCar,
+}: CarEditorProps) {
+  const update = useUpdateCar({
+    onSuccess: onSaved,
+    updateCar: updateCar,
+  });
   const [errors, setErrors] = useState<CarFormErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const submit = async (event: FormEvent<HTMLFormElement>) => {

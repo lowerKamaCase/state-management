@@ -1,14 +1,16 @@
 import { useReatomAction } from '../../../shared/lib/reatom/useReatomAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 import { catalogModel, taskModel } from '../../wrong-way-models';
 import type { PreparationTaskStatus } from './types/preparation-task-status';
 
-export function useSetPreparationTaskStatus({
-  onSuccess,
-}: {
-  onSuccess?: () => void;
-} = {}) {
-  const { source } = useCarsDataSource();
+export function useSetPreparationTaskStatus(
+  args: {
+    onSuccess?: () => void;
+  } & { setTaskStatus: CarsDataSource['setTaskStatus'] },
+) {
+  const setTaskStatus = args.setTaskStatus;
+  const { onSuccess } = args;
+
   const mutation = useReatomAction(
     ({
       carId,
@@ -19,7 +21,7 @@ export function useSetPreparationTaskStatus({
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     {
       onSuccess: () => {

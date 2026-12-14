@@ -5,6 +5,7 @@ import { CarEditor } from '../controllers/CarEditor';
 import { CarsCatalog } from '../controllers/CarsCatalog';
 import { DeleteCarDialog } from '../controllers/DeleteCarDialog';
 import { PreparationDialog } from '../controllers/PreparationDialog';
+import { useCarsDataSource } from '../dataSource';
 import type { CarListItem } from '../model/car/types/car-list-item';
 import { useCarsList } from '../model/car/useCarsList';
 import { useCarsListParams } from '../model/car/useCarsListParams';
@@ -12,13 +13,18 @@ import '../quarks/tokens.css';
 import '../styles.css';
 
 export function CarsPage() {
+  const carsDataSource = useCarsDataSource();
   const listParams = useCarsListParams();
   const [isCreating, setIsCreating] = useState(false);
   const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
-  const list = useCarsList(listParams.queryParams);
+  const list = useCarsList({
+    params: listParams.queryParams,
+    listCars: carsDataSource.source.listCars,
+    mode: carsDataSource.mode,
+  });
 
   const handleCarDeleted = () => {
     setCarToDelete(null);
@@ -69,6 +75,8 @@ export function CarsPage() {
 
       {carToDelete && (
         <DeleteCarDialog
+          mode={carsDataSource.mode}
+          deleteCar={carsDataSource.source.deleteCar}
           carId={carToDelete.id}
           carName={`${carToDelete.brand} ${carToDelete.model}`}
           onClose={() => {
@@ -80,6 +88,9 @@ export function CarsPage() {
 
       {isCreating && (
         <CarCreator
+          createCar={carsDataSource.source.createCar}
+          listCars={carsDataSource.source.listCars}
+          mode={carsDataSource.mode}
           onClose={() => {
             setIsCreating(false);
           }}
@@ -87,6 +98,8 @@ export function CarsPage() {
       )}
       {editingCar && (
         <CarEditor
+          mode={carsDataSource.mode}
+          updateCar={carsDataSource.source.updateCar}
           car={editingCar}
           onClose={() => {
             setEditingCar(null);
@@ -95,6 +108,10 @@ export function CarsPage() {
       )}
       {tasksCar && (
         <PreparationDialog
+          listTasks={carsDataSource.source.listTasks}
+          addTask={carsDataSource.source.addTask}
+          setTaskStatus={carsDataSource.source.setTaskStatus}
+          mode={carsDataSource.mode}
           key={tasksCar.id}
           carId={tasksCar.id}
           carName={`${tasksCar.brand} ${tasksCar.model}`}

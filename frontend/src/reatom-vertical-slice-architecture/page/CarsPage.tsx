@@ -9,10 +9,7 @@ import {
   setTaskStatus as setIndexedDbTaskStatus,
   updateCar as updateIndexedDbCar,
 } from '../../data-sources/indexed-db';
-import {
-  VerticalSliceDataSourceProvider,
-  type VerticalSliceDataSource,
-} from '../common/data-source';
+import type { VerticalSliceDataSource } from '../common/data-source';
 import { addPreparationTask } from '../slices/add-preparation-task/api/addPreparationTask';
 import { createCar } from '../slices/create-car/api/createCar';
 import { DeleteCarDialog } from '../slices/delete-car';
@@ -53,21 +50,25 @@ export function CarsPage() {
           addTask: addPreparationTask,
           setTaskStatus: setPreparationTaskStatus,
         };
-  return (
-    <VerticalSliceDataSourceProvider value={source}>
-      <CarsPageContent />
-    </VerticalSliceDataSourceProvider>
-  );
+  return <CarsPageContent dataSource={source} />;
 }
 
-function CarsPageContent() {
+function CarsPageContent({
+  dataSource,
+}: {
+  dataSource: VerticalSliceDataSource;
+}) {
   const listParams = useCarsListParams();
   const [isCreating, setIsCreating] = useState(false);
   const [editingCar, setEditingCar] = useState<CarListItem | null>(null);
   const [tasksCar, setTasksCar] = useState<CarListItem | null>(null);
   const [carToDelete, setCarToDelete] = useState<CarListItem | null>(null);
 
-  const list = useCarsList(listParams.queryParams);
+  const list = useCarsList({
+    params: listParams.queryParams,
+    listCars: dataSource.listCars,
+    mode: dataSource.mode,
+  });
 
   const handleCarDeleted = () => {
     setCarToDelete(null);
@@ -123,6 +124,7 @@ function CarsPageContent() {
 
       {carToDelete && (
         <DeleteCarDialog
+          deleteCar={dataSource.deleteCar}
           carId={carToDelete.id}
           carName={`${carToDelete.brand} ${carToDelete.model}`}
           onClose={() => {
@@ -134,6 +136,7 @@ function CarsPageContent() {
 
       {editingCar && (
         <CarEditor
+          updateCar={dataSource.updateCar}
           car={editingCar}
           onClose={() => {
             setEditingCar(null);
@@ -143,6 +146,9 @@ function CarsPageContent() {
       )}
       {isCreating && (
         <CarCreator
+          createCar={dataSource.createCar}
+          listCars={dataSource.listCars}
+          mode={dataSource.mode}
           onClose={() => {
             setIsCreating(false);
           }}
@@ -151,6 +157,10 @@ function CarsPageContent() {
       )}
       {tasksCar && (
         <PreparationDialog
+          listTasks={dataSource.listTasks}
+          addTask={dataSource.addTask}
+          setTaskStatus={dataSource.setTaskStatus}
+          mode={dataSource.mode}
           key={tasksCar.id}
           carId={tasksCar.id}
           carName={`${tasksCar.brand} ${tasksCar.model}`}

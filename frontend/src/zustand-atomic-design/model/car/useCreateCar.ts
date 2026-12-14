@@ -1,9 +1,13 @@
 import { useZustandAction } from '../../../shared/lib/zustand/useZustandAction';
-import { useCarsDataSource } from '../../dataSource';
+import type { CarsDataSource } from '../../dataSource';
 
-export function useCreateCar({ onSuccess }: { onSuccess?: () => void } = {}) {
-  const { source } = useCarsDataSource();
-  const mutation = useZustandAction(source.createCar, { onSuccess });
+export function useCreateCar(
+  args: { onSuccess?: () => void } & { createCar: CarsDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useZustandAction(createCar, { onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };
 }

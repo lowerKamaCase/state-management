@@ -1,10 +1,11 @@
 import { useEffectorAction } from '../../../../shared/lib/effector/useEffectorAction';
-import { useMvvmSource } from '../../../source-context';
+import type { MvvmDataSource } from '../../../data-source';
 import { catalogModel } from '../../../wrong-way-models';
 
-export function useCreateCar() {
-  const source = useMvvmSource();
-  const mutation = useEffectorAction(source.createCar, {
+export function useCreateCar(args: { createCar: MvvmDataSource['createCar'] }) {
+  const createCar = args.createCar;
+
+  const mutation = useEffectorAction(createCar, {
     onSuccess: () => {
       catalogModel.refreshRequested();
     },

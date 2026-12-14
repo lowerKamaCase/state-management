@@ -1,9 +1,13 @@
 import { useReatomAction } from '../../../../shared/lib/reatom/useReatomAction';
-import { useCarDataSource } from '../../../entities/car/model/dataSource';
+import type { CarDataSource } from '../../../entities/car/model/dataSource';
 
-export function useCreateCar({ onSuccess }: { onSuccess: () => void }) {
-  const source = useCarDataSource();
-  const mutation = useReatomAction(source.createCar, { onSuccess });
+export function useCreateCar(
+  args: { onSuccess: () => void } & { createCar: CarDataSource['createCar'] },
+) {
+  const createCar = args.createCar;
+  const { onSuccess } = args;
+
+  const mutation = useReatomAction(createCar, { onSuccess });
 
   return { createCar: mutation.mutateAsync, isPending: mutation.isPending };
 }

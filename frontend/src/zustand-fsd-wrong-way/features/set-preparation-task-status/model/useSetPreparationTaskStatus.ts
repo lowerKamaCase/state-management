@@ -1,10 +1,13 @@
 import { useZustandAction } from '../../../../shared/lib/zustand/useZustandAction';
 import type { PreparationTaskStatus } from '../../../entities/preparation-task';
-import { useTaskDataSource } from '../../../entities/preparation-task/model/dataSource';
+import type { TaskDataSource } from '../../../entities/preparation-task/model/dataSource';
 import { catalogModel, taskModel } from '../../../wrong-way-models';
 
-export function useSetPreparationTaskStatus() {
-  const source = useTaskDataSource();
+export function useSetPreparationTaskStatus(args: {
+  setTaskStatus: TaskDataSource['setTaskStatus'];
+}) {
+  const setTaskStatus = args.setTaskStatus;
+
   const mutation = useZustandAction(
     ({
       carId,
@@ -15,7 +18,7 @@ export function useSetPreparationTaskStatus() {
       taskId: string;
       status: PreparationTaskStatus;
     }) => {
-      return source.setTaskStatus(carId, taskId, status);
+      return setTaskStatus(carId, taskId, status);
     },
     {
       onSuccess: () => {
