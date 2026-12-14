@@ -39,6 +39,26 @@ function OrdersTableWidget() {
 }
 ```
 
+### TanStack Query: a mutation must not own another feature's cache key
+
+A shared `QueryClient` is useful, but a mutation hook can still couple itself to a particular list by calling `invalidateQueries({ queryKey: ['cars', params] })` internally. This is a cross-feature dependency when the list owns that key: changing the list key or using the mutation beside a different list now requires changing the mutation hook.
+
+Let the component or composition hook that owns both features choose the reaction. Pass `onSuccess` or `onError` into the mutation hook, and call it when the mutation settles. The caller can pass `list.refetch` or a callback that calls `queryClient.invalidateQueries` for the appropriate key. The mutation knows only the callback contract, not which query it refreshes. This is dependency inversion.
+
+```tsx
+function CarsPage({ params }: { params: CarsListParams }) {
+  const list = useCarsList(params);
+  const create = useCreateCar({
+    onSuccess: () => {
+      void list.refetch();
+    },
+  });
+  // Render the list and the create form using these two feature hooks.
+}
+```
+
+Invalidating a key inside a hook is fine when that hook owns the query and mutation as one cohesive feature or maintains its own cache invariant. Check who owns the key before moving invalidation.
+
 **A model file exports only hooks — never the raw store, unit, atom, signal, or class instance.** Create the state inside the file (module scope for a static model, or inside the hook via `useMemo`/`useState` for a dynamic one), expose it only through a hook, and never export the thing itself.
 
 ```ts
@@ -55,6 +75,8 @@ When reviewing existing code, the tell is a store/model file with an `import` po
 ## Rule 3 — Dynamic lifecycle: scope models to the component that needs them
 
 Default to creating a model when the component that owns it mounts, and destroying it when that component unmounts — not to declaring it once at module scope as a permanent global. Reach for a genuinely global/static store only when the data must outlive any single component (auth session, feature flags, something intentionally app-wide) — that should be a deliberate choice, not the default just because most library examples online are written that way.
+
+A global singleton is not inherently high coupling. App-wide theme or data-source mode can be intentionally shared. The problem is using a global model to let one independent feature reach into another feature's state or commands. Distinguish application settings from cross-feature wiring.
 
 The anti-pattern to watch for is a global key-value store where entries pile up under a key (`cache[id] = ...`) and nothing ever removes them — it's a cache with no eviction policy, which is a memory leak with extra steps. (TanStack Query's own cache is the counter-example done right: entries are keyed the same way, but `gcTime` actually evicts unused ones after their last consumer unsubscribes.)
 
@@ -102,6 +124,7 @@ Constructing the wrapper's siblings with plain `new` (not passed in as construct
 
 ## Self-check when writing or reviewing code
 
+- Does a mutation hook invalidate a query key owned by another feature? → Accept `onSuccess`/`onError` and let the component that owns both features choose `refetch` or invalidation.
 - Does a store/model file `import` another store/model file's internals (its store, unit, atom, class instance)? → That wiring belongs in a component instead, via props.
 - Does a model file export anything other than a hook? → Wrap it; export only the hook.
 - Is a new store declared once at module scope (global by default), with nothing tying its lifetime to a component? → Confirm that's intentional (truly app-wide data); otherwise scope it to the component that needs it.
