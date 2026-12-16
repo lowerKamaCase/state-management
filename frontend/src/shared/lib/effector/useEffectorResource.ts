@@ -1,6 +1,6 @@
 import { createEffect, createEvent, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ResourceState<T> {
   data: T | undefined;
@@ -53,11 +53,11 @@ export function useEffectorResource<T>({
   const loadRef = useRef(load);
   const versionRef = useRef(0);
   const keySignature = JSON.stringify(key);
-  const model = useMemo(() => {
+  const [model] = useState(() => {
     return createResourceModel<T>(() => {
       return loadRef.current();
     });
-  }, []);
+  });
   const [state, requestStarted, requestSucceeded, requestFailed, loadFx] =
     useUnit([
       model.$state,

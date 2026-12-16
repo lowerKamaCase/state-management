@@ -1,6 +1,6 @@
 import { createEffect, createEvent, createStore, sample } from 'effector';
 import { useUnit } from 'effector-react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { getCars } from '../../../../shared/entities/car/api/carsApi';
 import type { CarsListContract } from '../../../../shared/entities/car/model/contract';
 import type {
@@ -12,7 +12,7 @@ import type {
 /**
  * Unlike the static variant (module-level singleton units, created once
  * when the module first loads and shared by every mount of this hook),
- * this factory is called fresh per component instance via useMemo — each
+ * this factory is called fresh per component instance via lazy useState — each
  * mount gets its own isolated graph of units, so two CarsList consumers on
  * the same page never share state. effector doesn't care where a unit was
  * created; useUnit subscribes to whatever store/event reference it's given.
@@ -25,7 +25,7 @@ import type {
 // registry referencing units directly, the wrapper could die while the
 // units themselves lived on forever — this would miss that case, whereas
 // tracking every unit closes that gap. A plain-object control with the
-// same useMemo lifetime is also tracked, to prove the harness itself
+// same useState lifetime is also tracked, to prove the harness itself
 // (fiber teardown + GC + FinalizationRegistry) reliably reclaims things.
 declare global {
   interface Window {
@@ -131,22 +131,20 @@ function createCarsListModel() {
 }
 
 export function useCarsList(params: CarsQueryParams) {
-  const model = useMemo(() => {
-    return createCarsListModel();
-  }, []);
+  const [model] = useState(createCarsListModel);
 
-  // Same useMemo lifetime as `model` above (created on mount, held until
+  // Same useState lifetime as `model` above (created on mount, held until
   // unmount), but a plain object with zero effector wiring — proves the
   // harness itself (fiber teardown + GC + FinalizationRegistry, in this
   // exact browser/headless setup) actually reclaims objects that live as
   // long as `model` does, when nothing external retains them.
-  useMemo(() => {
+  useState(() => {
     const control = { tag: 'control' };
     const probe = getLeakProbe();
     probe.controlCreated++;
     controlRegistry.register(control, probe.controlCreated);
     return control;
-  }, []);
+  });
 
   const [cars, meta, isLoading, error] = useUnit([
     model.$cars,

@@ -9,7 +9,7 @@ import type { FilterCarsContract } from '../../../../shared/features/filter-cars
  * Unlike the static variant (a module-level `atom(...)`, shared by every
  * mount), passing a plain value (instead of an existing atom) to useAtom
  * creates a fresh local atom scoped to this component instance — reatom's
- * own built-in equivalent of the useMemo/useState factory pattern used by
+ * own built-in equivalent of the lazy useState factory pattern used by
  * the other libraries' dynamic variants.
  */
 export function useFilterCars() {

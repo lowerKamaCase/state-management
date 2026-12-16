@@ -38,7 +38,7 @@ const filterCarsMachine = createMachine({
 /**
  * Unlike the static variant (one actor started at module scope, shared by
  * every mount), useMachine spawns a fresh actor per component instance by
- * default — this is XState's own built-in equivalent of the useMemo/
+ * default — this is XState's own built-in equivalent of the lazy
  * useState factory pattern the other libraries' dynamic variants need to
  * write by hand.
  */

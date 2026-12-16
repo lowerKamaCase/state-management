@@ -1,6 +1,6 @@
 import { reatomAsync, withErrorAtom } from '@reatom/async';
 import { useAtom, useCtx } from '@reatom/npm-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { updateCar } from '../../../../shared/entities/car/api/carsApi';
 import type { UpdateCarInput } from '../../../../shared/entities/car/model/types';
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
@@ -17,9 +17,7 @@ function createUpdateCarModel() {
 
 export function useUpdateCar() {
   const ctx = useCtx();
-  const updateCarFx = useMemo(() => {
-    return createUpdateCarModel();
-  }, []);
+  const [updateCarFx] = useState(createUpdateCarModel);
   const [pending] = useAtom(updateCarFx.pendingAtom);
   const [error] = useAtom(updateCarFx.errorAtom);
   return {

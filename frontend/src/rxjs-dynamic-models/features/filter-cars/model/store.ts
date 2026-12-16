@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { BehaviorSubject } from 'rxjs';
 import {
   DEFAULT_FILTERS,
@@ -8,9 +8,9 @@ import type { FilterCarsContract } from '../../../../shared/features/filter-cars
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 export function useFilterCars() {
-  const filters$ = useMemo(() => {
+  const [filters$] = useState(() => {
     return new BehaviorSubject<CarsFilters>(DEFAULT_FILTERS);
-  }, []);
+  });
   const filters = useBehaviorSubject(filters$);
   return {
     filters,

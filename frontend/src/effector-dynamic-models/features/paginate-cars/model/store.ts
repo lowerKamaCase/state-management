@@ -1,6 +1,6 @@
 import { createEvent, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { DEFAULT_PAGE } from '../../../../shared/entities/car/model/types';
 import type { PaginateCarsContract } from '../../../../shared/features/paginate-cars/model/contract';
 
@@ -20,9 +20,7 @@ function createPaginateCarsModel() {
 }
 
 export function usePaginateCars() {
-  const model = useMemo(() => {
-    return createPaginateCarsModel();
-  }, []);
+  const [model] = useState(createPaginateCarsModel);
   const [page, setPage, setPageSize] = useUnit([
     model.$page,
     model.pageChanged,

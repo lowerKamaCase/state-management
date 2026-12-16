@@ -1,6 +1,6 @@
 import { createEffect, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Request failed';
@@ -12,7 +12,7 @@ export function useEffectorAction<Input, Result>(
 ) {
   const actionRef = useRef(action);
   const onSuccessRef = useRef(onSuccess);
-  const model = useMemo(() => {
+  const [model] = useState(() => {
     const runFx = createEffect(async (input: Input) => {
       const result = await actionRef.current(input);
       await onSuccessRef.current?.();
@@ -26,7 +26,7 @@ export function useEffectorAction<Input, Result>(
         return errorMessage(error);
       });
     return { runFx, $error };
-  }, []);
+  });
   const [run, isPending, error] = useUnit([
     model.runFx,
     model.runFx.pending,

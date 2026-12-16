@@ -1,6 +1,6 @@
 import { createEvent, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import {
   DEFAULT_SORT,
   type CarSortField,
@@ -19,9 +19,7 @@ function createSortCarsModel() {
 }
 
 export function useSortCars() {
-  const model = useMemo(() => {
-    return createSortCarsModel();
-  }, []);
+  const [model] = useState(createSortCarsModel);
   const [sort, setSortRaw] = useUnit([model.$sort, model.sortChanged]);
   return {
     sortBy: sort.sortBy,

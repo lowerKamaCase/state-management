@@ -1,6 +1,6 @@
 import { createEvent, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import {
   DEFAULT_FILTERS,
   type CarsFilters,
@@ -21,9 +21,7 @@ function createFilterCarsModel() {
 }
 
 export function useFilterCars() {
-  const model = useMemo(() => {
-    return createFilterCarsModel();
-  }, []);
+  const [model] = useState(createFilterCarsModel);
   const [filters, setFilters, resetFilters] = useUnit([
     model.$filters,
     model.filtersChanged,

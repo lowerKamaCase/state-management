@@ -135,7 +135,7 @@ export default function App() {
   // reatom needs some ctx to read/write atoms — one ctx here, shared by both
   // the static and dynamic reatom tabs, is enough: it's just the runtime,
   // isolation between the two tabs comes from creating separate atoms
-  // (static: module scope, dynamic: a factory called via useMemo), not from
+  // (static: module scope, dynamic: a factory called via lazy useState), not from
   // separate contexts.
   const reatomCtx = useCreateCtx();
 

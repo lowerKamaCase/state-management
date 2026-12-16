@@ -1,6 +1,6 @@
 import { createEffect, createStore } from 'effector';
 import { useUnit } from 'effector-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { updateCar } from '../../../../shared/entities/car/api/carsApi';
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
 
@@ -19,9 +19,7 @@ function createUpdateCarModel() {
 }
 
 export function useUpdateCar() {
-  const model = useMemo(() => {
-    return createUpdateCarModel();
-  }, []);
+  const [model] = useState(createUpdateCarModel);
   const [run, isPending, error] = useUnit([
     model.updateCarFx,
     model.updateCarFx.pending,

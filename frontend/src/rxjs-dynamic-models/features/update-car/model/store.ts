@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { BehaviorSubject } from 'rxjs';
 import { updateCar } from '../../../../shared/entities/car/api/carsApi';
 import type { UpdateCarInput } from '../../../../shared/entities/car/model/types';
@@ -32,9 +32,7 @@ function createUpdateCarModel() {
 }
 
 export function useUpdateCar() {
-  const model = useMemo(() => {
-    return createUpdateCarModel();
-  }, []);
+  const [model] = useState(createUpdateCarModel);
   const state = useBehaviorSubject(model.state$);
   return { updateCar: model.runUpdateCar, ...state };
 }

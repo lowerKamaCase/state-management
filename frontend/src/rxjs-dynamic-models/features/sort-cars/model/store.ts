@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { BehaviorSubject } from 'rxjs';
 import {
   DEFAULT_SORT,
@@ -9,9 +9,9 @@ import type { SortCarsContract } from '../../../../shared/features/sort-cars/mod
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 export function useSortCars() {
-  const sort$ = useMemo(() => {
+  const [sort$] = useState(() => {
     return new BehaviorSubject(DEFAULT_SORT);
-  }, []);
+  });
   const sort = useBehaviorSubject(sort$);
   return {
     sortBy: sort.sortBy,

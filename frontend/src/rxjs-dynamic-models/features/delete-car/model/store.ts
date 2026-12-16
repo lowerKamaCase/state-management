@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { BehaviorSubject } from 'rxjs';
 import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
@@ -31,9 +31,7 @@ function createDeleteCarModel() {
 }
 
 export function useDeleteCar() {
-  const model = useMemo(() => {
-    return createDeleteCarModel();
-  }, []);
+  const [model] = useState(createDeleteCarModel);
   const state = useBehaviorSubject(model.state$);
   return { deleteCar: model.runDeleteCar, ...state };
 }

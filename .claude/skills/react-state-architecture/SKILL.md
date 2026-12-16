@@ -59,7 +59,7 @@ function CarsPage({ params }: { params: CarsListParams }) {
 
 Invalidating a key inside a hook is fine when that hook owns the query and mutation as one cohesive feature or maintains its own cache invariant. Check who owns the key before moving invalidation.
 
-**A model file exports only hooks — never the raw store, unit, atom, signal, or class instance.** Create the state inside the file (module scope for a static model, or inside the hook via `useMemo`/`useState` for a dynamic one), expose it only through a hook, and never export the thing itself.
+**A model file exports only hooks — never the raw store, unit, atom, signal, or class instance.** Create the state inside the file (module scope for an intentionally static model, or inside the hook via lazy `useState` initialization for a dynamic one), expose it only through a hook, and never export the thing itself.
 
 ```ts
 // store.ts — the pattern for every state manager in this list
@@ -80,15 +80,46 @@ A global singleton is not inherently high coupling. App-wide theme or data-sourc
 
 The anti-pattern to watch for is a global key-value store where entries pile up under a key (`cache[id] = ...`) and nothing ever removes them — it's a cache with no eviction policy, which is a memory leak with extra steps. (TanStack Query's own cache is the counter-example done right: entries are keyed the same way, but `gcTime` actually evicts unused ones after their last consumer unsubscribes.)
 
-Mechanically, "dynamic" means: a factory function (or class) creates the model, the component calls it once via `useMemo`/`useState` on mount, and the reference is dropped on unmount so garbage collection can reclaim it. Per-library specifics:
+Mechanically, "dynamic" means: a factory function (or class) creates the model through a lazy `useState` initializer, React retains the chosen instance across renders of its owning component, and external subscriptions/resources are released on unmount. Garbage collection can reclaim the model once nothing retains it. Per-library specifics:
 
-- **Effector**: factory creates events/stores/effects/`sample` wiring; call it inside `useMemo`. (Effector's own docs recommend static, module-scope creation for leak-safety — in practice, a fully self-contained factory with no `sample` link to a long-lived static unit collects fine without `clearNode`; don't assume a link into static units behaves the same.)
+- **Effector**: factory creates events/stores/effects/`sample` wiring; call it inside a lazy `useState` initializer. (Effector's own docs recommend static, module-scope creation for leak-safety — in practice, a fully self-contained factory with no `sample` link to a long-lived static unit collects fine without `clearNode`; don't assume a link into static units behaves the same.)
 - **Zustand**: a vanilla `createStore()` per instance (their documented pattern for scoping to a component), or `useState(() => create(...))`.
 - **MobX**: `new SomeStore()` inside `useState`/`useLocalObservable`; wrap the consuming component in `observer()` or it won't re-render.
 - **Jotai**: a per-instance `createStore()` + `<Provider store={...}>`, with atoms created inside `useState` rather than at module scope, so instances don't share atoms.
-- **XState / Reatom / RxJS-based stores**: same shape — factory in `useMemo`, torn down on unmount.
+- **XState / Reatom / RxJS-based stores**: same shape — factory in a lazy `useState` initializer, external resources torn down on unmount. Library hooks that already own this lifecycle, such as `useActorRef`, remain appropriate.
 - **Redux / RTK**: not built for this. `combineSlices` + `inject` can add a slice after store creation, but there's no supported slice removal — don't reach for Redux when a model's lifetime should match a component's.
 - **TanStack React Query**: usually needs none of this — `useQuery`/`useMutation` already scope server state to the call site via `queryKey`; reach for a client-side store only once you need client state react-query doesn't model.
+
+### Retain dynamic model identity with `useState`
+
+**Use `const [model] = useState(() => createModel())` when manually creating a component-owned model. Do not use `useMemo` to retain a mutable store, atom, subject, action, actor, or class instance.** `useMemo` caches a calculation result; React does not promise that its cache determines the model's lifetime. See React's precise explanation: [useMemo — Caveats](https://react.dev/reference/react/useMemo#caveats).
+
+This does not mean that `useMemo(..., [])` randomly resets an already mounted model on ordinary production renders. React documents cache disposal during development edits and suspension before the initial mount. Initial suspension also discards component state: `useState` is not a way to preserve an uncommitted render. See [Suspense — Caveats](https://react.dev/reference/react/Suspense#caveats). The reason to choose `useState` is that retaining the selected instance is part of component state semantics, rather than a performance-cache assumption.
+
+```tsx
+import { useState } from 'react';
+import { createStore, useStore } from 'zustand';
+
+function createCounterModel() {
+  return createStore<{ count: number; increment: () => void }>()((set) => ({
+    count: 0,
+    increment: () => {
+      set((state) => ({ count: state.count + 1 }));
+    },
+  }));
+}
+
+export function useCounterModel() {
+  const [model] = useState(() => createCounterModel());
+  const count = useStore(model, (state) => state.count);
+  const increment = useStore(model, (state) => state.increment);
+  return { count, increment };
+}
+```
+
+The initializer must be safe to repeat and discard: Strict Mode can call it twice in development. Start network requests, timers, external subscriptions, and actors in an effect or the library's lifecycle hook, with matching cleanup; do not start them in the initializer. See [useState — My initializer or updater function runs twice](https://react.dev/reference/react/useState#my-initializer-or-updater-function-runs-twice).
+
+When reviewing a `useMemo` with dependencies, first determine whether it creates mutable state or only derives a value. Keep memoization for derived values, form initial values, and stateless adapters that must follow changing inputs. A `useState` initializer only uses initial inputs: handle subsequent inputs through model methods/effects, or explicitly remount an owner with a `key` when replacing the whole model is intended. Preserve library hooks that already manage instance lifetime instead of wrapping every hook in `useState`.
 
 ## Advanced: composing several models that belong to the SAME feature
 
@@ -124,6 +155,7 @@ Constructing the wrapper's siblings with plain `new` (not passed in as construct
 
 ## Self-check when writing or reviewing code
 
+- Does `useMemo` create and retain a mutable dynamic model? → Use lazy `useState`; check changing inputs, initialization side effects, and cleanup. Keep `useMemo` for actual derived values.
 - Does a mutation hook invalidate a query key owned by another feature? → Accept `onSuccess`/`onError` and let the component that owns both features choose `refetch` or invalidation.
 - Does a store/model file `import` another store/model file's internals (its store, unit, atom, class instance)? → That wiring belongs in a component instead, via props.
 - Does a model file export anything other than a hook? → Wrap it; export only the hook.

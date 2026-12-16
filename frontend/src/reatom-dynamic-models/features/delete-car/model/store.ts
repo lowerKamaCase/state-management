@@ -1,6 +1,6 @@
 import { reatomAsync, withErrorAtom } from '@reatom/async';
 import { useAtom, useCtx } from '@reatom/npm-react';
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
 
@@ -16,9 +16,7 @@ function createDeleteCarModel() {
 
 export function useDeleteCar() {
   const ctx = useCtx();
-  const deleteCarFx = useMemo(() => {
-    return createDeleteCarModel();
-  }, []);
+  const [deleteCarFx] = useState(createDeleteCarModel);
   const [pending] = useAtom(deleteCarFx.pendingAtom);
   const [error] = useAtom(deleteCarFx.errorAtom);
   return {

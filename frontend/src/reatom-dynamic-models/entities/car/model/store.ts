@@ -1,6 +1,6 @@
 import { reatomAsync, withDataAtom, withErrorAtom } from '@reatom/async';
 import { useAtom, useCtx } from '@reatom/npm-react';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import { getCars } from '../../../../shared/entities/car/api/carsApi';
 import type { CarsListContract } from '../../../../shared/entities/car/model/contract';
 import type { CarsQueryParams } from '../../../../shared/entities/car/model/types';
@@ -8,7 +8,7 @@ import type { CarsQueryParams } from '../../../../shared/entities/car/model/type
 /**
  * Unlike the static variant (a module-level singleton action, shared by
  * every mount), this factory is called fresh per component instance via
- * useMemo — each mount gets its own action, so two CarsList consumers on
+ * lazy useState — each mount gets its own action, so two CarsList consumers on
  * the same page never share state.
  */
 function createCarsListModel() {
@@ -28,9 +28,7 @@ function createCarsListModel() {
 
 export function useCarsList(params: CarsQueryParams) {
   const ctx = useCtx();
-  const model = useMemo(() => {
-    return createCarsListModel();
-  }, []);
+  const [model] = useState(createCarsListModel);
   const [data] = useAtom(model.fetchCarsFx.dataAtom);
   const [pending] = useAtom(model.fetchCarsFx.pendingAtom);
   const [error] = useAtom(model.fetchCarsFx.errorAtom);
