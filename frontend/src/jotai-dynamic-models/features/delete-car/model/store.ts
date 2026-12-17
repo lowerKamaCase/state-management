@@ -21,7 +21,16 @@ function createDeleteCarModel() {
     }
   });
 
-  return { store, isPendingAtom, errorAtom, deleteCarAtom };
+  return {
+    store,
+    isPendingAtom: atom((get) => {
+      return get(isPendingAtom);
+    }),
+    errorAtom: atom((get) => {
+      return get(errorAtom);
+    }),
+    deleteCarAtom,
+  };
 }
 
 export function useDeleteCar() {

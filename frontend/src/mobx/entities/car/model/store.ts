@@ -15,29 +15,45 @@ import type {
  * hook returns.
  */
 class CarsListStore {
-  cars: Car[] = [];
-  meta: PaginatedMeta | null = null;
-  isLoading = false;
-  error: string | null = null;
+  private _cars: readonly Car[] = [];
+  private _meta: PaginatedMeta | null = null;
+  private _isLoading = false;
+  private _error: string | null = null;
+
+  get cars() {
+    return this._cars;
+  }
+
+  get meta() {
+    return this._meta;
+  }
+
+  get isLoading() {
+    return this._isLoading;
+  }
+
+  get error() {
+    return this._error;
+  }
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
 
   async fetchCars(params: CarsQueryParams) {
-    this.isLoading = true;
-    this.error = null;
+    this._isLoading = true;
+    this._error = null;
     try {
       const res = await getCars(params);
       runInAction(() => {
-        this.cars = res.data;
-        this.meta = res.meta;
-        this.isLoading = false;
+        this._cars = res.data;
+        this._meta = res.meta;
+        this._isLoading = false;
       });
     } catch (e) {
       runInAction(() => {
-        this.error = (e as Error).message;
-        this.isLoading = false;
+        this._error = (e as Error).message;
+        this._isLoading = false;
       });
     }
   }

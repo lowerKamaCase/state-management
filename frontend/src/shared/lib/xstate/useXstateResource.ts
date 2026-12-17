@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { assign, createMachine } from 'xstate';
 
 interface ResourceContext<T> {
-  data: T | undefined;
-  error: string | null;
+  readonly data: T | undefined;
+  readonly error: string | null;
 }
 
 type ResourceEvent<T> =

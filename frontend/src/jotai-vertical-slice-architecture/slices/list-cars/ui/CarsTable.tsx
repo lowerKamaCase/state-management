@@ -12,7 +12,7 @@ const COLUMNS: { key: CarSortField | null; label: string }[] = [
 ];
 
 interface CarsTableProps {
-  cars: CarListItem[];
+  cars: readonly CarListItem[];
   isLoading: boolean;
   sortBy: CarSortField;
   order: SortOrder;

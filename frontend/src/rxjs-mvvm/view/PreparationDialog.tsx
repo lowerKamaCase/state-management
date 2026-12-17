@@ -48,7 +48,7 @@ interface PreparationDialogViewProps {
   carName: string;
   onClose: () => void;
   viewModel: {
-    tasks: PreparationTask[];
+    tasks: readonly PreparationTask[];
     isLoading: boolean;
     listError: string | null;
     title: string;

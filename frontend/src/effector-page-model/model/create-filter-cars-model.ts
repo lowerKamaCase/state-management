@@ -14,5 +14,11 @@ export function createFilterCarsModel() {
     })
     .reset(filtersReset);
 
-  return { $filters, filtersChanged, filtersReset };
+  return {
+    $filters: $filters.map((value) => {
+      return value;
+    }),
+    filtersChanged,
+    filtersReset,
+  };
 }

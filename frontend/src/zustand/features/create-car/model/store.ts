@@ -4,9 +4,9 @@ import type { CreateCarInput } from '../../../../shared/entities/car/model/types
 import type { CreateCarContract } from '../../../../shared/features/create-car/model/contract';
 
 interface CreateCarState {
-  isPending: boolean;
-  error: string | null;
-  createCar: (input: CreateCarInput) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly createCar: (input: CreateCarInput) => Promise<void>;
 }
 
 const useCreateCarStore = create<CreateCarState>((set) => {

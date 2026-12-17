@@ -19,7 +19,7 @@ import type {
  */
 function createCarsListModel() {
   const store = createStore();
-  const carsAtom = atom<Car[]>([]);
+  const carsAtom = atom<readonly Car[]>([]);
   const metaAtom = atom<PaginatedMeta | null>(null);
   const isLoadingAtom = atom(false);
   const errorAtom = atom<string | null>(null);
@@ -41,7 +41,22 @@ function createCarsListModel() {
     },
   );
 
-  return { store, carsAtom, metaAtom, isLoadingAtom, errorAtom, fetchCarsAtom };
+  return {
+    store,
+    carsAtom: atom((get) => {
+      return get(carsAtom);
+    }),
+    metaAtom: atom((get) => {
+      return get(metaAtom);
+    }),
+    isLoadingAtom: atom((get) => {
+      return get(isLoadingAtom);
+    }),
+    errorAtom: atom((get) => {
+      return get(errorAtom);
+    }),
+    fetchCarsAtom,
+  };
 }
 
 export function useCarsList(params: CarsQueryParams) {

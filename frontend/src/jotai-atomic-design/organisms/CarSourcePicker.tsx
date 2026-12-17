@@ -4,7 +4,7 @@ import { Select } from '../atoms/Select';
 import type { CarListItem } from '../model/car/types/car-list-item';
 
 interface CarSourcePickerProps {
-  cars: CarListItem[];
+  cars: readonly CarListItem[];
   selectedCar: CarListItem | null;
   search: string;
   page: number;

@@ -9,7 +9,7 @@ import { CarsPagination } from './CarsPagination';
 import { CarsTable } from './CarsTable';
 
 interface CarsCatalogProps {
-  cars: CarListItem[];
+  cars: readonly CarListItem[];
   loading: boolean;
   filters: CarsFiltersType;
   onFiltersChange: (patch: Partial<CarsFiltersType>) => void;

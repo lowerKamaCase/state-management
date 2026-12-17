@@ -15,7 +15,12 @@ function createUpdateCarModel() {
       return null;
     });
 
-  return { updateCarFx, $error };
+  return {
+    updateCarFx,
+    $error: $error.map((value) => {
+      return value;
+    }),
+  };
 }
 
 export function useUpdateCar() {

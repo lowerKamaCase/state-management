@@ -20,7 +20,16 @@ function createSortCarsModel() {
     },
   );
 
-  return { store, sortByAtom, orderAtom, setSortAtom };
+  return {
+    store,
+    sortByAtom: atom((get) => {
+      return get(sortByAtom);
+    }),
+    orderAtom: atom((get) => {
+      return get(orderAtom);
+    }),
+    setSortAtom,
+  };
 }
 
 export function useSortCars() {

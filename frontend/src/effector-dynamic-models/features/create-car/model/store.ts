@@ -15,7 +15,12 @@ function createCreateCarModel() {
       return null;
     });
 
-  return { createCarFx, $error };
+  return {
+    createCarFx,
+    $error: $error.map((value) => {
+      return value;
+    }),
+  };
 }
 
 export function useCreateCar() {

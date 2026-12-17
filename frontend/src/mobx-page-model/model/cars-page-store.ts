@@ -21,10 +21,10 @@ import { SortCarsStore } from './sort-cars-store';
  * other three exist.
  */
 export class CarsPageStore {
-  readonly filterStore = new FilterCarsStore();
-  readonly sortStore = new SortCarsStore();
-  readonly paginateStore = new PaginateCarsStore();
-  readonly listStore = new CarsListStore();
+  private readonly filterStore = new FilterCarsStore();
+  private readonly sortStore = new SortCarsStore();
+  private readonly paginateStore = new PaginateCarsStore();
+  private readonly listStore = new CarsListStore();
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
@@ -47,6 +47,44 @@ export class CarsPageStore {
       page: this.paginateStore.page,
       pageSize: this.paginateStore.pageSize,
     };
+  }
+
+  get filters() {
+    return this.filterStore.filters;
+  }
+  get sortBy() {
+    return this.sortStore.sortBy;
+  }
+  get order() {
+    return this.sortStore.order;
+  }
+  get page() {
+    return this.paginateStore.page;
+  }
+  get pageSize() {
+    return this.paginateStore.pageSize;
+  }
+  get cars() {
+    return this.listStore.cars;
+  }
+  get meta() {
+    return this.listStore.meta;
+  }
+  get isLoading() {
+    return this.listStore.isLoading;
+  }
+  get error() {
+    return this.listStore.error;
+  }
+
+  setPage(page: number) {
+    this.paginateStore.setPage(page);
+  }
+  setPageSize(pageSize: number) {
+    this.paginateStore.setPageSize(pageSize);
+  }
+  refetch() {
+    return this.listStore.fetchCars(this.queryParams);
   }
 
   // Wrapper callbacks: call the matching sub-store method, then reach into

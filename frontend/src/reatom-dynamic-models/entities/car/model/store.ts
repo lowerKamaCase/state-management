@@ -1,4 +1,5 @@
 import { reatomAsync, withDataAtom, withErrorAtom } from '@reatom/async';
+import { atom, type Ctx } from '@reatom/core';
 import { useAtom, useCtx } from '@reatom/npm-react';
 import { useEffect, useState } from 'react';
 import { getCars } from '../../../../shared/entities/car/api/carsApi';
@@ -20,22 +21,38 @@ function createCarsListModel() {
       return (e as Error).message;
     }),
   );
-  const lastParamsHolder: { current: CarsQueryParams | null } = {
-    current: null,
+  let lastParams: CarsQueryParams | null = null;
+  return {
+    dataAtom: atom((ctx) => {
+      return ctx.spy(fetchCarsFx.dataAtom);
+    }),
+    pendingAtom: atom((ctx) => {
+      return ctx.spy(fetchCarsFx.pendingAtom);
+    }),
+    errorAtom: atom((ctx) => {
+      return ctx.spy(fetchCarsFx.errorAtom);
+    }),
+    fetchCars: (ctx: Ctx, params: CarsQueryParams) => {
+      lastParams = params;
+      return fetchCarsFx(ctx, params);
+    },
+    refetch: (ctx: Ctx) => {
+      if (lastParams) {
+        return fetchCarsFx(ctx, lastParams);
+      }
+    },
   };
-  return { fetchCarsFx, lastParamsHolder };
 }
 
 export function useCarsList(params: CarsQueryParams) {
   const ctx = useCtx();
   const [model] = useState(createCarsListModel);
-  const [data] = useAtom(model.fetchCarsFx.dataAtom);
-  const [pending] = useAtom(model.fetchCarsFx.pendingAtom);
-  const [error] = useAtom(model.fetchCarsFx.errorAtom);
+  const [data] = useAtom(model.dataAtom);
+  const [pending] = useAtom(model.pendingAtom);
+  const [error] = useAtom(model.errorAtom);
 
   useEffect(() => {
-    model.lastParamsHolder.current = params;
-    void model.fetchCarsFx(ctx, params);
+    void model.fetchCars(ctx, params);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [JSON.stringify(params)]);
 
@@ -46,9 +63,7 @@ export function useCarsList(params: CarsQueryParams) {
     isFetching: pending > 0,
     error: error ?? null,
     refetch: () => {
-      if (model.lastParamsHolder.current) {
-        void model.fetchCarsFx(ctx, model.lastParamsHolder.current);
-      }
+      void model.refetch(ctx);
     },
   };
 }

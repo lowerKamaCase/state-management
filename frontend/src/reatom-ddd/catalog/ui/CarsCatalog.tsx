@@ -10,7 +10,7 @@ import { CarsTable } from './CarsTable';
 import './catalog.css';
 
 interface CarsCatalogProps {
-  cars: CarListItem[];
+  cars: readonly CarListItem[];
   loading: boolean;
   filters: CarsFiltersType;
   onFiltersChange: (patch: Partial<CarsFiltersType>) => void;

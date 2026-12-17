@@ -3,7 +3,7 @@ import type { PreparationTaskStatus } from './types/preparation-task-status';
 
 export interface TaskDataSource {
   mode: 'http' | 'indexeddb';
-  listTasks: (carId: string) => Promise<PreparationTask[]>;
+  listTasks: (carId: string) => Promise<readonly PreparationTask[]>;
   addTask: (carId: string, title: string) => Promise<PreparationTask>;
   setTaskStatus: (
     carId: string,

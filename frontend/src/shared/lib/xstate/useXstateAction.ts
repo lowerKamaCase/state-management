@@ -3,7 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { assign, createMachine } from 'xstate';
 
 interface ActionContext {
-  error: string | null;
+  readonly error: string | null;
 }
 
 type ActionEvent =

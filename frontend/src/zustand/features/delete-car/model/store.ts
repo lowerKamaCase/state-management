@@ -3,9 +3,9 @@ import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
 
 interface DeleteCarState {
-  isPending: boolean;
-  error: string | null;
-  deleteCar: (id: string) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly deleteCar: (id: string) => Promise<void>;
 }
 
 const useDeleteCarStore = create<DeleteCarState>((set) => {

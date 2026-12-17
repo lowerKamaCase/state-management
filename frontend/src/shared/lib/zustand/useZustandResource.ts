@@ -3,9 +3,9 @@ import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 
 interface ResourceState<T> {
-  data: T | undefined;
-  isFetching: boolean;
-  error: string | null;
+  readonly data: T | undefined;
+  readonly isFetching: boolean;
+  readonly error: string | null;
 }
 
 function errorMessage(error: unknown): string {

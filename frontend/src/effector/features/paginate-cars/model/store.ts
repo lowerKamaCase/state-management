@@ -12,6 +12,9 @@ const $page = createStore(DEFAULT_PAGE)
   })
   .on(pageSizeChanged, (s, pageSize) => {
     return { ...s, pageSize };
+  })
+  .map((value) => {
+    return value;
   });
 
 export function usePaginateCars() {

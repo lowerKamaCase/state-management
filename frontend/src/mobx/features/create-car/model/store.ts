@@ -4,26 +4,34 @@ import type { CreateCarInput } from '../../../../shared/entities/car/model/types
 import type { CreateCarContract } from '../../../../shared/features/create-car/model/contract';
 
 class CreateCarStore {
-  isPending = false;
-  error: string | null = null;
+  private _isPending = false;
+  private _error: string | null = null;
+
+  get isPending() {
+    return this._isPending;
+  }
+
+  get error() {
+    return this._error;
+  }
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
 
   async createCar(input: CreateCarInput) {
-    this.isPending = true;
-    this.error = null;
+    this._isPending = true;
+    this._error = null;
     try {
       await createCar(input);
     } catch (e) {
       runInAction(() => {
-        this.error = (e as Error).message;
+        this._error = (e as Error).message;
       });
       throw e;
     } finally {
       runInAction(() => {
-        this.isPending = false;
+        this._isPending = false;
       });
     }
   }

@@ -2,8 +2,8 @@ import { atom, createStore, useAtom } from 'jotai';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ActionState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function errorMessage(error: unknown): string {

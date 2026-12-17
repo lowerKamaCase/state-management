@@ -2,11 +2,14 @@ import { useState } from 'react';
 import { BehaviorSubject } from 'rxjs';
 import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
-import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
+import {
+  readonlyBehaviorSubject,
+  useBehaviorSubject,
+} from '../../../../shared/lib/useBehaviorSubject';
 
 interface DeleteCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function createDeleteCarModel() {
@@ -27,7 +30,7 @@ function createDeleteCarModel() {
     }
   }
 
-  return { state$, runDeleteCar };
+  return { state$: readonlyBehaviorSubject(state$), runDeleteCar };
 }
 
 export function useDeleteCar() {

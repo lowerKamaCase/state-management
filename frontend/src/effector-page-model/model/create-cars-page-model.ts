@@ -1,4 +1,4 @@
-import { combine, createEvent } from 'effector';
+import { combine, createEvent, sample } from 'effector';
 import { createCarsListModel } from './create-cars-list-model';
 import { createFilterCarsModel } from './create-filter-cars-model';
 import { createPaginateCarsModel } from './create-paginate-cars-model';
@@ -9,7 +9,7 @@ import { createSortCarsModel } from './create-sort-cars-model';
  * together. Filters, sort, pagination and the list fetch are not
  * independent features — they are facets of the same "browse the list"
  * concern, split into separate factories only for reuse. Reaching into
- * paginateModel.$page from here, using filterModel/sortModel's own events,
+ * pagination through its command, using filterModel/sortModel's own events,
  * is what makes this a wrapper rather than one feature importing another —
  * no individual factory above knows the other three exist.
  */
@@ -17,18 +17,20 @@ export function createCarsPageModel() {
   const filterModel = createFilterCarsModel();
   const sortModel = createSortCarsModel();
   const paginateModel = createPaginateCarsModel();
+  const listModel = createCarsListModel();
 
   // Wrapper callback: changing filters or sort always jumps back to page 1.
-  paginateModel.$page.on(
-    [
+  sample({
+    clock: [
       filterModel.filtersChanged,
       sortModel.sortChanged,
       filterModel.filtersReset,
     ],
-    (s) => {
-      return { ...s, page: 1 };
+    fn: () => {
+      return 1;
     },
-  );
+    target: paginateModel.pageChanged,
+  });
 
   const $queryParams = combine(
     filterModel.$filters,
@@ -41,14 +43,19 @@ export function createCarsPageModel() {
 
   const refreshRequested = createEvent();
 
-  const listModel = createCarsListModel($queryParams, [
-    filterModel.filtersChanged,
-    filterModel.filtersReset,
-    sortModel.sortChanged,
-    paginateModel.pageChanged,
-    paginateModel.pageSizeChanged,
-    refreshRequested,
-  ]);
+  // The page owns when to load and which parameters to pass to the list.
+  sample({
+    clock: [
+      filterModel.filtersChanged,
+      filterModel.filtersReset,
+      sortModel.sortChanged,
+      paginateModel.pageChanged,
+      paginateModel.pageSizeChanged,
+      refreshRequested,
+    ],
+    source: $queryParams,
+    target: listModel.fetchCarsFx,
+  });
 
   return {
     filterModel,

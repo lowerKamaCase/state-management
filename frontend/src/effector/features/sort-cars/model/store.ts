@@ -9,9 +9,13 @@ import type { SortCarsContract } from '../../../../shared/features/sort-cars/mod
 
 const sortChanged = createEvent<{ sortBy: CarSortField; order: SortOrder }>();
 
-const $sort = createStore(DEFAULT_SORT).on(sortChanged, (_, sort) => {
-  return sort;
-});
+const $sort = createStore(DEFAULT_SORT)
+  .on(sortChanged, (_, sort) => {
+    return sort;
+  })
+  .map((value) => {
+    return value;
+  });
 
 export function useSortCars() {
   const [sort, setSortRaw] = useUnit([$sort, sortChanged]);

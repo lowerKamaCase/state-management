@@ -2,7 +2,7 @@
 import type { CarListItem } from '../slices/list-cars/model/types/car-list-item';
 
 interface CarSourcePickerProps {
-  cars: CarListItem[];
+  cars: readonly CarListItem[];
   loading: boolean;
   error: string | null;
   search: string;

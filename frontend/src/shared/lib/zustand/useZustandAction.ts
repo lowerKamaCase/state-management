@@ -3,8 +3,8 @@ import { useStore } from 'zustand';
 import { createStore } from 'zustand/vanilla';
 
 interface ActionState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 export function useZustandAction<Input, Result>(

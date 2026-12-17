@@ -1,28 +1,16 @@
-import {
-  createEffect,
-  createStore,
-  sample,
-  type Store,
-  type Unit,
-} from 'effector';
+import { createEffect, createStore } from 'effector';
 import { getCars } from '../../shared/entities/car/api/carsApi';
-import type {
-  Car,
-  CarsQueryParams,
-  PaginatedMeta,
-} from '../../shared/entities/car/model/types';
+import type { Car, PaginatedMeta } from '../../shared/entities/car/model/types';
 
-export function createCarsListModel(
-  $queryParams: Store<CarsQueryParams>,
-  refreshClock: Unit<unknown>[],
-) {
+export function createCarsListModel() {
   const fetchCarsFx = createEffect(getCars);
 
-  sample({ clock: refreshClock, source: $queryParams, target: fetchCarsFx });
-
-  const $cars = createStore<Car[]>([]).on(fetchCarsFx.doneData, (_, res) => {
-    return res.data;
-  });
+  const $cars = createStore<readonly Car[]>([]).on(
+    fetchCarsFx.doneData,
+    (_, res) => {
+      return res.data;
+    },
+  );
   const $meta = createStore<PaginatedMeta | null>(null).on(
     fetchCarsFx.doneData,
     (_, res) => {
@@ -38,5 +26,19 @@ export function createCarsListModel(
       return null;
     });
 
-  return { $cars, $meta, $isLoading, $listError, fetchCarsFx };
+  return {
+    $cars: $cars.map((value) => {
+      return value;
+    }),
+    $meta: $meta.map((value) => {
+      return value;
+    }),
+    $isLoading: $isLoading.map((value) => {
+      return value;
+    }),
+    $listError: $listError.map((value) => {
+      return value;
+    }),
+    fetchCarsFx,
+  };
 }

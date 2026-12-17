@@ -7,16 +7,24 @@ import {
 import type { SortCarsContract } from '../../../../shared/features/sort-cars/model/contract';
 
 class SortCarsStore {
-  sortBy: CarSortField = DEFAULT_SORT.sortBy;
-  order: SortOrder = DEFAULT_SORT.order;
+  private _sortBy: CarSortField = DEFAULT_SORT.sortBy;
+  private _order: SortOrder = DEFAULT_SORT.order;
+
+  get sortBy() {
+    return this._sortBy;
+  }
+
+  get order() {
+    return this._order;
+  }
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
 
   setSort(sortBy: CarSortField, order: SortOrder) {
-    this.sortBy = sortBy;
-    this.order = order;
+    this._sortBy = sortBy;
+    this._order = order;
   }
 }
 

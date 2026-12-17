@@ -5,13 +5,13 @@ import type { CreateCarInput } from '../../../../shared/entities/car/model/types
 import type { CreateCarContract } from '../../../../shared/features/create-car/model/contract';
 
 interface CreateCarState {
-  isPending: boolean;
-  error: string | null;
-  createCar: (input: CreateCarInput) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly createCar: (input: CreateCarInput) => Promise<void>;
 }
 
 function createCreateCarStore() {
-  return create<CreateCarState>((set) => {
+  const useInternalStore = create<CreateCarState>((set) => {
     return {
       isPending: false,
       error: null,
@@ -28,6 +28,11 @@ function createCreateCarStore() {
       },
     };
   });
+  return function useReadonlyStore<Selected>(
+    selector: (state: CreateCarState) => Selected,
+  ) {
+    return useInternalStore(selector);
+  };
 }
 
 export function useCreateCar() {

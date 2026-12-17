@@ -10,10 +10,10 @@ import type {
 } from '../../../../shared/entities/car/model/types';
 
 interface CarsListContext {
-  cars: Car[];
-  meta: PaginatedMeta | undefined;
-  error: string | null;
-  params: CarsQueryParams | null;
+  readonly cars: readonly Car[];
+  readonly meta: PaginatedMeta | undefined;
+  readonly error: string | null;
+  readonly params: CarsQueryParams | null;
 }
 
 type CarsListEvent =

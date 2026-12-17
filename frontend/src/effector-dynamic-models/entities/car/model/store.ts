@@ -98,9 +98,12 @@ function createCarsListModel() {
     target: fetchCarsFx,
   });
 
-  const $cars = createStore<Car[]>([]).on(fetchCarsFx.doneData, (_, res) => {
-    return res.data;
-  });
+  const $cars = createStore<readonly Car[]>([]).on(
+    fetchCarsFx.doneData,
+    (_, res) => {
+      return res.data;
+    },
+  );
   registerUnit($cars, '$cars');
   const $meta = createStore<PaginatedMeta | null>(null).on(
     fetchCarsFx.doneData,
@@ -123,10 +126,18 @@ function createCarsListModel() {
   return {
     paramsChanged,
     refreshRequested,
-    $cars,
-    $meta,
-    $isLoading,
-    $listError,
+    $cars: $cars.map((value) => {
+      return value;
+    }),
+    $meta: $meta.map((value) => {
+      return value;
+    }),
+    $isLoading: $isLoading.map((value) => {
+      return value;
+    }),
+    $listError: $listError.map((value) => {
+      return value;
+    }),
   };
 }
 

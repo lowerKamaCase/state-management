@@ -1,9 +1,9 @@
 import type { CreateCarInput } from '../../../entities/car/model/types';
 
 export interface CreateCarResult {
-  createCar: (input: CreateCarInput) => Promise<unknown>;
-  isPending: boolean;
-  error: string | null;
+  readonly createCar: (input: CreateCarInput) => Promise<unknown>;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 export interface CreateCarContract {

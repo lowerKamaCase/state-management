@@ -4,9 +4,9 @@ import type {
 } from '../../../entities/car/model/types';
 
 export interface SortCarsResult {
-  sortBy: CarSortField;
-  order: SortOrder;
-  setSort: (sortBy: CarSortField, order: SortOrder) => void;
+  readonly sortBy: CarSortField;
+  readonly order: SortOrder;
+  readonly setSort: (sortBy: CarSortField, order: SortOrder) => void;
 }
 
 export interface SortCarsContract {

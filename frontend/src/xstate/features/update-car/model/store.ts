@@ -5,7 +5,7 @@ import type { UpdateCarInput } from '../../../../shared/entities/car/model/types
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
 
 interface UpdateCarContext {
-  error: string | null;
+  readonly error: string | null;
 }
 
 type UpdateCarEvent =

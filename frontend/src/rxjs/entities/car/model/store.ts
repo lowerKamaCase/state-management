@@ -11,10 +11,10 @@ import type {
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 interface CarsListState {
-  cars: Car[];
-  meta: PaginatedMeta | undefined;
-  isLoading: boolean;
-  error: string | null;
+  readonly cars: readonly Car[];
+  readonly meta: PaginatedMeta | undefined;
+  readonly isLoading: boolean;
+  readonly error: string | null;
 }
 
 const INITIAL_STATE: CarsListState = {

@@ -3,8 +3,8 @@ import { BehaviorSubject } from 'rxjs';
 import { useBehaviorSubject } from '../useBehaviorSubject';
 
 interface ActionState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function errorMessage(error: unknown): string {

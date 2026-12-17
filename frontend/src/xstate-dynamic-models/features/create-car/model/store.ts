@@ -5,7 +5,7 @@ import type { CreateCarInput } from '../../../../shared/entities/car/model/types
 import type { CreateCarContract } from '../../../../shared/features/create-car/model/contract';
 
 interface CreateCarContext {
-  error: string | null;
+  readonly error: string | null;
 }
 
 type CreateCarEvent =

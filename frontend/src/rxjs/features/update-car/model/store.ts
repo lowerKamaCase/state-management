@@ -5,8 +5,8 @@ import type { UpdateCarContract } from '../../../../shared/features/update-car/m
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 interface UpdateCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 const state$ = new BehaviorSubject<UpdateCarState>({

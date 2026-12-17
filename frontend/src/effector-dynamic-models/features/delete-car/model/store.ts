@@ -15,7 +15,12 @@ function createDeleteCarModel() {
       return null;
     });
 
-  return { deleteCarFx, $error };
+  return {
+    deleteCarFx,
+    $error: $error.map((value) => {
+      return value;
+    }),
+  };
 }
 
 export function useDeleteCar() {

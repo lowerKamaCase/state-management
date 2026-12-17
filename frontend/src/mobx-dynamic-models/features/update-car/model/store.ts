@@ -5,26 +5,34 @@ import type { UpdateCarInput } from '../../../../shared/entities/car/model/types
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
 
 class UpdateCarStore {
-  isPending = false;
-  error: string | null = null;
+  private _isPending = false;
+  private _error: string | null = null;
+
+  get isPending() {
+    return this._isPending;
+  }
+
+  get error() {
+    return this._error;
+  }
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
 
   async updateCar(payload: { id: string; input: UpdateCarInput }) {
-    this.isPending = true;
-    this.error = null;
+    this._isPending = true;
+    this._error = null;
     try {
       await updateCar(payload);
     } catch (e) {
       runInAction(() => {
-        this.error = (e as Error).message;
+        this._error = (e as Error).message;
       });
       throw e;
     } finally {
       runInAction(() => {
-        this.isPending = false;
+        this._isPending = false;
       });
     }
   }

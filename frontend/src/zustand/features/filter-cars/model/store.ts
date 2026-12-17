@@ -6,9 +6,9 @@ import {
 import type { FilterCarsContract } from '../../../../shared/features/filter-cars/model/contract';
 
 interface FilterCarsState {
-  filters: CarsFilters;
-  setFilters: (patch: Partial<CarsFilters>) => void;
-  resetFilters: () => void;
+  readonly filters: CarsFilters;
+  readonly setFilters: (patch: Partial<CarsFilters>) => void;
+  readonly resetFilters: () => void;
 }
 
 const useFilterCarsStore = create<FilterCarsState>((set) => {

@@ -8,13 +8,16 @@ import type {
   CarsQueryParams,
   PaginatedMeta,
 } from '../../../../shared/entities/car/model/types';
-import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
+import {
+  readonlyBehaviorSubject,
+  useBehaviorSubject,
+} from '../../../../shared/lib/useBehaviorSubject';
 
 interface CarsListState {
-  cars: Car[];
-  meta: PaginatedMeta | undefined;
-  isLoading: boolean;
-  error: string | null;
+  readonly cars: readonly Car[];
+  readonly meta: PaginatedMeta | undefined;
+  readonly isLoading: boolean;
+  readonly error: string | null;
 }
 
 const INITIAL_STATE: CarsListState = {
@@ -82,7 +85,12 @@ function createCarsListModel() {
     });
   };
 
-  return { paramsChanged$, refreshRequested$, state$, connect };
+  return {
+    paramsChanged$,
+    refreshRequested$,
+    state$: readonlyBehaviorSubject(state$),
+    connect,
+  };
 }
 
 export function useCarsList(params: CarsQueryParams) {

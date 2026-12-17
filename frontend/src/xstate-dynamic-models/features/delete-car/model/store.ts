@@ -4,7 +4,7 @@ import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
 
 interface DeleteCarContext {
-  error: string | null;
+  readonly error: string | null;
 }
 
 type DeleteCarEvent =

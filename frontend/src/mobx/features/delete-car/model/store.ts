@@ -3,26 +3,34 @@ import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
 
 class DeleteCarStore {
-  isPending = false;
-  error: string | null = null;
+  private _isPending = false;
+  private _error: string | null = null;
+
+  get isPending() {
+    return this._isPending;
+  }
+
+  get error() {
+    return this._error;
+  }
 
   constructor() {
     makeAutoObservable(this, {}, { autoBind: true });
   }
 
   async deleteCar(id: string) {
-    this.isPending = true;
-    this.error = null;
+    this._isPending = true;
+    this._error = null;
     try {
       await deleteCar(id);
     } catch (e) {
       runInAction(() => {
-        this.error = (e as Error).message;
+        this._error = (e as Error).message;
       });
       throw e;
     } finally {
       runInAction(() => {
-        this.isPending = false;
+        this._isPending = false;
       });
     }
   }

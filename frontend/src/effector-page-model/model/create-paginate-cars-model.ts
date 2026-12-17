@@ -13,5 +13,11 @@ export function createPaginateCarsModel() {
       return { ...s, pageSize };
     });
 
-  return { $page, pageChanged, pageSizeChanged };
+  return {
+    $page: $page.map((value) => {
+      return value;
+    }),
+    pageChanged,
+    pageSizeChanged,
+  };
 }

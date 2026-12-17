@@ -5,13 +5,16 @@ import type { UpdateCarInput } from '../../../../shared/entities/car/model/types
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
 
 interface UpdateCarState {
-  isPending: boolean;
-  error: string | null;
-  updateCar: (payload: { id: string; input: UpdateCarInput }) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly updateCar: (payload: {
+    readonly id: string;
+    readonly input: UpdateCarInput;
+  }) => Promise<void>;
 }
 
 function createUpdateCarStore() {
-  return create<UpdateCarState>((set) => {
+  const useInternalStore = create<UpdateCarState>((set) => {
     return {
       isPending: false,
       error: null,
@@ -28,6 +31,11 @@ function createUpdateCarStore() {
       },
     };
   });
+  return function useReadonlyStore<Selected>(
+    selector: (state: UpdateCarState) => Selected,
+  ) {
+    return useInternalStore(selector);
+  };
 }
 
 export function useUpdateCar() {

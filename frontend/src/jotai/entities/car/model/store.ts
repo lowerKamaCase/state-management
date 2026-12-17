@@ -15,7 +15,7 @@ import type {
  * Jotai, which makes these module-level atoms a singleton, like the static
  * variants of the other managers.
  */
-const carsAtom = atom<Car[]>([]);
+const carsAtom = atom<readonly Car[]>([]);
 const metaAtom = atom<PaginatedMeta | null>(null);
 const isLoadingAtom = atom(false);
 const errorAtom = atom<string | null>(null);

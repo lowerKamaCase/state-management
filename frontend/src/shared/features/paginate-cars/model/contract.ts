@@ -1,8 +1,8 @@
 export interface PaginateCarsResult {
-  page: number;
-  pageSize: number;
-  setPage: (page: number) => void;
-  setPageSize: (pageSize: number) => void;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly setPage: (page: number) => void;
+  readonly setPageSize: (pageSize: number) => void;
 }
 
 export interface PaginateCarsContract {

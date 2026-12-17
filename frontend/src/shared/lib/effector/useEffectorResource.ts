@@ -3,10 +3,10 @@ import { useUnit } from 'effector-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ResourceState<T> {
-  data: T | undefined;
-  isFetching: boolean;
-  error: string | null;
-  version: number;
+  readonly data: T | undefined;
+  readonly isFetching: boolean;
+  readonly error: string | null;
+  readonly version: number;
 }
 
 function errorMessage(error: unknown): string {
@@ -40,7 +40,15 @@ function createResourceModel<T>(load: () => Promise<T>) {
         : state;
     });
 
-  return { $state, requestStarted, requestSucceeded, requestFailed, loadFx };
+  return {
+    $state: $state.map((value) => {
+      return value;
+    }),
+    requestStarted,
+    requestSucceeded,
+    requestFailed,
+    loadFx,
+  };
 }
 
 export function useEffectorResource<T>({

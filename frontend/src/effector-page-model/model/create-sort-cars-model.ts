@@ -12,5 +12,10 @@ export function createSortCarsModel() {
     return sort;
   });
 
-  return { $sort, sortChanged };
+  return {
+    $sort: $sort.map((value) => {
+      return value;
+    }),
+    sortChanged,
+  };
 }

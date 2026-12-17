@@ -20,7 +20,7 @@ export interface CarRepository {
 }
 
 export interface PreparationTaskRepository {
-  readonly list: (carId: string) => Promise<PreparationTask[]>;
+  readonly list: (carId: string) => Promise<readonly PreparationTask[]>;
   readonly add: (carId: string, title: string) => Promise<PreparationTask>;
   readonly setStatus: (
     carId: string,
@@ -42,7 +42,7 @@ export interface ForEditingCars {
 }
 
 export interface ForPreparingCars {
-  readonly listTasks: (carId: string) => Promise<PreparationTask[]>;
+  readonly listTasks: (carId: string) => Promise<readonly PreparationTask[]>;
   readonly addTask: (carId: string, title: string) => Promise<PreparationTask>;
   readonly toggleTaskStatus: (
     task: PreparationTask,

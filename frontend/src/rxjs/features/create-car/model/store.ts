@@ -5,8 +5,8 @@ import type { CreateCarContract } from '../../../../shared/features/create-car/m
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 interface CreateCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 const state$ = new BehaviorSubject<CreateCarState>({

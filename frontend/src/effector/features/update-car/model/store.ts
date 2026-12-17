@@ -11,6 +11,9 @@ const $error = createStore<string | null>(null)
   })
   .on(updateCarFx.done, () => {
     return null;
+  })
+  .map((value) => {
+    return value;
   });
 
 export function useUpdateCar() {

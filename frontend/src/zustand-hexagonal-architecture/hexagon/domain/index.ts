@@ -23,20 +23,20 @@ export type CarSortField = 'price' | 'year' | 'mileage' | 'createdAt' | 'brand';
 export type SortOrder = 'asc' | 'desc';
 
 export interface Car {
-  id: string;
-  brand: string;
-  model: string;
-  year: number;
-  price: number;
-  mileage: number;
-  color: string;
-  bodyType: BodyType;
-  createdAt: string;
-  updatedAt: string;
+  readonly id: string;
+  readonly brand: string;
+  readonly model: string;
+  readonly year: number;
+  readonly price: number;
+  readonly mileage: number;
+  readonly color: string;
+  readonly bodyType: BodyType;
+  readonly createdAt: string;
+  readonly updatedAt: string;
 }
 
 export interface CarListItem extends Car {
-  preparation: { done: number; total: number };
+  readonly preparation: { readonly done: number; readonly total: number };
 }
 
 export type CreateCarInput = Pick<
@@ -46,38 +46,43 @@ export type CreateCarInput = Pick<
 export type UpdateCarInput = Partial<CreateCarInput>;
 
 export interface CarsFilters {
-  brand?: string;
-  bodyType?: BodyType;
-  color?: string;
-  minYear?: number;
-  maxYear?: number;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
+  readonly brand?: string;
+  readonly bodyType?: BodyType;
+  readonly color?: string;
+  readonly minYear?: number;
+  readonly maxYear?: number;
+  readonly minPrice?: number;
+  readonly maxPrice?: number;
+  readonly search?: string;
 }
 
 export interface CarsQueryParams {
-  filters: CarsFilters;
-  sortBy: CarSortField;
-  order: SortOrder;
-  page: number;
-  pageSize: number;
+  readonly filters: CarsFilters;
+  readonly sortBy: CarSortField;
+  readonly order: SortOrder;
+  readonly page: number;
+  readonly pageSize: number;
 }
 
 export interface PaginatedCars {
-  data: CarListItem[];
-  meta: { page: number; pageSize: number; total: number; totalPages: number };
+  readonly data: readonly CarListItem[];
+  readonly meta: {
+    readonly page: number;
+    readonly pageSize: number;
+    readonly total: number;
+    readonly totalPages: number;
+  };
 }
 
 export type PreparationTaskStatus = 'OPEN' | 'DONE';
 
 export interface PreparationTask {
-  id: string;
-  carId: string;
-  title: string;
-  status: PreparationTaskStatus;
-  createdAt: string;
-  updatedAt: string;
+  readonly id: string;
+  readonly carId: string;
+  readonly title: string;
+  readonly status: PreparationTaskStatus;
+  readonly createdAt: string;
+  readonly updatedAt: string;
 }
 
 export function draftFromCar(car: Car): CreateCarInput {

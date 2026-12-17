@@ -4,9 +4,12 @@ import type { UpdateCarInput } from '../../../../shared/entities/car/model/types
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
 
 interface UpdateCarState {
-  isPending: boolean;
-  error: string | null;
-  updateCar: (payload: { id: string; input: UpdateCarInput }) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly updateCar: (payload: {
+    readonly id: string;
+    readonly input: UpdateCarInput;
+  }) => Promise<void>;
 }
 
 const useUpdateCarStore = create<UpdateCarState>((set) => {

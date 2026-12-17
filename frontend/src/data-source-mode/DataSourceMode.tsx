@@ -3,8 +3,8 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 export type DataSourceMode = 'http' | 'indexeddb';
 
 interface DataSourceModeValue {
-  mode: DataSourceMode;
-  setMode: (mode: DataSourceMode) => void;
+  readonly mode: DataSourceMode;
+  readonly setMode: (mode: DataSourceMode) => void;
 }
 
 const DataSourceModeContext = createContext<DataSourceModeValue | null>(null);

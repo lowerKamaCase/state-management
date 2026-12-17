@@ -10,7 +10,7 @@ interface PreparationTasksProps {
   titleId: string;
   inputId: string;
   carName: string;
-  tasks: PreparationTask[];
+  tasks: readonly PreparationTask[];
   isLoading: boolean;
   listError: string | null;
   validationError: string | null;

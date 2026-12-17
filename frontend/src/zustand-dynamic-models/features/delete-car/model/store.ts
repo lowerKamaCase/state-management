@@ -4,13 +4,13 @@ import { deleteCar } from '../../../../shared/entities/car/api/carsApi';
 import type { DeleteCarContract } from '../../../../shared/features/delete-car/model/contract';
 
 interface DeleteCarState {
-  isPending: boolean;
-  error: string | null;
-  deleteCar: (id: string) => Promise<void>;
+  readonly isPending: boolean;
+  readonly error: string | null;
+  readonly deleteCar: (id: string) => Promise<void>;
 }
 
 function createDeleteCarStore() {
-  return create<DeleteCarState>((set) => {
+  const useInternalStore = create<DeleteCarState>((set) => {
     return {
       isPending: false,
       error: null,
@@ -27,6 +27,11 @@ function createDeleteCarStore() {
       },
     };
   });
+  return function useReadonlyStore<Selected>(
+    selector: (state: DeleteCarState) => Selected,
+  ) {
+    return useInternalStore(selector);
+  };
 }
 
 export function useDeleteCar() {

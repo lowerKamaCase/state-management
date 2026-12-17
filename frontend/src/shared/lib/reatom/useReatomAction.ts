@@ -3,8 +3,8 @@ import { useAtom, useCtx } from '@reatom/npm-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 interface ActionState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : 'Request failed';

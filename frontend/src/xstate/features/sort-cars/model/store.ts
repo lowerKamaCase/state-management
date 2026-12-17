@@ -8,8 +8,8 @@ import {
 import type { SortCarsContract } from '../../../../shared/features/sort-cars/model/contract';
 
 interface SortState {
-  sortBy: CarSortField;
-  order: SortOrder;
+  readonly sortBy: CarSortField;
+  readonly order: SortOrder;
 }
 
 type SortCarsEvent = {

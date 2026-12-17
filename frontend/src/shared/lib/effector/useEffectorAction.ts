@@ -25,7 +25,12 @@ export function useEffectorAction<Input, Result>(
       .on(runFx.failData, (_, error) => {
         return errorMessage(error);
       });
-    return { runFx, $error };
+    return {
+      runFx,
+      $error: $error.map((error) => {
+        return error;
+      }),
+    };
   });
   const [run, isPending, error] = useUnit([
     model.runFx,

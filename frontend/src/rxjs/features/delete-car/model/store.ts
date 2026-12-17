@@ -4,8 +4,8 @@ import type { DeleteCarContract } from '../../../../shared/features/delete-car/m
 import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
 
 interface DeleteCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 const state$ = new BehaviorSubject<DeleteCarState>({

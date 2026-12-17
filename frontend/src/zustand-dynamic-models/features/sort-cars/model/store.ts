@@ -8,9 +8,9 @@ import {
 import type { SortCarsContract } from '../../../../shared/features/sort-cars/model/contract';
 
 interface SortCarsState {
-  sortBy: CarSortField;
-  order: SortOrder;
-  setSort: (sortBy: CarSortField, order: SortOrder) => void;
+  readonly sortBy: CarSortField;
+  readonly order: SortOrder;
+  readonly setSort: (sortBy: CarSortField, order: SortOrder) => void;
 }
 
 function createSortCarsStore() {

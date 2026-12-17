@@ -1,12 +1,12 @@
 import type { UpdateCarInput } from '../../../entities/car/model/types';
 
 export interface UpdateCarResult {
-  updateCar: (payload: {
-    id: string;
-    input: UpdateCarInput;
+  readonly updateCar: (payload: {
+    readonly id: string;
+    readonly input: UpdateCarInput;
   }) => Promise<unknown>;
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 export interface UpdateCarContract {

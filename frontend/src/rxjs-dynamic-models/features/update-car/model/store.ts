@@ -3,11 +3,14 @@ import { BehaviorSubject } from 'rxjs';
 import { updateCar } from '../../../../shared/entities/car/api/carsApi';
 import type { UpdateCarInput } from '../../../../shared/entities/car/model/types';
 import type { UpdateCarContract } from '../../../../shared/features/update-car/model/contract';
-import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
+import {
+  readonlyBehaviorSubject,
+  useBehaviorSubject,
+} from '../../../../shared/lib/useBehaviorSubject';
 
 interface UpdateCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function createUpdateCarModel() {
@@ -28,7 +31,7 @@ function createUpdateCarModel() {
     }
   }
 
-  return { state$, runUpdateCar };
+  return { state$: readonlyBehaviorSubject(state$), runUpdateCar };
 }
 
 export function useUpdateCar() {

@@ -18,7 +18,14 @@ function createFilterCarsModel() {
     set(filtersAtom, DEFAULT_FILTERS);
   });
 
-  return { store, filtersAtom, setFiltersAtom, resetFiltersAtom };
+  return {
+    store,
+    filtersAtom: atom((get) => {
+      return get(filtersAtom);
+    }),
+    setFiltersAtom,
+    resetFiltersAtom,
+  };
 }
 
 export function useFilterCars() {

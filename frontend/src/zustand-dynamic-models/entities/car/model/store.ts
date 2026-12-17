@@ -9,11 +9,11 @@ import type {
 } from '../../../../shared/entities/car/model/types';
 
 interface CarsListState {
-  cars: Car[];
-  meta: PaginatedMeta | null;
-  isLoading: boolean;
-  error: string | null;
-  fetchCars: (params: CarsQueryParams) => Promise<void>;
+  readonly cars: readonly Car[];
+  readonly meta: PaginatedMeta | null;
+  readonly isLoading: boolean;
+  readonly error: string | null;
+  readonly fetchCars: (params: CarsQueryParams) => Promise<void>;
 }
 
 /**
@@ -26,7 +26,7 @@ interface CarsListState {
  * that needs a fresh list calls the `refetch()` this hook returns.
  */
 function createCarsListStore() {
-  return create<CarsListState>((set) => {
+  const useInternalStore = create<CarsListState>((set) => {
     return {
       cars: [],
       meta: null,
@@ -43,6 +43,11 @@ function createCarsListStore() {
       },
     };
   });
+  return function useReadonlyStore<Selected>(
+    selector: (state: CarsListState) => Selected,
+  ) {
+    return useInternalStore(selector);
+  };
 }
 
 export function useCarsList(params: CarsQueryParams) {

@@ -4,10 +4,10 @@ import { DEFAULT_PAGE } from '../../../../shared/entities/car/model/types';
 import type { PaginateCarsContract } from '../../../../shared/features/paginate-cars/model/contract';
 
 interface PaginateCarsState {
-  page: number;
-  pageSize: number;
-  setPage: (page: number) => void;
-  setPageSize: (pageSize: number) => void;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly setPage: (page: number) => void;
+  readonly setPageSize: (pageSize: number) => void;
 }
 
 function createPaginateCarsStore() {

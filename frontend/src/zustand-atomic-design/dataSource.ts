@@ -18,7 +18,7 @@ export interface CarsDataSource {
   createCar: (input: CreateCarInput) => Promise<Car>;
   updateCar: (id: string, input: UpdateCarInput) => Promise<Car>;
   deleteCar: (id: string) => Promise<void>;
-  listTasks: (carId: string) => Promise<PreparationTask[]>;
+  listTasks: (carId: string) => Promise<readonly PreparationTask[]>;
   addTask: (carId: string, title: string) => Promise<PreparationTask>;
   setTaskStatus: (
     carId: string,
@@ -35,7 +35,7 @@ const indexedDbSource: CarsDataSource = {
   updateCar: indexedDb.updateCar,
   deleteCar: indexedDb.deleteCar,
   listTasks: async (carId) => {
-    return (await indexedDb.listTasks(carId)) as PreparationTask[];
+    return (await indexedDb.listTasks(carId)) as readonly PreparationTask[];
   },
   addTask: async (carId, title) => {
     return (await indexedDb.addTask(carId, title)) as PreparationTask;

@@ -14,7 +14,12 @@ export function useEffectorState<T>(
         ? (update as (previous: T) => T)(current)
         : update;
     });
-    return { $state, changed };
+    return {
+      $state: $state.map((state) => {
+        return state;
+      }),
+      changed,
+    };
   });
   const [value, setValue] = useUnit([model.$state, model.changed]);
   return [value, setValue];

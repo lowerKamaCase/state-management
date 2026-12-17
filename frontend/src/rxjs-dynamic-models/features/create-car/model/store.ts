@@ -3,11 +3,14 @@ import { BehaviorSubject } from 'rxjs';
 import { createCar } from '../../../../shared/entities/car/api/carsApi';
 import type { CreateCarInput } from '../../../../shared/entities/car/model/types';
 import type { CreateCarContract } from '../../../../shared/features/create-car/model/contract';
-import { useBehaviorSubject } from '../../../../shared/lib/useBehaviorSubject';
+import {
+  readonlyBehaviorSubject,
+  useBehaviorSubject,
+} from '../../../../shared/lib/useBehaviorSubject';
 
 interface CreateCarState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function createCreateCarModel() {
@@ -28,7 +31,7 @@ function createCreateCarModel() {
     }
   }
 
-  return { state$, runCreateCar };
+  return { state$: readonlyBehaviorSubject(state$), runCreateCar };
 }
 
 export function useCreateCar() {

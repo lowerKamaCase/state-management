@@ -3,8 +3,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMobxSnapshot } from './useMobxSnapshot';
 
 interface ActionState {
-  isPending: boolean;
-  error: string | null;
+  readonly isPending: boolean;
+  readonly error: string | null;
 }
 
 function errorMessage(error: unknown): string {

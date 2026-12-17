@@ -17,7 +17,7 @@ const COLUMNS: Column[] = [
 ];
 
 interface CarsTableProps {
-  cars: Car[];
+  cars: readonly Car[];
   isLoading: boolean;
   sortBy: CarSortField;
   order: SortOrder;

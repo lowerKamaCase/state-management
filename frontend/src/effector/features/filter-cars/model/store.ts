@@ -13,7 +13,10 @@ const $filters = createStore<CarsFilters>(DEFAULT_FILTERS)
   .on(filtersChanged, (s, patch) => {
     return { ...s, ...patch };
   })
-  .reset(filtersReset);
+  .reset(filtersReset)
+  .map((value) => {
+    return value;
+  });
 
 export function useFilterCars() {
   const [filters, setFilters, resetFilters] = useUnit([

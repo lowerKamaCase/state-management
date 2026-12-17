@@ -21,12 +21,13 @@ import type {
 const paramsChanged = createEvent<CarsQueryParams>();
 const refreshRequested = createEvent();
 
-const $params = createStore<CarsQueryParams | null>(null).on(
-  paramsChanged,
-  (_, params) => {
+const $params = createStore<CarsQueryParams | null>(null)
+  .on(paramsChanged, (_, params) => {
     return params;
-  },
-);
+  })
+  .map((value) => {
+    return value;
+  });
 
 const fetchCarsFx = createEffect(getCars);
 
@@ -39,15 +40,20 @@ sample({
   target: fetchCarsFx,
 });
 
-const $cars = createStore<Car[]>([]).on(fetchCarsFx.doneData, (_, res) => {
-  return res.data;
-});
-const $meta = createStore<PaginatedMeta | null>(null).on(
-  fetchCarsFx.doneData,
-  (_, res) => {
+const $cars = createStore<readonly Car[]>([])
+  .on(fetchCarsFx.doneData, (_, res) => {
+    return res.data;
+  })
+  .map((value) => {
+    return value;
+  });
+const $meta = createStore<PaginatedMeta | null>(null)
+  .on(fetchCarsFx.doneData, (_, res) => {
     return res.meta;
-  },
-);
+  })
+  .map((value) => {
+    return value;
+  });
 const $isLoading = fetchCarsFx.pending;
 const $listError = createStore<string | null>(null)
   .on(fetchCarsFx.failData, (_, e) => {
@@ -55,6 +61,9 @@ const $listError = createStore<string | null>(null)
   })
   .on(fetchCarsFx.done, () => {
     return null;
+  })
+  .map((value) => {
+    return value;
   });
 
 export function useCarsList(params: CarsQueryParams) {

@@ -21,7 +21,7 @@ export interface MvvmDataSource {
   createCar: (input: CreateCarInput) => Promise<Car>;
   updateCar: (id: string, input: UpdateCarInput) => Promise<Car>;
   deleteCar: (id: string) => Promise<void>;
-  listTasks: (carId: string) => Promise<PreparationTask[]>;
+  listTasks: (carId: string) => Promise<readonly PreparationTask[]>;
   addTask: (carId: string, title: string) => Promise<PreparationTask>;
   setTaskStatus: (
     carId: string,

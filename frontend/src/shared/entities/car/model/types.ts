@@ -20,16 +20,16 @@ export const BODY_TYPES: BodyType[] = [
 ];
 
 export interface Car {
-  id: string;
-  brand: string;
-  model: string;
-  year: number;
-  price: number;
-  mileage: number;
-  color: string;
-  bodyType: BodyType;
-  createdAt: string;
-  updatedAt: string;
+  readonly id: string;
+  readonly brand: string;
+  readonly model: string;
+  readonly year: number;
+  readonly price: number;
+  readonly mileage: number;
+  readonly color: string;
+  readonly bodyType: BodyType;
+  readonly createdAt: string;
+  readonly updatedAt: string;
 }
 
 export type CarSortField = 'price' | 'year' | 'mileage' | 'createdAt' | 'brand';
@@ -44,38 +44,38 @@ export const SORT_FIELDS: CarSortField[] = [
 ];
 
 export interface CarsFilters {
-  brand?: string;
-  bodyType?: BodyType;
-  color?: string;
-  minYear?: number;
-  maxYear?: number;
-  minPrice?: number;
-  maxPrice?: number;
-  search?: string;
+  readonly brand?: string;
+  readonly bodyType?: BodyType;
+  readonly color?: string;
+  readonly minYear?: number;
+  readonly maxYear?: number;
+  readonly minPrice?: number;
+  readonly maxPrice?: number;
+  readonly search?: string;
 }
 
 export interface CarsSort {
-  sortBy: CarSortField;
-  order: SortOrder;
+  readonly sortBy: CarSortField;
+  readonly order: SortOrder;
 }
 
 export interface CarsPage {
-  page: number;
-  pageSize: number;
+  readonly page: number;
+  readonly pageSize: number;
 }
 
 export interface CarsQueryParams extends CarsFilters, CarsSort, CarsPage {}
 
 export interface PaginatedMeta {
-  page: number;
-  pageSize: number;
-  total: number;
-  totalPages: number;
+  readonly page: number;
+  readonly pageSize: number;
+  readonly total: number;
+  readonly totalPages: number;
 }
 
 export interface PaginatedCars {
-  data: Car[];
-  meta: PaginatedMeta;
+  readonly data: readonly Car[];
+  readonly meta: PaginatedMeta;
 }
 
 export type CreateCarInput = Omit<Car, 'id' | 'createdAt' | 'updatedAt'>;

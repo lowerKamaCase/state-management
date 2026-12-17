@@ -7,6 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "test:hexagonal": "node --test tests/hexagonal-application.test.ts",
+    "test:readonly": "node --test tests/readonly-models.test.cjs",
     "lint": "oxlint -c ../.oxlintrc.json . --type-aware",
     "preview": "vite preview"
   },

@@ -25,7 +25,16 @@ function createUpdateCarModel() {
     },
   );
 
-  return { store, isPendingAtom, errorAtom, updateCarAtom };
+  return {
+    store,
+    isPendingAtom: atom((get) => {
+      return get(isPendingAtom);
+    }),
+    errorAtom: atom((get) => {
+      return get(errorAtom);
+    }),
+    updateCarAtom,
+  };
 }
 
 export function useUpdateCar() {

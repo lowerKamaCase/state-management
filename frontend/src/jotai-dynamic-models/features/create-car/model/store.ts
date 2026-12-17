@@ -22,7 +22,16 @@ function createCreateCarModel() {
     }
   });
 
-  return { store, isPendingAtom, errorAtom, createCarAtom };
+  return {
+    store,
+    isPendingAtom: atom((get) => {
+      return get(isPendingAtom);
+    }),
+    errorAtom: atom((get) => {
+      return get(errorAtom);
+    }),
+    createCarAtom,
+  };
 }
 
 export function useCreateCar() {

@@ -4,8 +4,8 @@ import { DEFAULT_PAGE } from '../../../../shared/entities/car/model/types';
 import type { PaginateCarsContract } from '../../../../shared/features/paginate-cars/model/contract';
 
 interface PageState {
-  page: number;
-  pageSize: number;
+  readonly page: number;
+  readonly pageSize: number;
 }
 
 type PaginateCarsEvent =

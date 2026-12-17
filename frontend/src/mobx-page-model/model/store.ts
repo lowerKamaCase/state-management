@@ -10,28 +10,28 @@ const pageStore = new CarsPageStore();
 
 export function useCarsPageModel() {
   return {
-    filters: pageStore.filterStore.filters,
+    filters: pageStore.filters,
     // oxlint-disable-next-line typescript/unbound-method -- autoBind: true (see constructor)
     setFilters: pageStore.setFilters,
     // oxlint-disable-next-line typescript/unbound-method -- autoBind: true (see constructor)
     resetFilters: pageStore.resetFilters,
-    sortBy: pageStore.sortStore.sortBy,
-    order: pageStore.sortStore.order,
+    sortBy: pageStore.sortBy,
+    order: pageStore.order,
     // oxlint-disable-next-line typescript/unbound-method -- autoBind: true (see constructor)
     setSort: pageStore.setSort,
-    page: pageStore.paginateStore.page,
-    pageSize: pageStore.paginateStore.pageSize,
+    page: pageStore.page,
+    pageSize: pageStore.pageSize,
     // oxlint-disable-next-line typescript/unbound-method -- autoBind: true (see constructor)
-    setPage: pageStore.paginateStore.setPage,
+    setPage: pageStore.setPage,
     // oxlint-disable-next-line typescript/unbound-method -- autoBind: true (see constructor)
-    setPageSize: pageStore.paginateStore.setPageSize,
-    cars: pageStore.listStore.cars,
-    meta: pageStore.listStore.meta ?? undefined,
-    isLoading: pageStore.listStore.isLoading,
-    isFetching: pageStore.listStore.isLoading,
-    error: pageStore.listStore.error,
+    setPageSize: pageStore.setPageSize,
+    cars: pageStore.cars,
+    meta: pageStore.meta ?? undefined,
+    isLoading: pageStore.isLoading,
+    isFetching: pageStore.isLoading,
+    error: pageStore.error,
     refetch: () => {
-      void pageStore.listStore.fetchCars(pageStore.queryParams);
+      void pageStore.refetch();
     },
   };
 }

@@ -6,7 +6,9 @@ const taskPath = (carId: string) => {
   return `/cars/${encodeURIComponent(carId)}/preparation-tasks`;
 };
 
-export function getPreparationTasks(carId: string): Promise<PreparationTask[]> {
+export function getPreparationTasks(
+  carId: string,
+): Promise<readonly PreparationTask[]> {
   return request(taskPath(carId));
 }
 
